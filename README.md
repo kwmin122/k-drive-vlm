@@ -4,7 +4,7 @@
 직접 만든 판단형 VQA 4,461문항으로 Qwen2.5-VL-3B(4bit)를 LoRA 파인튜닝했고, 작은 좌회전 화살표는 신호등 크롭 CNN이 판별하는 하이브리드로 보완했다. 맥북 한 대(Apple Silicon, MLX)에서 학습과 추론을 모두 했다.
 
 - **데이터셋 경로**: [`dataset/`](dataset/) — QA jsonl(train 3,168 / valid 578 / test 715) + Mapillary 사진 264장. AI Hub 원본 사진은 이용약관상 넣지 않았고 파일명만 적었다 → [AI Hub dataSetSn=188](https://www.aihub.or.kr/aihubdata/data/view.do?dataSetSn=188)에서 신청 후 매칭
-- **발표**: `docs/presentation/index.html` (5분 본편 16장 + 부록), 대본 `docs/SCRIPT_5MIN.md`
+- **발표**: `docs/presentation/index.html` (5분, 14장), 대본 `docs/SCRIPT_5MIN.md`
 - 시각지능 기말 프로젝트 (개인)
 
 ## 시스템 카드
@@ -100,7 +100,7 @@ python scripts/demo_frames.py outputs/demo_frames "기본 모델=outputs/eval_v2
 ```
 
 ## 발표자료 · 라이브 데모
-- 발표자료: `docs/presentation/index.html` 5분 본편 16장 + 부록 16장 (브라우저로 열기, ←/→ 이동, f 전체화면, r 영상 다시 재생). 이전 33장 다크 버전은 `index_full.html`. 대본은 `docs/SCRIPT_5MIN.md`, 슬라이드별 원고는 `docs/PRESENTATION.md`
+- 발표자료: `docs/presentation/index.html` 5분 발표용 14장 (브라우저로 열기, ←/→ 이동, f 전체화면, r 영상 다시 재생). 이전 33장 다크 버전(부록·LIVE 8편 포함)은 `index_full.html`. 대본은 `docs/SCRIPT_5MIN.md`, 슬라이드별 원고는 `docs/PRESENTATION.md`
   - 영상·사진(`video/`, `film/`, `img/`)은 AI Hub test 사진이 들어 있어 저장소에 넣지 않았다. 제출한 소스코드 압축파일에는 들어 있다.
 - 라이브 데모(같은 test 문항을 Base/v1/v2/v3로 실제 생성 + YOLO→CNN→VLM 하이브리드):
 ```bash
