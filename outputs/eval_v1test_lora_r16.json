@@ -1,0 +1,4316 @@
+{
+ "adapter": "outputs/adapters/kdrive_r16",
+ "summary": {
+  "go_straight": "18/20 (90%)",
+  "height_judge": "4/8 (50%)",
+  "light_state": "16/20 (80%)",
+  "sign_rule": "3/9 (33%)",
+  "speed_judge": "84/95 (88%)",
+  "speed_limit": "64/95 (67%)",
+  "turn_left": "18/20 (90%)",
+  "turn_right": "18/18 (100%)",
+  "ALL": "225/285 (78.9%)"
+ },
+ "rows": [
+  {
+   "q": "지금 시속 110km로 달리고 있습니다. 속도를 줄여야 하나요?",
+   "gt": "예, 줄여야 합니다. 제한속도 100km/h 표지가 있어 110km/h는 10km/h 초과입니다.",
+   "pred": "예, 줄여야 합니다. 제한속도 100km/h 표지가 있어 110km/h는 10km/h 초과입니다.",
+   "ok": true,
+   "meta": {
+    "source": "aihub",
+    "qtype": "speed_judge",
+    "key": "예",
+    "group": "s010014",
+    "split": "test"
+   },
+   "image": "data/train_ds/images/aef82727f2e20f64.jpg",
+   "sec": 1.82
+  },
+  {
+   "q": "지금 시속 90km로 달리고 있습니다. 속도를 줄여야 하나요?",
+   "gt": "아니오, 제한속도 100km/h 이내이므로 줄이지 않아도 됩니다.",
+   "pred": "아니오, 제한속도 100km/h 이내이므로 줄이지 않아도 됩니다.",
+   "ok": true,
+   "meta": {
+    "source": "aihub",
+    "qtype": "speed_judge",
+    "key": "아니오",
+    "group": "s010030",
+    "split": "test"
+   },
+   "image": "data/train_ds/images/129ea098becc8584.jpg",
+   "sec": 1.69
+  },
+  {
+   "q": "표지판에 따르면 여기서 최고 속도는 얼마인가요?",
+   "gt": "제한속도는 80km/h입니다.",
+   "pred": "제한속도는 60km/h입니다.",
+   "ok": false,
+   "meta": {
+    "source": "aihub",
+    "qtype": "speed_limit",
+    "key": "80",
+    "group": "s010015",
+    "split": "test"
+   },
+   "image": "data/train_ds/images/80574add231e1423.jpg",
+   "sec": 1.34
+  },
+  {
+   "q": "지금 시속 20km로 달리고 있습니다. 속도를 줄여야 하나요?",
+   "gt": "아니오, 제한속도 30km/h 이내이므로 줄이지 않아도 됩니다.",
+   "pred": "아니오, 제한속도 30km/h 이내이므로 줄이지 않아도 됩니다.",
+   "ok": true,
+   "meta": {
+    "source": "mapillary",
+    "qtype": "speed_judge",
+    "key": "아니오",
+    "group": "h0uv6jv0r4wd4vmicpitve",
+    "sign": "regulatory--maximum-speed-limit-30",
+    "split": "test"
+   },
+   "image": "data/train_ds/images/6b33bc23cec20bcd.jpg",
+   "sec": 2.01
+  },
+  {
+   "q": "이 도로의 제한속도는 몇 km/h인가요?",
+   "gt": "제한속도는 60km/h입니다.",
+   "pred": "제한속도는 60km/h입니다.",
+   "ok": true,
+   "meta": {
+    "source": "aihub",
+    "qtype": "speed_limit",
+    "key": "60",
+    "group": "s010014",
+    "split": "test"
+   },
+   "image": "data/train_ds/images/50a2495395bee203.jpg",
+   "sec": 1.21
+  },
+  {
+   "q": "이 도로의 제한속도는 몇 km/h인가요?",
+   "gt": "제한속도는 30km/h입니다.",
+   "pred": "제한속도는 30km/h입니다.",
+   "ok": true,
+   "meta": {
+    "source": "aihub",
+    "qtype": "speed_limit",
+    "key": "30",
+    "group": "s010015",
+    "split": "test"
+   },
+   "image": "data/train_ds/images/a017ee5e69761e6e.jpg",
+   "sec": 1.22
+  },
+  {
+   "q": "지금 좌회전해도 되나요? (비보호 표지는 없습니다)",
+   "gt": "가능합니다. 좌회전 화살표 신호가 켜져 있으므로 좌회전 차로에서 좌회전할 수 있습니다.",
+   "pred": "불가합니다. 녹색 신호지만 좌회전 화살표가 없어 좌회전할 수 없습니다.",
+   "ok": false,
+   "meta": {
+    "source": "aihub",
+    "qtype": "turn_left",
+    "key": "가능",
+    "group": "s010009",
+    "split": "test"
+   },
+   "image": "data/train_ds/images/7d27c94b43977a50.jpg",
+   "sec": 1.52
+  },
+  {
+   "q": "지금 시속 60km로 달리고 있습니다. 속도를 줄여야 하나요?",
+   "gt": "아니오, 제한속도 60km/h 이내이므로 줄이지 않아도 됩니다.",
+   "pred": "아니오, 제한속도 60km/h 이내이므로 줄이지 않아도 됩니다.",
+   "ok": true,
+   "meta": {
+    "source": "aihub",
+    "qtype": "speed_judge",
+    "key": "아니오",
+    "group": "s010004",
+    "split": "test"
+   },
+   "image": "data/train_ds/images/705bfa79b4843786.jpg",
+   "sec": 1.56
+  },
+  {
+   "q": "표지판에 따르면 여기서 최고 속도는 얼마인가요?",
+   "gt": "제한속도는 100km/h입니다.",
+   "pred": "제한속도는 100km/h입니다.",
+   "ok": true,
+   "meta": {
+    "source": "aihub",
+    "qtype": "speed_limit",
+    "key": "100",
+    "group": "s010009",
+    "split": "test"
+   },
+   "image": "data/train_ds/images/2bc6a846f6117bac.jpg",
+   "sec": 1.17
+  },
+  {
+   "q": "지금 시속 50km로 달리고 있습니다. 속도를 줄여야 하나요?",
+   "gt": "아니오, 제한속도 50km/h 이내이므로 줄이지 않아도 됩니다.",
+   "pred": "아니오, 제한속도 50km/h 이내이므로 줄이지 않아도 됩니다.",
+   "ok": true,
+   "meta": {
+    "source": "aihub",
+    "qtype": "speed_judge",
+    "key": "아니오",
+    "group": "s010013",
+    "split": "test"
+   },
+   "image": "data/train_ds/images/a65ed5cdbd36a36f.jpg",
+   "sec": 1.49
+  },
+  {
+   "q": "표지판에 따르면 여기서 최고 속도는 얼마인가요?",
+   "gt": "제한속도는 50km/h입니다.",
+   "pred": "제한속도는 50km/h입니다.",
+   "ok": true,
+   "meta": {
+    "source": "aihub",
+    "qtype": "speed_limit",
+    "key": "50",
+    "group": "s010007",
+    "split": "test"
+   },
+   "image": "data/train_ds/images/16885bfc60bf7f63.jpg",
+   "sec": 1.24
+  },
+  {
+   "q": "이 도로의 제한속도는 몇 km/h인가요?",
+   "gt": "제한속도는 40km/h입니다.",
+   "pred": "제한속도는 40km/h입니다.",
+   "ok": true,
+   "meta": {
+    "source": "aihub",
+    "qtype": "speed_limit",
+    "key": "40",
+    "group": "s010015",
+    "split": "test"
+   },
+   "image": "data/train_ds/images/a331689b6d3e55af.jpg",
+   "sec": 1.17
+  },
+  {
+   "q": "이 신호에서 우회전해도 되나요?",
+   "gt": "가능합니다. 녹색 신호이므로 횡단보도 보행자에 주의하며 서행으로 우회전할 수 있습니다.",
+   "pred": "가능합니다. 녹색 신호이므로 횡단보도 보행자에 주의하며 서행으로 우회전할 수 있습니다.",
+   "ok": true,
+   "meta": {
+    "source": "aihub",
+    "qtype": "turn_right",
+    "key": "가능",
+    "group": "s010007",
+    "split": "test"
+   },
+   "image": "data/train_ds/images/5f7da67f5270b4e6.jpg",
+   "sec": 1.7
+  },
+  {
+   "q": "높이 4.3m인 화물차입니다. 이 앞을 지나가도 되나요?",
+   "gt": "가능합니다. 높이제한이 4.5m이므로 4.3m 차량은 통과할 수 있습니다.",
+   "pred": "불가합니다. 높이제한 4.1m 표지가 있어 4.3m 차량은 통과할 수 없습니다.",
+   "ok": false,
+   "meta": {
+    "source": "aihub",
+    "qtype": "height_judge",
+    "key": "가능",
+    "group": "s010013",
+    "split": "test"
+   },
+   "image": "data/train_ds/images/9d4672fcabe8f163.jpg",
+   "sec": 1.61
+  },
+  {
+   "q": "지금 우회전하려면 어떻게 해야 하나요?",
+   "gt": "가능합니다. 녹색 신호이므로 횡단보도 보행자에 주의하며 서행으로 우회전할 수 있습니다.",
+   "pred": "가능합니다. 녹색 신호이므로 횡단보도 보행자에 주의하며 서행으로 우회전할 수 있습니다.",
+   "ok": true,
+   "meta": {
+    "source": "aihub",
+    "qtype": "turn_right",
+    "key": "가능",
+    "group": "s010015",
+    "split": "test"
+   },
+   "image": "data/train_ds/images/b1992ce81d8fa5c5.jpg",
+   "sec": 1.57
+  },
+  {
+   "q": "지금 시속 60km로 달리고 있습니다. 속도를 줄여야 하나요?",
+   "gt": "예, 줄여야 합니다. 제한속도 50km/h 표지가 있어 60km/h는 10km/h 초과입니다.",
+   "pred": "예, 줄여야 합니다. 제한속도 50km/h 표지가 있어 60km/h는 10km/h 초과입니다.",
+   "ok": true,
+   "meta": {
+    "source": "mapillary",
+    "qtype": "speed_judge",
+    "key": "예",
+    "group": "9Rw06ZJmC2QoInMeWdutsL",
+    "sign": "regulatory--maximum-speed-limit-50",
+    "split": "test"
+   },
+   "image": "data/train_ds/images/f65b754e1ce4100f.jpg",
+   "sec": 1.67
+  },
+  {
+   "q": "표지판에 따르면 여기서 최고 속도는 얼마인가요?",
+   "gt": "제한속도는 100km/h입니다.",
+   "pred": "제한속도는 30km/h입니다.",
+   "ok": false,
+   "meta": {
+    "source": "aihub",
+    "qtype": "speed_limit",
+    "key": "100",
+    "group": "s010004",
+    "split": "test"
+   },
+   "image": "data/train_ds/images/6b3a3c9862955f30.jpg",
+   "sec": 1.17
+  },
+  {
+   "q": "지금 시속 60km로 달리고 있습니다. 속도를 줄여야 하나요?",
+   "gt": "아니오, 제한속도 70km/h 이내이므로 줄이지 않아도 됩니다.",
+   "pred": "아니오, 제한속도 70km/h 이내이므로 줄이지 않아도 됩니다.",
+   "ok": true,
+   "meta": {
+    "source": "aihub",
+    "qtype": "speed_judge",
+    "key": "아니오",
+    "group": "s010004",
+    "split": "test"
+   },
+   "image": "data/train_ds/images/c470e2f4f87bd64f.jpg",
+   "sec": 1.52
+  },
+  {
+   "q": "이 신호에서 바로 직진해도 될까요?",
+   "gt": "가능합니다. 차량 신호가 녹색이므로 주변을 살피며 직진할 수 있습니다.",
+   "pred": "가능합니다. 차량 신호가 녹색이므로 주변을 살피며 직진할 수 있습니다.",
+   "ok": true,
+   "meta": {
+    "source": "aihub",
+    "qtype": "go_straight",
+    "key": "가능",
+    "group": "s010013",
+    "split": "test"
+   },
+   "image": "data/train_ds/images/e9529b73c16458f4.jpg",
+   "sec": 1.49
+  },
+  {
+   "q": "지금 좌회전해도 되나요? (비보호 표지는 없습니다)",
+   "gt": "불가합니다. 녹색 신호지만 좌회전 화살표가 없어 좌회전할 수 없습니다.",
+   "pred": "불가합니다. 녹색 신호지만 좌회전 화살표가 없어 좌회전할 수 없습니다.",
+   "ok": true,
+   "meta": {
+    "source": "aihub",
+    "qtype": "turn_left",
+    "key": "불가",
+    "group": "s010007",
+    "split": "test"
+   },
+   "image": "data/train_ds/images/4fa10ccd46ea55dc.jpg",
+   "sec": 1.54
+  },
+  {
+   "q": "이 신호에서 우회전해도 되나요?",
+   "gt": "가능합니다. 녹색 신호이므로 횡단보도 보행자에 주의하며 서행으로 우회전할 수 있습니다.",
+   "pred": "가능합니다. 녹색 신호이므로 횡단보도 보행자에 주의하며 서행으로 우회전할 수 있습니다.",
+   "ok": true,
+   "meta": {
+    "source": "aihub",
+    "qtype": "turn_right",
+    "key": "가능",
+    "group": "s010007",
+    "split": "test"
+   },
+   "image": "data/train_ds/images/4fa10ccd46ea55dc.jpg",
+   "sec": 1.59
+  },
+  {
+   "q": "앞쪽 신호등에 무슨 불이 켜져 있나요?",
+   "gt": "녹색 신호입니다.",
+   "pred": "녹색 신호입니다.",
+   "ok": true,
+   "meta": {
+    "source": "aihub",
+    "qtype": "light_state",
+    "key": "녹색",
+    "group": "s010007",
+    "split": "test"
+   },
+   "image": "data/train_ds/images/c2cf9f491131c615.jpg",
+   "sec": 1.03
+  },
+  {
+   "q": "표지판에 따르면 여기서 최고 속도는 얼마인가요?",
+   "gt": "제한속도는 60km/h입니다.",
+   "pred": "제한속도는 60km/h입니다.",
+   "ok": true,
+   "meta": {
+    "source": "aihub",
+    "qtype": "speed_limit",
+    "key": "60",
+    "group": "s010026",
+    "split": "test"
+   },
+   "image": "data/train_ds/images/f60511ff95a2c308.jpg",
+   "sec": 1.15
+  },
+  {
+   "q": "지금 시속 50km로 달리고 있습니다. 속도를 줄여야 하나요?",
+   "gt": "아니오, 제한속도 50km/h 이내이므로 줄이지 않아도 됩니다.",
+   "pred": "아니오, 제한속도 50km/h 이내이므로 줄이지 않아도 됩니다.",
+   "ok": true,
+   "meta": {
+    "source": "aihub",
+    "qtype": "speed_judge",
+    "key": "아니오",
+    "group": "s010013",
+    "split": "test"
+   },
+   "image": "data/train_ds/images/1ff5c72d0d8f06ad.jpg",
+   "sec": 1.47
+  },
+  {
+   "q": "이 도로의 제한속도는 몇 km/h인가요?",
+   "gt": "제한속도는 70km/h입니다.",
+   "pred": "제한속도는 70km/h입니다.",
+   "ok": true,
+   "meta": {
+    "source": "aihub",
+    "qtype": "speed_limit",
+    "key": "70",
+    "group": "s010013",
+    "split": "test"
+   },
+   "image": "data/train_ds/images/8c6c137a7be7d0c7.jpg",
+   "sec": 1.15
+  },
+  {
+   "q": "지금 시속 50km로 달리고 있습니다. 속도를 줄여야 하나요?",
+   "gt": "예, 줄여야 합니다. 제한속도 40km/h 표지가 있어 50km/h는 10km/h 초과입니다.",
+   "pred": "아니오, 제한속도 40km/h 이내이므로 줄이지 않아도 됩니다.",
+   "ok": false,
+   "meta": {
+    "source": "aihub",
+    "qtype": "speed_judge",
+    "key": "예",
+    "group": "s010014",
+    "split": "test"
+   },
+   "image": "data/train_ds/images/b65ceec769b872bb.jpg",
+   "sec": 1.51
+  },
+  {
+   "q": "표지판에 따르면 여기서 최고 속도는 얼마인가요?",
+   "gt": "제한속도는 50km/h입니다.",
+   "pred": "제한속도는 50km/h입니다.",
+   "ok": true,
+   "meta": {
+    "source": "aihub",
+    "qtype": "speed_limit",
+    "key": "50",
+    "group": "s010013",
+    "split": "test"
+   },
+   "image": "data/train_ds/images/eb85655fd66c64bf.jpg",
+   "sec": 1.16
+  },
+  {
+   "q": "표지판에 따르면 여기서 최고 속도는 얼마인가요?",
+   "gt": "제한속도는 40km/h입니다.",
+   "pred": "제한속도는 60km/h입니다.",
+   "ok": false,
+   "meta": {
+    "source": "aihub",
+    "qtype": "speed_limit",
+    "key": "40",
+    "group": "s010015",
+    "split": "test"
+   },
+   "image": "data/train_ds/images/269880cb5147357f.jpg",
+   "sec": 1.15
+  },
+  {
+   "q": "지금 시속 50km로 달리고 있습니다. 속도를 줄여야 하나요?",
+   "gt": "아니오, 제한속도 50km/h 이내이므로 줄이지 않아도 됩니다.",
+   "pred": "아니오, 제한속도 50km/h 이내이므로 줄이지 않아도 됩니다.",
+   "ok": true,
+   "meta": {
+    "source": "aihub",
+    "qtype": "speed_judge",
+    "key": "아니오",
+    "group": "s010007",
+    "split": "test"
+   },
+   "image": "data/train_ds/images/16885bfc60bf7f63.jpg",
+   "sec": 1.48
+  },
+  {
+   "q": "이 도로의 제한속도는 몇 km/h인가요?",
+   "gt": "제한속도는 70km/h입니다.",
+   "pred": "제한속도는 70km/h입니다.",
+   "ok": true,
+   "meta": {
+    "source": "aihub",
+    "qtype": "speed_limit",
+    "key": "70",
+    "group": "s010004",
+    "split": "test"
+   },
+   "image": "data/train_ds/images/195a4b36bafa443d.jpg",
+   "sec": 1.14
+  },
+  {
+   "q": "지금 시속 120km로 달리고 있습니다. 속도를 줄여야 하나요?",
+   "gt": "예, 줄여야 합니다. 제한속도 100km/h 표지가 있어 120km/h는 20km/h 초과입니다.",
+   "pred": "예, 줄여야 합니다. 제한속도 100km/h 표지가 있어 120km/h는 20km/h 초과입니다.",
+   "ok": true,
+   "meta": {
+    "source": "aihub",
+    "qtype": "speed_judge",
+    "key": "예",
+    "group": "s010004",
+    "split": "test"
+   },
+   "image": "data/train_ds/images/6b3a3c9862955f30.jpg",
+   "sec": 1.71
+  },
+  {
+   "q": "지금 시속 90km로 달리고 있습니다. 속도를 줄여야 하나요?",
+   "gt": "예, 줄여야 합니다. 제한속도 70km/h 표지가 있어 90km/h는 20km/h 초과입니다.",
+   "pred": "예, 줄여야 합니다. 제한속도 80km/h 표지가 있어 90km/h는 10km/h 초과입니다.",
+   "ok": true,
+   "meta": {
+    "source": "aihub",
+    "qtype": "speed_judge",
+    "key": "예",
+    "group": "s010004",
+    "split": "test"
+   },
+   "image": "data/train_ds/images/04756e114392725d.jpg",
+   "sec": 1.66
+  },
+  {
+   "q": "표지판에 따르면 여기서 최고 속도는 얼마인가요?",
+   "gt": "제한속도는 60km/h입니다.",
+   "pred": "제한속도는 60km/h입니다.",
+   "ok": true,
+   "meta": {
+    "source": "aihub",
+    "qtype": "speed_limit",
+    "key": "60",
+    "group": "s010026",
+    "split": "test"
+   },
+   "image": "data/train_ds/images/59c77d77c4452ec5.jpg",
+   "sec": 1.16
+  },
+  {
+   "q": "이 도로의 제한속도는 몇 km/h인가요?",
+   "gt": "제한속도는 40km/h입니다.",
+   "pred": "제한속도는 40km/h입니다.",
+   "ok": true,
+   "meta": {
+    "source": "aihub",
+    "qtype": "speed_limit",
+    "key": "40",
+    "group": "s010015",
+    "split": "test"
+   },
+   "image": "data/train_ds/images/cdf4ec7fad21a3fa.jpg",
+   "sec": 1.15
+  },
+  {
+   "q": "이 신호에서 우회전해도 되나요?",
+   "gt": "가능합니다. 녹색 신호이므로 횡단보도 보행자에 주의하며 서행으로 우회전할 수 있습니다.",
+   "pred": "가능합니다. 녹색 신호이므로 횡단보도 보행자에 주의하며 서행으로 우회전할 수 있습니다.",
+   "ok": true,
+   "meta": {
+    "source": "aihub",
+    "qtype": "turn_right",
+    "key": "가능",
+    "group": "s010007",
+    "split": "test"
+   },
+   "image": "data/train_ds/images/bafbe4eb648576c1.jpg",
+   "sec": 1.56
+  },
+  {
+   "q": "이 도로의 제한속도는 몇 km/h인가요?",
+   "gt": "제한속도는 70km/h입니다.",
+   "pred": "제한속도는 70km/h입니다.",
+   "ok": true,
+   "meta": {
+    "source": "aihub",
+    "qtype": "speed_limit",
+    "key": "70",
+    "group": "s010013",
+    "split": "test"
+   },
+   "image": "data/train_ds/images/029d94cb928c4be4.jpg",
+   "sec": 1.14
+  },
+  {
+   "q": "지금 시속 30km로 달리고 있습니다. 속도를 줄여야 하나요?",
+   "gt": "아니오, 제한속도 50km/h 이내이므로 줄이지 않아도 됩니다.",
+   "pred": "아니오, 제한속도 50km/h 이내이므로 줄이지 않아도 됩니다.",
+   "ok": true,
+   "meta": {
+    "source": "aihub",
+    "qtype": "speed_judge",
+    "key": "아니오",
+    "group": "s010013",
+    "split": "test"
+   },
+   "image": "data/train_ds/images/eb85655fd66c64bf.jpg",
+   "sec": 1.47
+  },
+  {
+   "q": "지금 시속 50km로 달리고 있습니다. 속도를 줄여야 하나요?",
+   "gt": "예, 줄여야 합니다. 제한속도 40km/h 표지가 있어 50km/h는 10km/h 초과입니다.",
+   "pred": "예, 줄여야 합니다. 제한속도 40km/h 표지가 있어 50km/h는 10km/h 초과입니다.",
+   "ok": true,
+   "meta": {
+    "source": "aihub",
+    "qtype": "speed_judge",
+    "key": "예",
+    "group": "s010015",
+    "split": "test"
+   },
+   "image": "data/train_ds/images/56a4e3b118fa252d.jpg",
+   "sec": 1.65
+  },
+  {
+   "q": "지금 시속 60km로 달리고 있습니다. 속도를 줄여야 하나요?",
+   "gt": "아니오, 제한속도 60km/h 이내이므로 줄이지 않아도 됩니다.",
+   "pred": "아니오, 제한속도 60km/h 이내이므로 줄이지 않아도 됩니다.",
+   "ok": true,
+   "meta": {
+    "source": "aihub",
+    "qtype": "speed_judge",
+    "key": "아니오",
+    "group": "s010004",
+    "split": "test"
+   },
+   "image": "data/train_ds/images/beb8f574f96ce375.jpg",
+   "sec": 1.47
+  },
+  {
+   "q": "이 도로의 제한속도는 몇 km/h인가요?",
+   "gt": "제한속도는 60km/h입니다.",
+   "pred": "제한속도는 60km/h입니다.",
+   "ok": true,
+   "meta": {
+    "source": "aihub",
+    "qtype": "speed_limit",
+    "key": "60",
+    "group": "s010014",
+    "split": "test"
+   },
+   "image": "data/train_ds/images/789d6d6b65a6a10c.jpg",
+   "sec": 1.14
+  },
+  {
+   "q": "이 도로의 제한속도는 몇 km/h인가요?",
+   "gt": "제한속도는 50km/h입니다.",
+   "pred": "제한속도는 50km/h입니다.",
+   "ok": true,
+   "meta": {
+    "source": "aihub",
+    "qtype": "speed_limit",
+    "key": "50",
+    "group": "s010009",
+    "split": "test"
+   },
+   "image": "data/train_ds/images/5f0fcb6474c9078d.jpg",
+   "sec": 1.14
+  },
+  {
+   "q": "지금 시속 100km로 달리고 있습니다. 속도를 줄여야 하나요?",
+   "gt": "아니오, 제한속도 100km/h 이내이므로 줄이지 않아도 됩니다.",
+   "pred": "아니오, 제한속도 100km/h 이내이므로 줄이지 않아도 됩니다.",
+   "ok": true,
+   "meta": {
+    "source": "aihub",
+    "qtype": "speed_judge",
+    "key": "아니오",
+    "group": "s010014",
+    "split": "test"
+   },
+   "image": "data/train_ds/images/1cab78630ed2433f.jpg",
+   "sec": 1.49
+  },
+  {
+   "q": "표지판에 따르면 여기서 최고 속도는 얼마인가요?",
+   "gt": "제한속도는 60km/h입니다.",
+   "pred": "제한속도는 50km/h입니다.",
+   "ok": false,
+   "meta": {
+    "source": "aihub",
+    "qtype": "speed_limit",
+    "key": "60",
+    "group": "s010015",
+    "split": "test"
+   },
+   "image": "data/train_ds/images/bc8338e3b1dc6590.jpg",
+   "sec": 1.14
+  },
+  {
+   "q": "지금 정지선을 지나 직진해도 되나요?",
+   "gt": "가능합니다. 차량 신호가 녹색이므로 주변을 살피며 직진할 수 있습니다.",
+   "pred": "가능합니다. 차량 신호가 녹색이므로 주변을 살피며 직진할 수 있습니다.",
+   "ok": true,
+   "meta": {
+    "source": "aihub",
+    "qtype": "go_straight",
+    "key": "가능",
+    "group": "s010015",
+    "split": "test"
+   },
+   "image": "data/train_ds/images/f3f166e9e8d7cdd8.jpg",
+   "sec": 1.41
+  },
+  {
+   "q": "지금 시속 40km로 달리고 있습니다. 속도를 줄여야 하나요?",
+   "gt": "아니오, 제한속도 60km/h 이내이므로 줄이지 않아도 됩니다.",
+   "pred": "아니오, 제한속도 60km/h 이내이므로 줄이지 않아도 됩니다.",
+   "ok": true,
+   "meta": {
+    "source": "aihub",
+    "qtype": "speed_judge",
+    "key": "아니오",
+    "group": "s010014",
+    "split": "test"
+   },
+   "image": "data/train_ds/images/789d6d6b65a6a10c.jpg",
+   "sec": 1.48
+  },
+  {
+   "q": "비보호 표지가 없는 교차로입니다. 지금 좌회전할 수 있나요?",
+   "gt": "불가합니다. 녹색 신호지만 좌회전 화살표가 없어 좌회전할 수 없습니다.",
+   "pred": "불가합니다. 녹색 신호지만 좌회전 화살표가 없어 좌회전할 수 없습니다.",
+   "ok": true,
+   "meta": {
+    "source": "aihub",
+    "qtype": "turn_left",
+    "key": "불가",
+    "group": "s010015",
+    "split": "test"
+   },
+   "image": "data/train_ds/images/f3f166e9e8d7cdd8.jpg",
+   "sec": 1.51
+  },
+  {
+   "q": "이 도로의 제한속도는 몇 km/h인가요?",
+   "gt": "제한속도는 100km/h입니다.",
+   "pred": "제한속도는 30km/h입니다.",
+   "ok": false,
+   "meta": {
+    "source": "aihub",
+    "qtype": "speed_limit",
+    "key": "100",
+    "group": "s010009",
+    "split": "test"
+   },
+   "image": "data/train_ds/images/100279b7d112d9b6.jpg",
+   "sec": 1.14
+  },
+  {
+   "q": "지금 시속 110km로 달리고 있습니다. 속도를 줄여야 하나요?",
+   "gt": "예, 줄여야 합니다. 제한속도 100km/h 표지가 있어 110km/h는 10km/h 초과입니다.",
+   "pred": "예, 줄여야 합니다. 제한속도 100km/h 표지가 있어 110km/h는 10km/h 초과입니다.",
+   "ok": true,
+   "meta": {
+    "source": "aihub",
+    "qtype": "speed_judge",
+    "key": "예",
+    "group": "s010014",
+    "split": "test"
+   },
+   "image": "data/train_ds/images/a7fd600d99527e1c.jpg",
+   "sec": 1.72
+  },
+  {
+   "q": "지금 시속 60km로 달리고 있습니다. 속도를 줄여야 하나요?",
+   "gt": "예, 줄여야 합니다. 제한속도 50km/h 표지가 있어 60km/h는 10km/h 초과입니다.",
+   "pred": "아니오, 제한속도 60km/h 이내이므로 줄이지 않아도 됩니다.",
+   "ok": false,
+   "meta": {
+    "source": "mapillary",
+    "qtype": "speed_judge",
+    "key": "예",
+    "group": "9Rw06ZJmC2QoInMeWdutsL",
+    "sign": "regulatory--maximum-speed-limit-50",
+    "split": "test"
+   },
+   "image": "data/train_ds/images/ecf2a3c6b5718472.jpg",
+   "sec": 1.47
+  },
+  {
+   "q": "이 도로의 제한속도는 몇 km/h인가요?",
+   "gt": "제한속도는 50km/h입니다.",
+   "pred": "제한속도는 50km/h입니다.",
+   "ok": true,
+   "meta": {
+    "source": "aihub",
+    "qtype": "speed_limit",
+    "key": "50",
+    "group": "s010013",
+    "split": "test"
+   },
+   "image": "data/train_ds/images/9d4672fcabe8f163.jpg",
+   "sec": 1.15
+  },
+  {
+   "q": "지금 우회전하려면 어떻게 해야 하나요?",
+   "gt": "가능합니다. 녹색 신호이므로 횡단보도 보행자에 주의하며 서행으로 우회전할 수 있습니다.",
+   "pred": "가능합니다. 녹색 신호이므로 횡단보도 보행자에 주의하며 서행으로 우회전할 수 있습니다.",
+   "ok": true,
+   "meta": {
+    "source": "aihub",
+    "qtype": "turn_right",
+    "key": "가능",
+    "group": "s010007",
+    "split": "test"
+   },
+   "image": "data/train_ds/images/da9803e43f775b61.jpg",
+   "sec": 1.58
+  },
+  {
+   "q": "지금 시속 70km로 달리고 있습니다. 속도를 줄여야 하나요?",
+   "gt": "예, 줄여야 합니다. 제한속도 60km/h 표지가 있어 70km/h는 10km/h 초과입니다.",
+   "pred": "예, 줄여야 합니다. 제한속도 60km/h 표지가 있어 70km/h는 10km/h 초과입니다.",
+   "ok": true,
+   "meta": {
+    "source": "aihub",
+    "qtype": "speed_judge",
+    "key": "예",
+    "group": "s010004",
+    "split": "test"
+   },
+   "image": "data/train_ds/images/c66ca06e81228ff5.jpg",
+   "sec": 1.66
+  },
+  {
+   "q": "비보호 표지가 없는 교차로입니다. 지금 좌회전할 수 있나요?",
+   "gt": "불가합니다. 녹색 신호지만 좌회전 화살표가 없어 좌회전할 수 없습니다.",
+   "pred": "불가합니다. 녹색 신호지만 좌회전 화살표가 없어 좌회전할 수 없습니다.",
+   "ok": true,
+   "meta": {
+    "source": "aihub",
+    "qtype": "turn_left",
+    "key": "불가",
+    "group": "s010013",
+    "split": "test"
+   },
+   "image": "data/train_ds/images/482d4bd6406c273e.jpg",
+   "sec": 1.52
+  },
+  {
+   "q": "지금 좌회전해도 되나요? (비보호 표지는 없습니다)",
+   "gt": "불가합니다. 녹색 신호지만 좌회전 화살표가 없어 좌회전할 수 없습니다.",
+   "pred": "불가합니다. 녹색 신호지만 좌회전 화살표가 없어 좌회전할 수 없습니다.",
+   "ok": true,
+   "meta": {
+    "source": "aihub",
+    "qtype": "turn_left",
+    "key": "불가",
+    "group": "s010007",
+    "split": "test"
+   },
+   "image": "data/train_ds/images/d4a9bed90ea016a2.jpg",
+   "sec": 1.5
+  },
+  {
+   "q": "지금 시속 90km로 달리고 있습니다. 속도를 줄여야 하나요?",
+   "gt": "예, 줄여야 합니다. 제한속도 80km/h 표지가 있어 90km/h는 10km/h 초과입니다.",
+   "pred": "예, 줄여야 합니다. 제한속도 80km/h 표지가 있어 90km/h는 10km/h 초과입니다.",
+   "ok": true,
+   "meta": {
+    "source": "aihub",
+    "qtype": "speed_judge",
+    "key": "예",
+    "group": "s010013",
+    "split": "test"
+   },
+   "image": "data/train_ds/images/0ac2dc8ccb5939c4.jpg",
+   "sec": 1.69
+  },
+  {
+   "q": "지금 시속 20km로 달리고 있습니다. 속도를 줄여야 하나요?",
+   "gt": "아니오, 제한속도 30km/h 이내이므로 줄이지 않아도 됩니다.",
+   "pred": "아니오, 제한속도 30km/h 이내이므로 줄이지 않아도 됩니다.",
+   "ok": true,
+   "meta": {
+    "source": "mapillary",
+    "qtype": "speed_judge",
+    "key": "아니오",
+    "group": "h0uv6jv0r4wd4vmicpitve",
+    "sign": "regulatory--maximum-speed-limit-30",
+    "split": "test"
+   },
+   "image": "data/train_ds/images/364e4558c33c3c24.jpg",
+   "sec": 1.82
+  },
+  {
+   "q": "표지판에 따르면 여기서 최고 속도는 얼마인가요?",
+   "gt": "제한속도는 70km/h입니다.",
+   "pred": "제한속도는 70km/h입니다.",
+   "ok": true,
+   "meta": {
+    "source": "aihub",
+    "qtype": "speed_limit",
+    "key": "70",
+    "group": "s010013",
+    "split": "test"
+   },
+   "image": "data/train_ds/images/a42508471e9f6738.jpg",
+   "sec": 1.16
+  },
+  {
+   "q": "이 도로의 제한속도는 몇 km/h인가요?",
+   "gt": "제한속도는 60km/h입니다.",
+   "pred": "제한속도는 60km/h입니다.",
+   "ok": true,
+   "meta": {
+    "source": "aihub",
+    "qtype": "speed_limit",
+    "key": "60",
+    "group": "s010004",
+    "split": "test"
+   },
+   "image": "data/train_ds/images/081b5f4ed991210e.jpg",
+   "sec": 1.15
+  },
+  {
+   "q": "지금 좌회전해도 되나요? (비보호 표지는 없습니다)",
+   "gt": "불가합니다. 녹색 신호지만 좌회전 화살표가 없어 좌회전할 수 없습니다.",
+   "pred": "불가합니다. 녹색 신호지만 좌회전 화살표가 없어 좌회전할 수 없습니다.",
+   "ok": true,
+   "meta": {
+    "source": "aihub",
+    "qtype": "turn_left",
+    "key": "불가",
+    "group": "s010014",
+    "split": "test"
+   },
+   "image": "data/train_ds/images/d03cb768345bdf87.jpg",
+   "sec": 1.49
+  },
+  {
+   "q": "표지판에 따르면 여기서 최고 속도는 얼마인가요?",
+   "gt": "제한속도는 40km/h입니다.",
+   "pred": "제한속도는 40km/h입니다.",
+   "ok": true,
+   "meta": {
+    "source": "aihub",
+    "qtype": "speed_limit",
+    "key": "40",
+    "group": "s010014",
+    "split": "test"
+   },
+   "image": "data/train_ds/images/9fb253abb226f9db.jpg",
+   "sec": 1.15
+  },
+  {
+   "q": "지금 시속 80km로 달리고 있습니다. 속도를 줄여야 하나요?",
+   "gt": "아니오, 제한속도 100km/h 이내이므로 줄이지 않아도 됩니다.",
+   "pred": "아니오, 제한속도 80km/h 이내이므로 줄이지 않아도 됩니다.",
+   "ok": true,
+   "meta": {
+    "source": "aihub",
+    "qtype": "speed_judge",
+    "key": "아니오",
+    "group": "s010014",
+    "split": "test"
+   },
+   "image": "data/train_ds/images/a641d752b616a3c3.jpg",
+   "sec": 1.49
+  },
+  {
+   "q": "지금 시속 40km로 달리고 있습니다. 속도를 줄여야 하나요?",
+   "gt": "아니오, 제한속도 60km/h 이내이므로 줄이지 않아도 됩니다.",
+   "pred": "아니오, 제한속도 60km/h 이내이므로 줄이지 않아도 됩니다.",
+   "ok": true,
+   "meta": {
+    "source": "aihub",
+    "qtype": "speed_judge",
+    "key": "아니오",
+    "group": "s010004",
+    "split": "test"
+   },
+   "image": "data/train_ds/images/081b5f4ed991210e.jpg",
+   "sec": 1.48
+  },
+  {
+   "q": "앞쪽 신호등에 무슨 불이 켜져 있나요?",
+   "gt": "녹색 신호입니다.",
+   "pred": "녹색 신호입니다.",
+   "ok": true,
+   "meta": {
+    "source": "aihub",
+    "qtype": "light_state",
+    "key": "녹색",
+    "group": "s010015",
+    "split": "test"
+   },
+   "image": "data/train_ds/images/b1992ce81d8fa5c5.jpg",
+   "sec": 1.02
+  },
+  {
+   "q": "지금 시속 30km로 달리고 있습니다. 속도를 줄여야 하나요?",
+   "gt": "아니오, 제한속도 30km/h 이내이므로 줄이지 않아도 됩니다.",
+   "pred": "아니오, 제한속도 30km/h 이내이므로 줄이지 않아도 됩니다.",
+   "ok": true,
+   "meta": {
+    "source": "aihub",
+    "qtype": "speed_judge",
+    "key": "아니오",
+    "group": "s010009",
+    "split": "test"
+   },
+   "image": "data/train_ds/images/d4cfa364aa45efda.jpg",
+   "sec": 1.47
+  },
+  {
+   "q": "표지판에 따르면 여기서 최고 속도는 얼마인가요?",
+   "gt": "제한속도는 60km/h입니다.",
+   "pred": "제한속도는 60km/h입니다.",
+   "ok": true,
+   "meta": {
+    "source": "aihub",
+    "qtype": "speed_limit",
+    "key": "60",
+    "group": "s010004",
+    "split": "test"
+   },
+   "image": "data/train_ds/images/c66ca06e81228ff5.jpg",
+   "sec": 1.14
+  },
+  {
+   "q": "지금 시속 50km로 달리고 있습니다. 속도를 줄여야 하나요?",
+   "gt": "아니오, 제한속도 70km/h 이내이므로 줄이지 않아도 됩니다.",
+   "pred": "아니오, 제한속도 60km/h 이내이므로 줄이지 않아도 됩니다.",
+   "ok": true,
+   "meta": {
+    "source": "aihub",
+    "qtype": "speed_judge",
+    "key": "아니오",
+    "group": "s010013",
+    "split": "test"
+   },
+   "image": "data/train_ds/images/9139474cf0276d35.jpg",
+   "sec": 1.47
+  },
+  {
+   "q": "지금 시속 120km로 달리고 있습니다. 속도를 줄여야 하나요?",
+   "gt": "예, 줄여야 합니다. 제한속도 100km/h 표지가 있어 120km/h는 20km/h 초과입니다.",
+   "pred": "예, 줄여야 합니다. 제한속도 100km/h 표지가 있어 120km/h는 20km/h 초과입니다.",
+   "ok": true,
+   "meta": {
+    "source": "aihub",
+    "qtype": "speed_judge",
+    "key": "예",
+    "group": "s010014",
+    "split": "test"
+   },
+   "image": "data/train_ds/images/23d319e13e321ddf.jpg",
+   "sec": 1.7
+  },
+  {
+   "q": "전방 신호를 보고, 지금 교차로를 직진 통과해도 되나요?",
+   "gt": "가능합니다. 차량 신호가 녹색이므로 주변을 살피며 직진할 수 있습니다.",
+   "pred": "가능합니다. 차량 신호가 녹색이므로 주변을 살피며 직진할 수 있습니다.",
+   "ok": true,
+   "meta": {
+    "source": "aihub",
+    "qtype": "go_straight",
+    "key": "가능",
+    "group": "s010004",
+    "split": "test"
+   },
+   "image": "data/train_ds/images/03463ddc75a50225.jpg",
+   "sec": 1.47
+  },
+  {
+   "q": "표지판에 따르면 여기서 최고 속도는 얼마인가요?",
+   "gt": "제한속도는 60km/h입니다.",
+   "pred": "제한속도는 60km/h입니다.",
+   "ok": true,
+   "meta": {
+    "source": "aihub",
+    "qtype": "speed_limit",
+    "key": "60",
+    "group": "s010015",
+    "split": "test"
+   },
+   "image": "data/train_ds/images/a82d62a074be8167.jpg",
+   "sec": 1.15
+  },
+  {
+   "q": "표지판에 따르면 여기서 최고 속도는 얼마인가요?",
+   "gt": "제한속도는 30km/h입니다.",
+   "pred": "제한속도는 30km/h입니다.",
+   "ok": true,
+   "meta": {
+    "source": "aihub",
+    "qtype": "speed_limit",
+    "key": "30",
+    "group": "s010013",
+    "split": "test"
+   },
+   "image": "data/train_ds/images/f60abe469aa20d3f.jpg",
+   "sec": 1.16
+  },
+  {
+   "q": "전방 신호를 보고, 지금 교차로를 직진 통과해도 되나요?",
+   "gt": "불가합니다. 차량 신호가 적색이므로 정지선 앞에서 정지해야 합니다.",
+   "pred": "불가합니다. 차량 신호가 적색이므로 정지선 앞에서 정지해야 합니다.",
+   "ok": true,
+   "meta": {
+    "source": "aihub",
+    "qtype": "go_straight",
+    "key": "불가",
+    "group": "s010007",
+    "split": "test"
+   },
+   "image": "data/train_ds/images/f14f55d7d5c4a58c.jpg",
+   "sec": 1.4
+  },
+  {
+   "q": "이 도로의 제한속도는 몇 km/h인가요?",
+   "gt": "제한속도는 100km/h입니다.",
+   "pred": "제한속도는 100km/h입니다.",
+   "ok": true,
+   "meta": {
+    "source": "aihub",
+    "qtype": "speed_limit",
+    "key": "100",
+    "group": "s010014",
+    "split": "test"
+   },
+   "image": "data/train_ds/images/a7fd600d99527e1c.jpg",
+   "sec": 1.17
+  },
+  {
+   "q": "지금 시속 30km로 달리고 있습니다. 속도를 줄여야 하나요?",
+   "gt": "아니오, 제한속도 30km/h 이내이므로 줄이지 않아도 됩니다.",
+   "pred": "아니오, 제한속도 50km/h 이내이므로 줄이지 않아도 됩니다.",
+   "ok": true,
+   "meta": {
+    "source": "aihub",
+    "qtype": "speed_judge",
+    "key": "아니오",
+    "group": "s010009",
+    "split": "test"
+   },
+   "image": "data/train_ds/images/d0f48d65de01de47.jpg",
+   "sec": 1.49
+  },
+  {
+   "q": "지금 시속 100km로 달리고 있습니다. 속도를 줄여야 하나요?",
+   "gt": "예, 줄여야 합니다. 제한속도 80km/h 표지가 있어 100km/h는 20km/h 초과입니다.",
+   "pred": "예, 줄여야 합니다. 제한속도 80km/h 표지가 있어 100km/h는 20km/h 초과입니다.",
+   "ok": true,
+   "meta": {
+    "source": "aihub",
+    "qtype": "speed_judge",
+    "key": "예",
+    "group": "s010013",
+    "split": "test"
+   },
+   "image": "data/train_ds/images/d0893fc6da822a83.jpg",
+   "sec": 1.69
+  },
+  {
+   "q": "이 도로의 제한속도는 몇 km/h인가요?",
+   "gt": "제한속도는 70km/h입니다.",
+   "pred": "제한속도는 70km/h입니다.",
+   "ok": true,
+   "meta": {
+    "source": "aihub",
+    "qtype": "speed_limit",
+    "key": "70",
+    "group": "s010004",
+    "split": "test"
+   },
+   "image": "data/train_ds/images/8f7a3e498a71e53c.jpg",
+   "sec": 1.15
+  },
+  {
+   "q": "자동차로 이 길에 들어가도 되나요?",
+   "gt": "불가합니다. 차량 통행금지 표지가 있어 진입할 수 없습니다.",
+   "pred": "가능합니다. 차량 신호가 녹색이므로 주변을 살피며 들어갈 수 있습니다.",
+   "ok": false,
+   "meta": {
+    "source": "mapillary",
+    "qtype": "sign_rule",
+    "key": "불가",
+    "group": "e7rj6o711qfe9p9lse48kz",
+    "sign": "regulatory--road-closed-to-vehicles",
+    "split": "test"
+   },
+   "image": "data/train_ds/images/68fc5b24042cfed6.jpg",
+   "sec": 1.71
+  },
+  {
+   "q": "표지판에 따르면 여기서 최고 속도는 얼마인가요?",
+   "gt": "제한속도는 100km/h입니다.",
+   "pred": "제한속도는 30km/h입니다.",
+   "ok": false,
+   "meta": {
+    "source": "aihub",
+    "qtype": "speed_limit",
+    "key": "100",
+    "group": "s010014",
+    "split": "test"
+   },
+   "image": "data/train_ds/images/0a90723645fef3aa.jpg",
+   "sec": 1.18
+  },
+  {
+   "q": "이 도로의 제한속도는 몇 km/h인가요?",
+   "gt": "제한속도는 60km/h입니다.",
+   "pred": "제한속도는 60km/h입니다.",
+   "ok": true,
+   "meta": {
+    "source": "aihub",
+    "qtype": "speed_limit",
+    "key": "60",
+    "group": "s010014",
+    "split": "test"
+   },
+   "image": "data/train_ds/images/259c6c480652c19a.jpg",
+   "sec": 1.15
+  },
+  {
+   "q": "전방 차량 신호등은 지금 어떤 신호인가요?",
+   "gt": "황색 신호입니다.",
+   "pred": "적색 신호입니다.",
+   "ok": false,
+   "meta": {
+    "source": "aihub",
+    "qtype": "light_state",
+    "key": "황색",
+    "group": "s010026",
+    "split": "test"
+   },
+   "image": "data/train_ds/images/d3da1644a966b957.jpg",
+   "sec": 1.03
+  },
+  {
+   "q": "지금 시속 50km로 달리고 있습니다. 속도를 줄여야 하나요?",
+   "gt": "예, 줄여야 합니다. 제한속도 30km/h 표지가 있어 50km/h는 20km/h 초과입니다.",
+   "pred": "아니오, 제한속도 60km/h 이내이므로 줄이지 않아도 됩니다.",
+   "ok": false,
+   "meta": {
+    "source": "aihub",
+    "qtype": "speed_judge",
+    "key": "예",
+    "group": "s010009",
+    "split": "test"
+   },
+   "image": "data/train_ds/images/aab3a7f03d6ce76b.jpg",
+   "sec": 1.5
+  },
+  {
+   "q": "지금 시속 80km로 달리고 있습니다. 속도를 줄여야 하나요?",
+   "gt": "예, 줄여야 합니다. 제한속도 70km/h 표지가 있어 80km/h는 10km/h 초과입니다.",
+   "pred": "예, 줄여야 합니다. 제한속도 70km/h 표지가 있어 80km/h는 10km/h 초과입니다.",
+   "ok": true,
+   "meta": {
+    "source": "aihub",
+    "qtype": "speed_judge",
+    "key": "예",
+    "group": "s010013",
+    "split": "test"
+   },
+   "image": "data/train_ds/images/029d94cb928c4be4.jpg",
+   "sec": 1.67
+  },
+  {
+   "q": "지금 우회전하려면 어떻게 해야 하나요?",
+   "gt": "가능합니다. 녹색 신호이므로 횡단보도 보행자에 주의하며 서행으로 우회전할 수 있습니다.",
+   "pred": "가능합니다. 녹색 신호이므로 횡단보도 보행자에 주의하며 서행으로 우회전할 수 있습니다.",
+   "ok": true,
+   "meta": {
+    "source": "aihub",
+    "qtype": "turn_right",
+    "key": "가능",
+    "group": "s010032",
+    "split": "test"
+   },
+   "image": "data/train_ds/images/e07295fa6f509374.jpg",
+   "sec": 1.56
+  },
+  {
+   "q": "지금 우회전하려면 어떻게 해야 하나요?",
+   "gt": "가능합니다. 녹색 신호이므로 횡단보도 보행자에 주의하며 서행으로 우회전할 수 있습니다.",
+   "pred": "가능합니다. 녹색 신호이므로 횡단보도 보행자에 주의하며 서행으로 우회전할 수 있습니다.",
+   "ok": true,
+   "meta": {
+    "source": "aihub",
+    "qtype": "turn_right",
+    "key": "가능",
+    "group": "s010032",
+    "split": "test"
+   },
+   "image": "data/train_ds/images/965a2c743ed07aad.jpg",
+   "sec": 1.59
+  },
+  {
+   "q": "표지판에 따르면 여기서 최고 속도는 얼마인가요?",
+   "gt": "제한속도는 40km/h입니다.",
+   "pred": "제한속도는 40km/h입니다.",
+   "ok": true,
+   "meta": {
+    "source": "aihub",
+    "qtype": "speed_limit",
+    "key": "40",
+    "group": "s010015",
+    "split": "test"
+   },
+   "image": "data/train_ds/images/43b5f28803276144.jpg",
+   "sec": 1.15
+  },
+  {
+   "q": "표지판에 따르면 여기서 최고 속도는 얼마인가요?",
+   "gt": "제한속도는 100km/h입니다.",
+   "pred": "제한속도는 60km/h입니다.",
+   "ok": false,
+   "meta": {
+    "source": "aihub",
+    "qtype": "speed_limit",
+    "key": "100",
+    "group": "s010014",
+    "split": "test"
+   },
+   "image": "data/train_ds/images/57baf5a7cd77ee4a.jpg",
+   "sec": 1.16
+  },
+  {
+   "q": "지금 시속 120km로 달리고 있습니다. 속도를 줄여야 하나요?",
+   "gt": "예, 줄여야 합니다. 제한속도 100km/h 표지가 있어 120km/h는 20km/h 초과입니다.",
+   "pred": "예, 줄여야 합니다. 제한속도 100km/h 표지가 있어 120km/h는 20km/h 초과입니다.",
+   "ok": true,
+   "meta": {
+    "source": "aihub",
+    "qtype": "speed_judge",
+    "key": "예",
+    "group": "s010014",
+    "split": "test"
+   },
+   "image": "data/train_ds/images/123f7043b3795eb0.jpg",
+   "sec": 1.7
+  },
+  {
+   "q": "표지판에 따르면 여기서 최고 속도는 얼마인가요?",
+   "gt": "제한속도는 40km/h입니다.",
+   "pred": "제한속도는 40km/h입니다.",
+   "ok": true,
+   "meta": {
+    "source": "aihub",
+    "qtype": "speed_limit",
+    "key": "40",
+    "group": "s010015",
+    "split": "test"
+   },
+   "image": "data/train_ds/images/56a4e3b118fa252d.jpg",
+   "sec": 1.15
+  },
+  {
+   "q": "지금 시속 70km로 달리고 있습니다. 속도를 줄여야 하나요?",
+   "gt": "예, 줄여야 합니다. 제한속도 60km/h 표지가 있어 70km/h는 10km/h 초과입니다.",
+   "pred": "예, 줄여야 합니다. 제한속도 60km/h 표지가 있어 70km/h는 10km/h 초과입니다.",
+   "ok": true,
+   "meta": {
+    "source": "aihub",
+    "qtype": "speed_judge",
+    "key": "예",
+    "group": "s010015",
+    "split": "test"
+   },
+   "image": "data/train_ds/images/a82d62a074be8167.jpg",
+   "sec": 1.65
+  },
+  {
+   "q": "이 도로의 제한속도는 몇 km/h인가요?",
+   "gt": "제한속도는 100km/h입니다.",
+   "pred": "제한속도는 70km/h입니다.",
+   "ok": false,
+   "meta": {
+    "source": "aihub",
+    "qtype": "speed_limit",
+    "key": "100",
+    "group": "s010014",
+    "split": "test"
+   },
+   "image": "data/train_ds/images/e7c1a524e2cbb8c8.jpg",
+   "sec": 1.15
+  },
+  {
+   "q": "이 도로의 제한속도는 몇 km/h인가요?",
+   "gt": "제한속도는 90km/h입니다.",
+   "pred": "제한속도는 60km/h입니다.",
+   "ok": false,
+   "meta": {
+    "source": "aihub",
+    "qtype": "speed_limit",
+    "key": "90",
+    "group": "s010013",
+    "split": "test"
+   },
+   "image": "data/train_ds/images/9ff6e99c0adaf616.jpg",
+   "sec": 1.16
+  },
+  {
+   "q": "이 도로의 제한속도는 몇 km/h인가요?",
+   "gt": "제한속도는 80km/h입니다.",
+   "pred": "제한속도는 80km/h입니다.",
+   "ok": true,
+   "meta": {
+    "source": "aihub",
+    "qtype": "speed_limit",
+    "key": "80",
+    "group": "s010015",
+    "split": "test"
+   },
+   "image": "data/train_ds/images/c8cb049e5f0698a9.jpg",
+   "sec": 1.21
+  },
+  {
+   "q": "이 도로의 제한속도는 몇 km/h인가요?",
+   "gt": "제한속도는 50km/h입니다.",
+   "pred": "제한속도는 50km/h입니다.",
+   "ok": true,
+   "meta": {
+    "source": "mapillary",
+    "qtype": "speed_limit",
+    "key": "50",
+    "group": "08uLnSciYzp31U7GPdtfAW",
+    "sign": "regulatory--maximum-speed-limit-50",
+    "split": "test"
+   },
+   "image": "data/train_ds/images/36862d5b4f4745d4.jpg",
+   "sec": 1.14
+  },
+  {
+   "q": "이 도로의 제한속도는 몇 km/h인가요?",
+   "gt": "제한속도는 50km/h입니다.",
+   "pred": "제한속도는 50km/h입니다.",
+   "ok": true,
+   "meta": {
+    "source": "aihub",
+    "qtype": "speed_limit",
+    "key": "50",
+    "group": "s010013",
+    "split": "test"
+   },
+   "image": "data/train_ds/images/a65ed5cdbd36a36f.jpg",
+   "sec": 1.13
+  },
+  {
+   "q": "표지판에 따르면 여기서 최고 속도는 얼마인가요?",
+   "gt": "제한속도는 100km/h입니다.",
+   "pred": "제한속도는 30km/h입니다.",
+   "ok": false,
+   "meta": {
+    "source": "aihub",
+    "qtype": "speed_limit",
+    "key": "100",
+    "group": "s010014",
+    "split": "test"
+   },
+   "image": "data/train_ds/images/23d319e13e321ddf.jpg",
+   "sec": 1.15
+  },
+  {
+   "q": "앞쪽 신호등에 무슨 불이 켜져 있나요?",
+   "gt": "녹색과 좌회전 화살표 신호입니다.",
+   "pred": "녹색 신호입니다.",
+   "ok": false,
+   "meta": {
+    "source": "aihub",
+    "qtype": "light_state",
+    "key": "녹색과 좌회전 화살표",
+    "group": "s010004",
+    "split": "test"
+   },
+   "image": "data/train_ds/images/03463ddc75a50225.jpg",
+   "sec": 1.02
+  },
+  {
+   "q": "표지판에 따르면 여기서 최고 속도는 얼마인가요?",
+   "gt": "제한속도는 70km/h입니다.",
+   "pred": "제한속도는 30km/h입니다.",
+   "ok": false,
+   "meta": {
+    "source": "aihub",
+    "qtype": "speed_limit",
+    "key": "70",
+    "group": "s010004",
+    "split": "test"
+   },
+   "image": "data/train_ds/images/04756e114392725d.jpg",
+   "sec": 1.14
+  },
+  {
+   "q": "이 도로의 제한속도는 몇 km/h인가요?",
+   "gt": "제한속도는 50km/h입니다.",
+   "pred": "제한속도는 30km/h입니다.",
+   "ok": false,
+   "meta": {
+    "source": "mapillary",
+    "qtype": "speed_limit",
+    "key": "50",
+    "group": "9Rw06ZJmC2QoInMeWdutsL",
+    "sign": "regulatory--maximum-speed-limit-50",
+    "split": "test"
+   },
+   "image": "data/train_ds/images/ecf2a3c6b5718472.jpg",
+   "sec": 1.15
+  },
+  {
+   "q": "비보호 표지가 없는 교차로입니다. 지금 좌회전할 수 있나요?",
+   "gt": "가능합니다. 좌회전 화살표 신호가 켜져 있으므로 좌회전 차로에서 좌회전할 수 있습니다.",
+   "pred": "불가합니다. 녹색 신호지만 좌회전 화살표가 없어 좌회전할 수 없습니다.",
+   "ok": false,
+   "meta": {
+    "source": "aihub",
+    "qtype": "turn_left",
+    "key": "가능",
+    "group": "s010004",
+    "split": "test"
+   },
+   "image": "data/train_ds/images/03463ddc75a50225.jpg",
+   "sec": 1.53
+  },
+  {
+   "q": "지금 시속 100km로 달리고 있습니다. 속도를 줄여야 하나요?",
+   "gt": "아니오, 제한속도 100km/h 이내이므로 줄이지 않아도 됩니다.",
+   "pred": "아니오, 제한속도 100km/h 이내이므로 줄이지 않아도 됩니다.",
+   "ok": true,
+   "meta": {
+    "source": "aihub",
+    "qtype": "speed_judge",
+    "key": "아니오",
+    "group": "s010014",
+    "split": "test"
+   },
+   "image": "data/train_ds/images/e7c1a524e2cbb8c8.jpg",
+   "sec": 1.52
+  },
+  {
+   "q": "이 도로의 제한속도는 몇 km/h인가요?",
+   "gt": "제한속도는 100km/h입니다.",
+   "pred": "제한속도는 60km/h입니다.",
+   "ok": false,
+   "meta": {
+    "source": "aihub",
+    "qtype": "speed_limit",
+    "key": "100",
+    "group": "s010009",
+    "split": "test"
+   },
+   "image": "data/train_ds/images/9878688ee599bef0.jpg",
+   "sec": 1.15
+  },
+  {
+   "q": "전방 신호를 보고, 지금 교차로를 직진 통과해도 되나요?",
+   "gt": "가능합니다. 차량 신호가 녹색이므로 주변을 살피며 직진할 수 있습니다.",
+   "pred": "가능합니다. 차량 신호가 녹색이므로 주변을 살피며 직진할 수 있습니다.",
+   "ok": true,
+   "meta": {
+    "source": "aihub",
+    "qtype": "go_straight",
+    "key": "가능",
+    "group": "s010014",
+    "split": "test"
+   },
+   "image": "data/train_ds/images/d03cb768345bdf87.jpg",
+   "sec": 1.45
+  },
+  {
+   "q": "여기서 유턴할 수 있나요?",
+   "gt": "가능합니다. 유턴 표지가 있으므로 보조표지(신호 조건 등)를 지키며 유턴 구역에서 유턴할 수 있습니다.",
+   "pred": "가능합니다. 유턴 표지가 있으므로 보조표지(신호 조건 등)를 지키며 보조표지(전방 화살표 등)를 지키며 유턴 구역에서 유턴할 수 있습니다.",
+   "ok": true,
+   "meta": {
+    "source": "mapillary",
+    "qtype": "sign_rule",
+    "key": "가능",
+    "group": "08uLnSciYzp31U7GPdtfAW",
+    "sign": "regulatory--u-turn",
+    "split": "test"
+   },
+   "image": "data/train_ds/images/86a4cadcc55f02ad.jpg",
+   "sec": 2.0
+  },
+  {
+   "q": "지금 좌회전해도 되나요? (비보호 표지는 없습니다)",
+   "gt": "불가합니다. 황색 신호이고 좌회전 화살표가 없어 좌회전할 수 없습니다.",
+   "pred": "불가합니다. 녹색 신호지만 좌회전 화살표가 없어 좌회전할 수 없습니다.",
+   "ok": true,
+   "meta": {
+    "source": "aihub",
+    "qtype": "turn_left",
+    "key": "불가",
+    "group": "s010013",
+    "split": "test"
+   },
+   "image": "data/train_ds/images/62e44bffcef06f3f.jpg",
+   "sec": 1.49
+  },
+  {
+   "q": "지금 시속 20km로 달리고 있습니다. 속도를 줄여야 하나요?",
+   "gt": "아니오, 제한속도 30km/h 이내이므로 줄이지 않아도 됩니다.",
+   "pred": "아니오, 제한속도 30km/h 이내이므로 줄이지 않아도 됩니다.",
+   "ok": true,
+   "meta": {
+    "source": "aihub",
+    "qtype": "speed_judge",
+    "key": "아니오",
+    "group": "s010009",
+    "split": "test"
+   },
+   "image": "data/train_ds/images/9d4fb143fca6aeb6.jpg",
+   "sec": 1.47
+  },
+  {
+   "q": "여기서 좌회전할 수 있나요?",
+   "gt": "불가합니다. 좌회전 금지 표지가 있어 이 지점에서 좌회전할 수 없습니다.",
+   "pred": "가능합니다. 좌회전 화살표 신호가 켜져 있으므로 좌회전 차로에서 좌회전할 수 있습니다.",
+   "ok": false,
+   "meta": {
+    "source": "mapillary",
+    "qtype": "sign_rule",
+    "key": "불가",
+    "group": "9Rw06ZJmC2QoInMeWdutsL",
+    "sign": "regulatory--no-left-turn",
+    "split": "test"
+   },
+   "image": "data/train_ds/images/1b6ebc4e5d9b606a.jpg",
+   "sec": 1.61
+  },
+  {
+   "q": "이 도로의 제한속도는 몇 km/h인가요?",
+   "gt": "제한속도는 100km/h입니다.",
+   "pred": "제한속도는 100km/h입니다.",
+   "ok": true,
+   "meta": {
+    "source": "aihub",
+    "qtype": "speed_limit",
+    "key": "100",
+    "group": "s010014",
+    "split": "test"
+   },
+   "image": "data/train_ds/images/123f7043b3795eb0.jpg",
+   "sec": 1.16
+  },
+  {
+   "q": "표지판에 따르면 여기서 최고 속도는 얼마인가요?",
+   "gt": "제한속도는 100km/h입니다.",
+   "pred": "제한속도는 50km/h입니다.",
+   "ok": false,
+   "meta": {
+    "source": "aihub",
+    "qtype": "speed_limit",
+    "key": "100",
+    "group": "s010004",
+    "split": "test"
+   },
+   "image": "data/train_ds/images/704e23eb41383613.jpg",
+   "sec": 1.14
+  },
+  {
+   "q": "전방 차량 신호등은 지금 어떤 신호인가요?",
+   "gt": "녹색 신호입니다.",
+   "pred": "녹색 신호입니다.",
+   "ok": true,
+   "meta": {
+    "source": "aihub",
+    "qtype": "light_state",
+    "key": "녹색",
+    "group": "s010032",
+    "split": "test"
+   },
+   "image": "data/train_ds/images/959a4b35707e66c8.jpg",
+   "sec": 1.02
+  },
+  {
+   "q": "표지판에 따르면 여기서 최고 속도는 얼마인가요?",
+   "gt": "제한속도는 60km/h입니다.",
+   "pred": "제한속도는 60km/h입니다.",
+   "ok": true,
+   "meta": {
+    "source": "mapillary",
+    "qtype": "speed_limit",
+    "key": "60",
+    "group": "g1Tt9ERp1AQjBRa0iv_b4Q",
+    "sign": "regulatory--maximum-speed-limit-60",
+    "split": "test"
+   },
+   "image": "data/train_ds/images/f8ba69fb33260f8b.jpg",
+   "sec": 1.45
+  },
+  {
+   "q": "지금 시속 30km로 달리고 있습니다. 속도를 줄여야 하나요?",
+   "gt": "아니오, 제한속도 50km/h 이내이므로 줄이지 않아도 됩니다.",
+   "pred": "아니오, 제한속도 50km/h 이내이므로 줄이지 않아도 됩니다.",
+   "ok": true,
+   "meta": {
+    "source": "aihub",
+    "qtype": "speed_judge",
+    "key": "아니오",
+    "group": "s010013",
+    "split": "test"
+   },
+   "image": "data/train_ds/images/f997131597073a1b.jpg",
+   "sec": 1.49
+  },
+  {
+   "q": "표지판에 따르면 여기서 최고 속도는 얼마인가요?",
+   "gt": "제한속도는 70km/h입니다.",
+   "pred": "제한속도는 70km/h입니다.",
+   "ok": true,
+   "meta": {
+    "source": "aihub",
+    "qtype": "speed_limit",
+    "key": "70",
+    "group": "s010004",
+    "split": "test"
+   },
+   "image": "data/train_ds/images/bd9f5be78c44b616.jpg",
+   "sec": 1.13
+  },
+  {
+   "q": "비보호 표지가 없는 교차로입니다. 지금 좌회전할 수 있나요?",
+   "gt": "불가합니다. 황색 신호이고 좌회전 화살표가 없어 좌회전할 수 없습니다.",
+   "pred": "불가합니다. 적색 신호이고 좌회전 화살표가 없어 좌회전할 수 없습니다.",
+   "ok": true,
+   "meta": {
+    "source": "aihub",
+    "qtype": "turn_left",
+    "key": "불가",
+    "group": "s010026",
+    "split": "test"
+   },
+   "image": "data/train_ds/images/d3da1644a966b957.jpg",
+   "sec": 1.51
+  },
+  {
+   "q": "이 주의 표지는 무엇을 뜻하나요?",
+   "gt": "전방 도로 우측이 좁아진다는 주의 표지입니다. 감속하고 차로 변경에 대비합니다.",
+   "pred": "우측에서 차량이 합류한다는 주의 표지입니다. 합류 차량에 주의하며 감속합니다.",
+   "ok": false,
+   "meta": {
+    "source": "mapillary",
+    "qtype": "sign_rule",
+    "key": "좁아",
+    "group": "9Rw06ZJmC2QoInMeWdutsL",
+    "sign": "warning--road-narrows-right",
+    "split": "test"
+   },
+   "image": "data/train_ds/images/baefd55e87c8866f.jpg",
+   "sec": 1.48
+  },
+  {
+   "q": "이 도로의 제한속도는 몇 km/h인가요?",
+   "gt": "제한속도는 60km/h입니다.",
+   "pred": "제한속도는 60km/h입니다.",
+   "ok": true,
+   "meta": {
+    "source": "aihub",
+    "qtype": "speed_limit",
+    "key": "60",
+    "group": "s010015",
+    "split": "test"
+   },
+   "image": "data/train_ds/images/d0c955b55ef9dc31.jpg",
+   "sec": 1.13
+  },
+  {
+   "q": "이 도로의 제한속도는 몇 km/h인가요?",
+   "gt": "제한속도는 60km/h입니다.",
+   "pred": "제한속도는 60km/h입니다.",
+   "ok": true,
+   "meta": {
+    "source": "aihub",
+    "qtype": "speed_limit",
+    "key": "60",
+    "group": "s010014",
+    "split": "test"
+   },
+   "image": "data/train_ds/images/8056941b191a5c0a.jpg",
+   "sec": 1.14
+  },
+  {
+   "q": "지금 시속 20km로 달리고 있습니다. 속도를 줄여야 하나요?",
+   "gt": "아니오, 제한속도 30km/h 이내이므로 줄이지 않아도 됩니다.",
+   "pred": "아니오, 제한속도 30km/h 이내이므로 줄이지 않아도 됩니다.",
+   "ok": true,
+   "meta": {
+    "source": "aihub",
+    "qtype": "speed_judge",
+    "key": "아니오",
+    "group": "s010015",
+    "split": "test"
+   },
+   "image": "data/train_ds/images/a017ee5e69761e6e.jpg",
+   "sec": 1.48
+  },
+  {
+   "q": "이 도로의 제한속도는 몇 km/h인가요?",
+   "gt": "제한속도는 60km/h입니다.",
+   "pred": "제한속도는 60km/h입니다.",
+   "ok": true,
+   "meta": {
+    "source": "aihub",
+    "qtype": "speed_limit",
+    "key": "60",
+    "group": "s010004",
+    "split": "test"
+   },
+   "image": "data/train_ds/images/beb8f574f96ce375.jpg",
+   "sec": 1.13
+  },
+  {
+   "q": "지금 시속 90km로 달리고 있습니다. 속도를 줄여야 하나요?",
+   "gt": "예, 줄여야 합니다. 제한속도 70km/h 표지가 있어 90km/h는 20km/h 초과입니다.",
+   "pred": "예, 줄여야 합니다. 제한속도 70km/h 표지가 있어 90km/h는 20km/h 초과입니다.",
+   "ok": true,
+   "meta": {
+    "source": "aihub",
+    "qtype": "speed_judge",
+    "key": "예",
+    "group": "s010013",
+    "split": "test"
+   },
+   "image": "data/train_ds/images/9920d5eac9748317.jpg",
+   "sec": 1.64
+  },
+  {
+   "q": "지금 시속 100km로 달리고 있습니다. 속도를 줄여야 하나요?",
+   "gt": "예, 줄여야 합니다. 제한속도 90km/h 표지가 있어 100km/h는 10km/h 초과입니다.",
+   "pred": "아니오, 제한속도 100km/h 이내이므로 줄이지 않아도 됩니다.",
+   "ok": false,
+   "meta": {
+    "source": "aihub",
+    "qtype": "speed_judge",
+    "key": "예",
+    "group": "s010013",
+    "split": "test"
+   },
+   "image": "data/train_ds/images/9ff6e99c0adaf616.jpg",
+   "sec": 1.48
+  },
+  {
+   "q": "지금 시속 80km로 달리고 있습니다. 속도를 줄여야 하나요?",
+   "gt": "예, 줄여야 합니다. 제한속도 70km/h 표지가 있어 80km/h는 10km/h 초과입니다.",
+   "pred": "예, 줄여야 합니다. 제한속도 70km/h 표지가 있어 80km/h는 10km/h 초과입니다.",
+   "ok": true,
+   "meta": {
+    "source": "aihub",
+    "qtype": "speed_judge",
+    "key": "예",
+    "group": "s010004",
+    "split": "test"
+   },
+   "image": "data/train_ds/images/8f16d9fde431fdd5.jpg",
+   "sec": 1.65
+  },
+  {
+   "q": "이 신호에서 바로 직진해도 될까요?",
+   "gt": "불가합니다. 황색 신호이므로 정지선 앞에 정지해야 하며, 이미 교차로에 진입한 경우에만 신속히 빠져나갑니다.",
+   "pred": "가능합니다. 차량 신호가 녹색이므로 주변을 살피며 직진할 수 있습니다.",
+   "ok": false,
+   "meta": {
+    "source": "aihub",
+    "qtype": "go_straight",
+    "key": "불가",
+    "group": "s010013",
+    "split": "test"
+   },
+   "image": "data/train_ds/images/62e44bffcef06f3f.jpg",
+   "sec": 1.41
+  },
+  {
+   "q": "높이 4.9m인 화물차입니다. 이 앞을 지나가도 되나요?",
+   "gt": "불가합니다. 높이제한 4.5m 표지가 있어 4.9m 차량은 통과할 수 없습니다.",
+   "pred": "가능합니다. 높이제한이 4.5m이므로 4.9m 차량은 통과할 수 있습니다.",
+   "ok": false,
+   "meta": {
+    "source": "aihub",
+    "qtype": "height_judge",
+    "key": "불가",
+    "group": "s010015",
+    "split": "test"
+   },
+   "image": "data/train_ds/images/43b5f28803276144.jpg",
+   "sec": 1.57
+  },
+  {
+   "q": "지금 우회전하려면 어떻게 해야 하나요?",
+   "gt": "가능합니다. 녹색 신호이므로 횡단보도 보행자에 주의하며 서행으로 우회전할 수 있습니다.",
+   "pred": "가능합니다. 녹색 신호이므로 횡단보도 보행자에 주의하며 서행으로 우회전할 수 있습니다.",
+   "ok": true,
+   "meta": {
+    "source": "aihub",
+    "qtype": "turn_right",
+    "key": "가능",
+    "group": "s010014",
+    "split": "test"
+   },
+   "image": "data/train_ds/images/d03cb768345bdf87.jpg",
+   "sec": 1.54
+  },
+  {
+   "q": "지금 시속 70km로 달리고 있습니다. 속도를 줄여야 하나요?",
+   "gt": "예, 줄여야 합니다. 제한속도 60km/h 표지가 있어 70km/h는 10km/h 초과입니다.",
+   "pred": "예, 줄여야 합니다. 제한속도 60km/h 표지가 있어 70km/h는 10km/h 초과입니다.",
+   "ok": true,
+   "meta": {
+    "source": "aihub",
+    "qtype": "speed_judge",
+    "key": "예",
+    "group": "s010015",
+    "split": "test"
+   },
+   "image": "data/train_ds/images/df1eb124a719fb6d.jpg",
+   "sec": 1.64
+  },
+  {
+   "q": "지금 시속 40km로 달리고 있습니다. 속도를 줄여야 하나요?",
+   "gt": "아니오, 제한속도 60km/h 이내이므로 줄이지 않아도 됩니다.",
+   "pred": "아니오, 제한속도 60km/h 이내이므로 줄이지 않아도 됩니다.",
+   "ok": true,
+   "meta": {
+    "source": "aihub",
+    "qtype": "speed_judge",
+    "key": "아니오",
+    "group": "s010015",
+    "split": "test"
+   },
+   "image": "data/train_ds/images/d0c955b55ef9dc31.jpg",
+   "sec": 1.46
+  },
+  {
+   "q": "지금 시속 90km로 달리고 있습니다. 속도를 줄여야 하나요?",
+   "gt": "예, 줄여야 합니다. 제한속도 70km/h 표지가 있어 90km/h는 20km/h 초과입니다.",
+   "pred": "예, 줄여야 합니다. 제한속도 70km/h 표지가 있어 90km/h는 20km/h 초과입니다.",
+   "ok": true,
+   "meta": {
+    "source": "aihub",
+    "qtype": "speed_judge",
+    "key": "예",
+    "group": "s010004",
+    "split": "test"
+   },
+   "image": "data/train_ds/images/bd9f5be78c44b616.jpg",
+   "sec": 1.67
+  },
+  {
+   "q": "지금 시속 80km로 달리고 있습니다. 속도를 줄여야 하나요?",
+   "gt": "아니오, 제한속도 90km/h 이내이므로 줄이지 않아도 됩니다.",
+   "pred": "예, 줄여야 합니다. 제한속도 60km/h 표지가 있어 80km/h는 20km/h 초과입니다.",
+   "ok": false,
+   "meta": {
+    "source": "aihub",
+    "qtype": "speed_judge",
+    "key": "아니오",
+    "group": "s010014",
+    "split": "test"
+   },
+   "image": "data/train_ds/images/91902e2332281b87.jpg",
+   "sec": 1.65
+  },
+  {
+   "q": "지금 시속 100km로 달리고 있습니다. 속도를 줄여야 하나요?",
+   "gt": "예, 줄여야 합니다. 제한속도 80km/h 표지가 있어 100km/h는 20km/h 초과입니다.",
+   "pred": "예, 줄여야 합니다. 제한속도 80km/h 표지가 있어 100km/h는 20km/h 초과입니다.",
+   "ok": true,
+   "meta": {
+    "source": "aihub",
+    "qtype": "speed_judge",
+    "key": "예",
+    "group": "s010015",
+    "split": "test"
+   },
+   "image": "data/train_ds/images/d4a0073163df9674.jpg",
+   "sec": 1.67
+  },
+  {
+   "q": "높이 4.7m인 화물차입니다. 이 앞을 지나가도 되나요?",
+   "gt": "불가합니다. 높이제한 4.5m 표지가 있어 4.7m 차량은 통과할 수 없습니다.",
+   "pred": "불가합니다. 높이제한 4.5m 표지가 있어 4.7m 차량은 통과할 수 없습니다.",
+   "ok": true,
+   "meta": {
+    "source": "aihub",
+    "qtype": "height_judge",
+    "key": "불가",
+    "group": "s010015",
+    "split": "test"
+   },
+   "image": "data/train_ds/images/cdf4ec7fad21a3fa.jpg",
+   "sec": 1.58
+  },
+  {
+   "q": "이 도로의 제한속도는 몇 km/h인가요?",
+   "gt": "제한속도는 50km/h입니다.",
+   "pred": "제한속도는 50km/h입니다.",
+   "ok": true,
+   "meta": {
+    "source": "mapillary",
+    "qtype": "speed_limit",
+    "key": "50",
+    "group": "08uLnSciYzp31U7GPdtfAW",
+    "sign": "regulatory--maximum-speed-limit-50",
+    "split": "test"
+   },
+   "image": "data/train_ds/images/4edb85c0260f7dcd.jpg",
+   "sec": 1.12
+  },
+  {
+   "q": "지금 시속 90km로 달리고 있습니다. 속도를 줄여야 하나요?",
+   "gt": "아니오, 제한속도 100km/h 이내이므로 줄이지 않아도 됩니다.",
+   "pred": "예, 줄여야 합니다. 제한속도 60km/h 표지가 있어 90km/h는 30km/h 초과입니다.",
+   "ok": false,
+   "meta": {
+    "source": "aihub",
+    "qtype": "speed_judge",
+    "key": "아니오",
+    "group": "s010009",
+    "split": "test"
+   },
+   "image": "data/train_ds/images/9878688ee599bef0.jpg",
+   "sec": 1.64
+  },
+  {
+   "q": "지금 좌회전해도 되나요? (비보호 표지는 없습니다)",
+   "gt": "불가합니다. 녹색 신호지만 좌회전 화살표가 없어 좌회전할 수 없습니다.",
+   "pred": "불가합니다. 녹색 신호지만 좌회전 화살표가 없어 좌회전할 수 없습니다.",
+   "ok": true,
+   "meta": {
+    "source": "aihub",
+    "qtype": "turn_left",
+    "key": "불가",
+    "group": "s010013",
+    "split": "test"
+   },
+   "image": "data/train_ds/images/e9529b73c16458f4.jpg",
+   "sec": 1.47
+  },
+  {
+   "q": "비보호 표지가 없는 교차로입니다. 지금 좌회전할 수 있나요?",
+   "gt": "불가합니다. 녹색 신호지만 좌회전 화살표가 없어 좌회전할 수 없습니다.",
+   "pred": "불가합니다. 녹색 신호지만 좌회전 화살표가 없어 좌회전할 수 없습니다.",
+   "ok": true,
+   "meta": {
+    "source": "aihub",
+    "qtype": "turn_left",
+    "key": "불가",
+    "group": "s010007",
+    "split": "test"
+   },
+   "image": "data/train_ds/images/da9803e43f775b61.jpg",
+   "sec": 1.49
+  },
+  {
+   "q": "지금 좌회전해도 되나요? (비보호 표지는 없습니다)",
+   "gt": "불가합니다. 녹색 신호지만 좌회전 화살표가 없어 좌회전할 수 없습니다.",
+   "pred": "불가합니다. 녹색 신호지만 좌회전 화살표가 없어 좌회전할 수 없습니다.",
+   "ok": true,
+   "meta": {
+    "source": "aihub",
+    "qtype": "turn_left",
+    "key": "불가",
+    "group": "s010007",
+    "split": "test"
+   },
+   "image": "data/train_ds/images/5f7da67f5270b4e6.jpg",
+   "sec": 1.46
+  },
+  {
+   "q": "지금 시속 110km로 달리고 있습니다. 속도를 줄여야 하나요?",
+   "gt": "예, 줄여야 합니다. 제한속도 100km/h 표지가 있어 110km/h는 10km/h 초과입니다.",
+   "pred": "예, 줄여야 합니다. 제한속도 100km/h 표지가 있어 110km/h는 10km/h 초과입니다.",
+   "ok": true,
+   "meta": {
+    "source": "aihub",
+    "qtype": "speed_judge",
+    "key": "예",
+    "group": "s010004",
+    "split": "test"
+   },
+   "image": "data/train_ds/images/309dfaada1e9ccda.jpg",
+   "sec": 1.67
+  },
+  {
+   "q": "지금 시속 90km로 달리고 있습니다. 속도를 줄여야 하나요?",
+   "gt": "아니오, 제한속도 100km/h 이내이므로 줄이지 않아도 됩니다.",
+   "pred": "아니오, 제한속도 100km/h 이내이므로 줄이지 않아도 됩니다.",
+   "ok": true,
+   "meta": {
+    "source": "aihub",
+    "qtype": "speed_judge",
+    "key": "아니오",
+    "group": "s010004",
+    "split": "test"
+   },
+   "image": "data/train_ds/images/704e23eb41383613.jpg",
+   "sec": 1.47
+  },
+  {
+   "q": "지금 정지선을 지나 직진해도 되나요?",
+   "gt": "가능합니다. 차량 신호가 녹색이므로 주변을 살피며 직진할 수 있습니다.",
+   "pred": "가능합니다. 차량 신호가 녹색이므로 주변을 살피며 직진할 수 있습니다.",
+   "ok": true,
+   "meta": {
+    "source": "aihub",
+    "qtype": "go_straight",
+    "key": "가능",
+    "group": "s010007",
+    "split": "test"
+   },
+   "image": "data/train_ds/images/5f7da67f5270b4e6.jpg",
+   "sec": 1.4
+  },
+  {
+   "q": "지금 우회전하려면 어떻게 해야 하나요?",
+   "gt": "일시정지 후 가능합니다. 차량 신호가 적색이면 정지선 앞에서 반드시 일시정지한 뒤 보행자가 없을 때 서행하며 우회전합니다.",
+   "pred": "일시정지 후 가능합니다. 차량 신호가 적색이면 정지선 앞에서 반드시 일시정지한 뒤 보행자가 없을 때 서행으로 우회전할 수 있습니다.",
+   "ok": true,
+   "meta": {
+    "source": "aihub",
+    "qtype": "turn_right",
+    "key": "일시정지",
+    "group": "s010007",
+    "split": "test"
+   },
+   "image": "data/train_ds/images/f14f55d7d5c4a58c.jpg",
+   "sec": 1.82
+  },
+  {
+   "q": "지금 시속 50km로 달리고 있습니다. 속도를 줄여야 하나요?",
+   "gt": "예, 줄여야 합니다. 제한속도 40km/h 표지가 있어 50km/h는 10km/h 초과입니다.",
+   "pred": "아니오, 제한속도 60km/h 이내이므로 줄이지 않아도 됩니다.",
+   "ok": false,
+   "meta": {
+    "source": "aihub",
+    "qtype": "speed_judge",
+    "key": "예",
+    "group": "s010014",
+    "split": "test"
+   },
+   "image": "data/train_ds/images/0ffdfd1e527716c2.jpg",
+   "sec": 1.46
+  },
+  {
+   "q": "지금 시속 40km로 달리고 있습니다. 속도를 줄여야 하나요?",
+   "gt": "아니오, 제한속도 40km/h 이내이므로 줄이지 않아도 됩니다.",
+   "pred": "아니오, 제한속도 60km/h 이내이므로 줄이지 않아도 됩니다.",
+   "ok": true,
+   "meta": {
+    "source": "aihub",
+    "qtype": "speed_judge",
+    "key": "아니오",
+    "group": "s010015",
+    "split": "test"
+   },
+   "image": "data/train_ds/images/269880cb5147357f.jpg",
+   "sec": 1.45
+  },
+  {
+   "q": "이 신호에서 우회전해도 되나요?",
+   "gt": "가능합니다. 녹색 신호이므로 횡단보도 보행자에 주의하며 서행으로 우회전할 수 있습니다.",
+   "pred": "가능합니다. 녹색 신호이므로 횡단보도 보행자에 주의하며 서행으로 우회전할 수 있습니다.",
+   "ok": true,
+   "meta": {
+    "source": "aihub",
+    "qtype": "turn_right",
+    "key": "가능",
+    "group": "s010007",
+    "split": "test"
+   },
+   "image": "data/train_ds/images/d4a9bed90ea016a2.jpg",
+   "sec": 1.56
+  },
+  {
+   "q": "앞쪽 신호등에 무슨 불이 켜져 있나요?",
+   "gt": "녹색 신호입니다.",
+   "pred": "녹색 신호입니다.",
+   "ok": true,
+   "meta": {
+    "source": "aihub",
+    "qtype": "light_state",
+    "key": "녹색",
+    "group": "s010015",
+    "split": "test"
+   },
+   "image": "data/train_ds/images/f3f166e9e8d7cdd8.jpg",
+   "sec": 1.01
+  },
+  {
+   "q": "지금 시속 70km로 달리고 있습니다. 속도를 줄여야 하나요?",
+   "gt": "아니오, 제한속도 70km/h 이내이므로 줄이지 않아도 됩니다.",
+   "pred": "아니오, 제한속도 70km/h 이내이므로 줄이지 않아도 됩니다.",
+   "ok": true,
+   "meta": {
+    "source": "aihub",
+    "qtype": "speed_judge",
+    "key": "아니오",
+    "group": "s010013",
+    "split": "test"
+   },
+   "image": "data/train_ds/images/a42508471e9f6738.jpg",
+   "sec": 1.45
+  },
+  {
+   "q": "이 도로의 제한속도는 몇 km/h인가요?",
+   "gt": "제한속도는 100km/h입니다.",
+   "pred": "제한속도는 30km/h입니다.",
+   "ok": false,
+   "meta": {
+    "source": "aihub",
+    "qtype": "speed_limit",
+    "key": "100",
+    "group": "s010004",
+    "split": "test"
+   },
+   "image": "data/train_ds/images/309dfaada1e9ccda.jpg",
+   "sec": 1.12
+  },
+  {
+   "q": "지금 좌회전해도 되나요? (비보호 표지는 없습니다)",
+   "gt": "불가합니다. 녹색 신호지만 좌회전 화살표가 없어 좌회전할 수 없습니다.",
+   "pred": "불가합니다. 녹색 신호지만 좌회전 화살표가 없어 좌회전할 수 없습니다.",
+   "ok": true,
+   "meta": {
+    "source": "aihub",
+    "qtype": "turn_left",
+    "key": "불가",
+    "group": "s010032",
+    "split": "test"
+   },
+   "image": "data/train_ds/images/959a4b35707e66c8.jpg",
+   "sec": 1.46
+  },
+  {
+   "q": "지금 정지선을 지나 직진해도 되나요?",
+   "gt": "불가합니다. 황색 신호이므로 정지선 앞에 정지해야 하며, 이미 교차로에 진입한 경우에만 신속히 빠져나갑니다.",
+   "pred": "가능합니다. 차량 신호가 적색이므로 정지선 앞에서 정지한 뒤 보행자가 없을 때 서행으로 직진할 수 있습니다.",
+   "ok": false,
+   "meta": {
+    "source": "aihub",
+    "qtype": "go_straight",
+    "key": "불가",
+    "group": "s010026",
+    "split": "test"
+   },
+   "image": "data/train_ds/images/d3da1644a966b957.jpg",
+   "sec": 1.66
+  },
+  {
+   "q": "지금 좌회전해도 되나요? (비보호 표지는 없습니다)",
+   "gt": "불가합니다. 녹색 신호지만 좌회전 화살표가 없어 좌회전할 수 없습니다.",
+   "pred": "불가합니다. 녹색 신호지만 좌회전 화살표가 없어 좌회전할 수 없습니다.",
+   "ok": true,
+   "meta": {
+    "source": "aihub",
+    "qtype": "turn_left",
+    "key": "불가",
+    "group": "s010032",
+    "split": "test"
+   },
+   "image": "data/train_ds/images/e07295fa6f509374.jpg",
+   "sec": 1.47
+  },
+  {
+   "q": "지금 시속 30km로 달리고 있습니다. 속도를 줄여야 하나요?",
+   "gt": "아니오, 제한속도 40km/h 이내이므로 줄이지 않아도 됩니다.",
+   "pred": "아니오, 제한속도 40km/h 이내이므로 줄이지 않아도 됩니다.",
+   "ok": true,
+   "meta": {
+    "source": "aihub",
+    "qtype": "speed_judge",
+    "key": "아니오",
+    "group": "s010015",
+    "split": "test"
+   },
+   "image": "data/train_ds/images/a331689b6d3e55af.jpg",
+   "sec": 1.48
+  },
+  {
+   "q": "이 도로의 제한속도는 몇 km/h인가요?",
+   "gt": "제한속도는 60km/h입니다.",
+   "pred": "제한속도는 60km/h입니다.",
+   "ok": true,
+   "meta": {
+    "source": "aihub",
+    "qtype": "speed_limit",
+    "key": "60",
+    "group": "s010004",
+    "split": "test"
+   },
+   "image": "data/train_ds/images/9d696d6c6358bba9.jpg",
+   "sec": 1.13
+  },
+  {
+   "q": "이 도로의 제한속도는 몇 km/h인가요?",
+   "gt": "제한속도는 80km/h입니다.",
+   "pred": "제한속도는 80km/h입니다.",
+   "ok": true,
+   "meta": {
+    "source": "aihub",
+    "qtype": "speed_limit",
+    "key": "80",
+    "group": "s010015",
+    "split": "test"
+   },
+   "image": "data/train_ds/images/d4a0073163df9674.jpg",
+   "sec": 1.11
+  },
+  {
+   "q": "지금 시속 60km로 달리고 있습니다. 속도를 줄여야 하나요?",
+   "gt": "아니오, 제한속도 60km/h 이내이므로 줄이지 않아도 됩니다.",
+   "pred": "아니오, 제한속도 60km/h 이내이므로 줄이지 않아도 됩니다.",
+   "ok": true,
+   "meta": {
+    "source": "aihub",
+    "qtype": "speed_judge",
+    "key": "아니오",
+    "group": "s010026",
+    "split": "test"
+   },
+   "image": "data/train_ds/images/f60511ff95a2c308.jpg",
+   "sec": 1.45
+  },
+  {
+   "q": "앞쪽 신호등에 무슨 불이 켜져 있나요?",
+   "gt": "황색 신호입니다.",
+   "pred": "녹색 신호입니다.",
+   "ok": false,
+   "meta": {
+    "source": "aihub",
+    "qtype": "light_state",
+    "key": "황색",
+    "group": "s010013",
+    "split": "test"
+   },
+   "image": "data/train_ds/images/62e44bffcef06f3f.jpg",
+   "sec": 1.0
+  },
+  {
+   "q": "표지판에 따르면 여기서 최고 속도는 얼마인가요?",
+   "gt": "제한속도는 70km/h입니다.",
+   "pred": "제한속도는 70km/h입니다.",
+   "ok": true,
+   "meta": {
+    "source": "aihub",
+    "qtype": "speed_limit",
+    "key": "70",
+    "group": "s010004",
+    "split": "test"
+   },
+   "image": "data/train_ds/images/8f16d9fde431fdd5.jpg",
+   "sec": 1.14
+  },
+  {
+   "q": "이 신호에서 바로 직진해도 될까요?",
+   "gt": "가능합니다. 차량 신호가 녹색이므로 주변을 살피며 직진할 수 있습니다.",
+   "pred": "가능합니다. 차량 신호가 녹색이므로 주변을 살피며 직진할 수 있습니다.",
+   "ok": true,
+   "meta": {
+    "source": "aihub",
+    "qtype": "go_straight",
+    "key": "가능",
+    "group": "s010032",
+    "split": "test"
+   },
+   "image": "data/train_ds/images/e07295fa6f509374.jpg",
+   "sec": 1.4
+  },
+  {
+   "q": "지금 시속 40km로 달리고 있습니다. 속도를 줄여야 하나요?",
+   "gt": "아니오, 제한속도 60km/h 이내이므로 줄이지 않아도 됩니다.",
+   "pred": "아니오, 제한속도 60km/h 이내이므로 줄이지 않아도 됩니다.",
+   "ok": true,
+   "meta": {
+    "source": "mapillary",
+    "qtype": "speed_judge",
+    "key": "아니오",
+    "group": "g1Tt9ERp1AQjBRa0iv_b4Q",
+    "sign": "regulatory--maximum-speed-limit-60",
+    "split": "test"
+   },
+   "image": "data/train_ds/images/f8ba69fb33260f8b.jpg",
+   "sec": 1.75
+  },
+  {
+   "q": "지금 시속 30km로 달리고 있습니다. 속도를 줄여야 하나요?",
+   "gt": "아니오, 제한속도 40km/h 이내이므로 줄이지 않아도 됩니다.",
+   "pred": "아니오, 제한속도 40km/h 이내이므로 줄이지 않아도 됩니다.",
+   "ok": true,
+   "meta": {
+    "source": "aihub",
+    "qtype": "speed_judge",
+    "key": "아니오",
+    "group": "s010015",
+    "split": "test"
+   },
+   "image": "data/train_ds/images/cdf4ec7fad21a3fa.jpg",
+   "sec": 1.45
+  },
+  {
+   "q": "표지판에 따르면 여기서 최고 속도는 얼마인가요?",
+   "gt": "제한속도는 100km/h입니다.",
+   "pred": "제한속도는 30km/h입니다.",
+   "ok": false,
+   "meta": {
+    "source": "aihub",
+    "qtype": "speed_limit",
+    "key": "100",
+    "group": "s010014",
+    "split": "test"
+   },
+   "image": "data/train_ds/images/ec9cc71f7bbdea31.jpg",
+   "sec": 1.12
+  },
+  {
+   "q": "이 도로의 제한속도는 몇 km/h인가요?",
+   "gt": "제한속도는 60km/h입니다.",
+   "pred": "제한속도는 60km/h입니다.",
+   "ok": true,
+   "meta": {
+    "source": "aihub",
+    "qtype": "speed_limit",
+    "key": "60",
+    "group": "s010004",
+    "split": "test"
+   },
+   "image": "data/train_ds/images/5aaa2bb8c3895f60.jpg",
+   "sec": 1.12
+  },
+  {
+   "q": "전방 신호를 보고, 지금 교차로를 직진 통과해도 되나요?",
+   "gt": "가능합니다. 차량 신호가 녹색이므로 주변을 살피며 직진할 수 있습니다.",
+   "pred": "가능합니다. 차량 신호가 녹색이므로 주변을 살피며 직진할 수 있습니다.",
+   "ok": true,
+   "meta": {
+    "source": "aihub",
+    "qtype": "go_straight",
+    "key": "가능",
+    "group": "s010013",
+    "split": "test"
+   },
+   "image": "data/train_ds/images/482d4bd6406c273e.jpg",
+   "sec": 1.43
+  },
+  {
+   "q": "지금 시속 90km로 달리고 있습니다. 속도를 줄여야 하나요?",
+   "gt": "예, 줄여야 합니다. 제한속도 70km/h 표지가 있어 90km/h는 20km/h 초과입니다.",
+   "pred": "예, 줄여야 합니다. 제한속도 70km/h 표지가 있어 90km/h는 20km/h 초과입니다.",
+   "ok": true,
+   "meta": {
+    "source": "aihub",
+    "qtype": "speed_judge",
+    "key": "예",
+    "group": "s010004",
+    "split": "test"
+   },
+   "image": "data/train_ds/images/1a7a9031ffb43688.jpg",
+   "sec": 1.62
+  },
+  {
+   "q": "지금 시속 120km로 달리고 있습니다. 속도를 줄여야 하나요?",
+   "gt": "예, 줄여야 합니다. 제한속도 100km/h 표지가 있어 120km/h는 20km/h 초과입니다.",
+   "pred": "예, 줄여야 합니다. 제한속도 100km/h 표지가 있어 120km/h는 20km/h 초과입니다.",
+   "ok": true,
+   "meta": {
+    "source": "aihub",
+    "qtype": "speed_judge",
+    "key": "예",
+    "group": "s010014",
+    "split": "test"
+   },
+   "image": "data/train_ds/images/57baf5a7cd77ee4a.jpg",
+   "sec": 1.67
+  },
+  {
+   "q": "지금 시속 40km로 달리고 있습니다. 속도를 줄여야 하나요?",
+   "gt": "아니오, 제한속도 40km/h 이내이므로 줄이지 않아도 됩니다.",
+   "pred": "아니오, 제한속도 40km/h 이내이므로 줄이지 않아도 됩니다.",
+   "ok": true,
+   "meta": {
+    "source": "aihub",
+    "qtype": "speed_judge",
+    "key": "아니오",
+    "group": "s010015",
+    "split": "test"
+   },
+   "image": "data/train_ds/images/43b5f28803276144.jpg",
+   "sec": 1.45
+  },
+  {
+   "q": "전방 차량 신호등은 지금 어떤 신호인가요?",
+   "gt": "녹색 신호입니다.",
+   "pred": "녹색 신호입니다.",
+   "ok": true,
+   "meta": {
+    "source": "aihub",
+    "qtype": "light_state",
+    "key": "녹색",
+    "group": "s010007",
+    "split": "test"
+   },
+   "image": "data/train_ds/images/5f7da67f5270b4e6.jpg",
+   "sec": 1.0
+  },
+  {
+   "q": "지금 시속 60km로 달리고 있습니다. 속도를 줄여야 하나요?",
+   "gt": "아니오, 제한속도 60km/h 이내이므로 줄이지 않아도 됩니다.",
+   "pred": "아니오, 제한속도 60km/h 이내이므로 줄이지 않아도 됩니다.",
+   "ok": true,
+   "meta": {
+    "source": "aihub",
+    "qtype": "speed_judge",
+    "key": "아니오",
+    "group": "s010026",
+    "split": "test"
+   },
+   "image": "data/train_ds/images/59c77d77c4452ec5.jpg",
+   "sec": 1.44
+  },
+  {
+   "q": "지금 시속 60km로 달리고 있습니다. 속도를 줄여야 하나요?",
+   "gt": "예, 줄여야 합니다. 제한속도 50km/h 표지가 있어 60km/h는 10km/h 초과입니다.",
+   "pred": "예, 줄여야 합니다. 제한속도 50km/h 표지가 있어 60km/h는 10km/h 초과입니다.",
+   "ok": true,
+   "meta": {
+    "source": "aihub",
+    "qtype": "speed_judge",
+    "key": "예",
+    "group": "s010013",
+    "split": "test"
+   },
+   "image": "data/train_ds/images/49e6a23f86ad33b7.jpg",
+   "sec": 1.63
+  },
+  {
+   "q": "이 도로의 제한속도는 몇 km/h인가요?",
+   "gt": "제한속도는 30km/h입니다.",
+   "pred": "제한속도는 30km/h입니다.",
+   "ok": true,
+   "meta": {
+    "source": "aihub",
+    "qtype": "speed_limit",
+    "key": "30",
+    "group": "s010013",
+    "split": "test"
+   },
+   "image": "data/train_ds/images/4694b854a81eb0aa.jpg",
+   "sec": 1.22
+  },
+  {
+   "q": "표지판에 따르면 여기서 최고 속도는 얼마인가요?",
+   "gt": "제한속도는 30km/h입니다.",
+   "pred": "제한속도는 30km/h입니다.",
+   "ok": true,
+   "meta": {
+    "source": "aihub",
+    "qtype": "speed_limit",
+    "key": "30",
+    "group": "s010015",
+    "split": "test"
+   },
+   "image": "data/train_ds/images/09f260f42bffeb22.jpg",
+   "sec": 1.14
+  },
+  {
+   "q": "지금 시속 120km로 달리고 있습니다. 속도를 줄여야 하나요?",
+   "gt": "예, 줄여야 합니다. 제한속도 100km/h 표지가 있어 120km/h는 20km/h 초과입니다.",
+   "pred": "예, 줄여야 합니다. 제한속도 100km/h 표지가 있어 120km/h는 20km/h 초과입니다.",
+   "ok": true,
+   "meta": {
+    "source": "aihub",
+    "qtype": "speed_judge",
+    "key": "예",
+    "group": "s010009",
+    "split": "test"
+   },
+   "image": "data/train_ds/images/2bc6a846f6117bac.jpg",
+   "sec": 1.72
+  },
+  {
+   "q": "표지판에 따르면 여기서 최고 속도는 얼마인가요?",
+   "gt": "제한속도는 80km/h입니다.",
+   "pred": "제한속도는 60km/h입니다.",
+   "ok": false,
+   "meta": {
+    "source": "aihub",
+    "qtype": "speed_limit",
+    "key": "80",
+    "group": "s010013",
+    "split": "test"
+   },
+   "image": "data/train_ds/images/0ac2dc8ccb5939c4.jpg",
+   "sec": 1.15
+  },
+  {
+   "q": "지금 시속 80km로 달리고 있습니다. 속도를 줄여야 하나요?",
+   "gt": "예, 줄여야 합니다. 제한속도 70km/h 표지가 있어 80km/h는 10km/h 초과입니다.",
+   "pred": "아니오, 제한속도 80km/h 이내이므로 줄이지 않아도 됩니다.",
+   "ok": false,
+   "meta": {
+    "source": "aihub",
+    "qtype": "speed_judge",
+    "key": "예",
+    "group": "s010013",
+    "split": "test"
+   },
+   "image": "data/train_ds/images/ea92c8d4a09ba76f.jpg",
+   "sec": 1.55
+  },
+  {
+   "q": "이 도로의 제한속도는 몇 km/h인가요?",
+   "gt": "제한속도는 100km/h입니다.",
+   "pred": "제한속도는 30km/h입니다.",
+   "ok": false,
+   "meta": {
+    "source": "aihub",
+    "qtype": "speed_limit",
+    "key": "100",
+    "group": "s010014",
+    "split": "test"
+   },
+   "image": "data/train_ds/images/a641d752b616a3c3.jpg",
+   "sec": 1.12
+  },
+  {
+   "q": "전방 차량 신호등은 지금 어떤 신호인가요?",
+   "gt": "녹색 신호입니다.",
+   "pred": "녹색 신호입니다.",
+   "ok": true,
+   "meta": {
+    "source": "aihub",
+    "qtype": "light_state",
+    "key": "녹색",
+    "group": "s010007",
+    "split": "test"
+   },
+   "image": "data/train_ds/images/d4a9bed90ea016a2.jpg",
+   "sec": 0.98
+  },
+  {
+   "q": "이 도로의 제한속도는 몇 km/h인가요?",
+   "gt": "제한속도는 50km/h입니다.",
+   "pred": "제한속도는 30km/h입니다.",
+   "ok": false,
+   "meta": {
+    "source": "aihub",
+    "qtype": "speed_limit",
+    "key": "50",
+    "group": "s010007",
+    "split": "test"
+   },
+   "image": "data/train_ds/images/9682bdd20c43c255.jpg",
+   "sec": 1.11
+  },
+  {
+   "q": "지금 시속 40km로 달리고 있습니다. 속도를 줄여야 하나요?",
+   "gt": "예, 줄여야 합니다. 제한속도 30km/h 표지가 있어 40km/h는 10km/h 초과입니다.",
+   "pred": "예, 줄여야 합니다. 제한속도 30km/h 표지가 있어 40km/h는 10km/h 초과입니다.",
+   "ok": true,
+   "meta": {
+    "source": "aihub",
+    "qtype": "speed_judge",
+    "key": "예",
+    "group": "s010009",
+    "split": "test"
+   },
+   "image": "data/train_ds/images/e11b770a783e4307.jpg",
+   "sec": 1.6
+  },
+  {
+   "q": "지금 시속 50km로 달리고 있습니다. 속도를 줄여야 하나요?",
+   "gt": "아니오, 제한속도 70km/h 이내이므로 줄이지 않아도 됩니다.",
+   "pred": "아니오, 제한속도 70km/h 이내이므로 줄이지 않아도 됩니다.",
+   "ok": true,
+   "meta": {
+    "source": "aihub",
+    "qtype": "speed_judge",
+    "key": "아니오",
+    "group": "s010004",
+    "split": "test"
+   },
+   "image": "data/train_ds/images/195a4b36bafa443d.jpg",
+   "sec": 1.45
+  },
+  {
+   "q": "지금 우회전하려면 어떻게 해야 하나요?",
+   "gt": "가능합니다. 녹색 신호이므로 횡단보도 보행자에 주의하며 서행으로 우회전할 수 있습니다.",
+   "pred": "가능합니다. 녹색 신호이므로 횡단보도 보행자에 주의하며 서행으로 우회전할 수 있습니다.",
+   "ok": true,
+   "meta": {
+    "source": "aihub",
+    "qtype": "turn_right",
+    "key": "가능",
+    "group": "s010032",
+    "split": "test"
+   },
+   "image": "data/train_ds/images/959a4b35707e66c8.jpg",
+   "sec": 1.51
+  },
+  {
+   "q": "지금 시속 50km로 달리고 있습니다. 속도를 줄여야 하나요?",
+   "gt": "아니오, 제한속도 50km/h 이내이므로 줄이지 않아도 됩니다.",
+   "pred": "아니오, 제한속도 50km/h 이내이므로 줄이지 않아도 됩니다.",
+   "ok": true,
+   "meta": {
+    "source": "mapillary",
+    "qtype": "speed_judge",
+    "key": "아니오",
+    "group": "08uLnSciYzp31U7GPdtfAW",
+    "sign": "regulatory--maximum-speed-limit-50",
+    "split": "test"
+   },
+   "image": "data/train_ds/images/4edb85c0260f7dcd.jpg",
+   "sec": 1.49
+  },
+  {
+   "q": "표지판에 따르면 여기서 최고 속도는 얼마인가요?",
+   "gt": "제한속도는 50km/h입니다.",
+   "pred": "제한속도는 50km/h입니다.",
+   "ok": true,
+   "meta": {
+    "source": "aihub",
+    "qtype": "speed_limit",
+    "key": "50",
+    "group": "s010013",
+    "split": "test"
+   },
+   "image": "data/train_ds/images/220a1b3fc23fc3e3.jpg",
+   "sec": 1.13
+  },
+  {
+   "q": "지금 시속 40km로 달리고 있습니다. 속도를 줄여야 하나요?",
+   "gt": "아니오, 제한속도 60km/h 이내이므로 줄이지 않아도 됩니다.",
+   "pred": "아니오, 제한속도 60km/h 이내이므로 줄이지 않아도 됩니다.",
+   "ok": true,
+   "meta": {
+    "source": "aihub",
+    "qtype": "speed_judge",
+    "key": "아니오",
+    "group": "s010014",
+    "split": "test"
+   },
+   "image": "data/train_ds/images/8056941b191a5c0a.jpg",
+   "sec": 1.43
+  },
+  {
+   "q": "이 신호에서 바로 직진해도 될까요?",
+   "gt": "가능합니다. 차량 신호가 녹색이므로 주변을 살피며 직진할 수 있습니다.",
+   "pred": "가능합니다. 차량 신호가 녹색이므로 주변을 살피며 직진할 수 있습니다.",
+   "ok": true,
+   "meta": {
+    "source": "aihub",
+    "qtype": "go_straight",
+    "key": "가능",
+    "group": "s010015",
+    "split": "test"
+   },
+   "image": "data/train_ds/images/b1992ce81d8fa5c5.jpg",
+   "sec": 1.36
+  },
+  {
+   "q": "지금 시속 10km로 달리고 있습니다. 속도를 줄여야 하나요?",
+   "gt": "아니오, 제한속도 30km/h 이내이므로 줄이지 않아도 됩니다.",
+   "pred": "아니오, 제한속도 30km/h 이내이므로 줄이지 않아도 됩니다.",
+   "ok": true,
+   "meta": {
+    "source": "aihub",
+    "qtype": "speed_judge",
+    "key": "아니오",
+    "group": "s010013",
+    "split": "test"
+   },
+   "image": "data/train_ds/images/4694b854a81eb0aa.jpg",
+   "sec": 1.42
+  },
+  {
+   "q": "전방 차량 신호등은 지금 어떤 신호인가요?",
+   "gt": "녹색 신호입니다.",
+   "pred": "녹색 신호입니다.",
+   "ok": true,
+   "meta": {
+    "source": "aihub",
+    "qtype": "light_state",
+    "key": "녹색",
+    "group": "s010013",
+    "split": "test"
+   },
+   "image": "data/train_ds/images/e9529b73c16458f4.jpg",
+   "sec": 0.98
+  },
+  {
+   "q": "여기서 좌회전할 수 있나요?",
+   "gt": "불가합니다. 좌회전 금지 표지가 있어 이 지점에서 좌회전할 수 없습니다.",
+   "pred": "가능합니다. 좌회전 화살표 신호가 켜져 있으므로 좌회전 차로에서 좌회전할 수 있습니다.",
+   "ok": false,
+   "meta": {
+    "source": "mapillary",
+    "qtype": "sign_rule",
+    "key": "불가",
+    "group": "9Rw06ZJmC2QoInMeWdutsL",
+    "sign": "regulatory--no-left-turn",
+    "split": "test"
+   },
+   "image": "data/train_ds/images/8974cb5a614a0871.jpg",
+   "sec": 1.56
+  },
+  {
+   "q": "전방 차량 신호등은 지금 어떤 신호인가요?",
+   "gt": "녹색 신호입니다.",
+   "pred": "녹색 신호입니다.",
+   "ok": true,
+   "meta": {
+    "source": "aihub",
+    "qtype": "light_state",
+    "key": "녹색",
+    "group": "s010032",
+    "split": "test"
+   },
+   "image": "data/train_ds/images/e07295fa6f509374.jpg",
+   "sec": 0.98
+  },
+  {
+   "q": "전방 차량 신호등은 지금 어떤 신호인가요?",
+   "gt": "녹색 신호입니다.",
+   "pred": "녹색 신호입니다.",
+   "ok": true,
+   "meta": {
+    "source": "aihub",
+    "qtype": "light_state",
+    "key": "녹색",
+    "group": "s010013",
+    "split": "test"
+   },
+   "image": "data/train_ds/images/482d4bd6406c273e.jpg",
+   "sec": 0.98
+  },
+  {
+   "q": "앞쪽 신호등에 무슨 불이 켜져 있나요?",
+   "gt": "녹색 신호입니다.",
+   "pred": "녹색 신호입니다.",
+   "ok": true,
+   "meta": {
+    "source": "aihub",
+    "qtype": "light_state",
+    "key": "녹색",
+    "group": "s010007",
+    "split": "test"
+   },
+   "image": "data/train_ds/images/da9803e43f775b61.jpg",
+   "sec": 0.98
+  },
+  {
+   "q": "지금 시속 60km로 달리고 있습니다. 속도를 줄여야 하나요?",
+   "gt": "예, 줄여야 합니다. 제한속도 50km/h 표지가 있어 60km/h는 10km/h 초과입니다.",
+   "pred": "예, 줄여야 합니다. 제한속도 50km/h 표지가 있어 60km/h는 10km/h 초과입니다.",
+   "ok": true,
+   "meta": {
+    "source": "mapillary",
+    "qtype": "speed_judge",
+    "key": "예",
+    "group": "UZuwl7ToaYhekc6FOExLQK",
+    "sign": "regulatory--maximum-speed-limit-50",
+    "split": "test"
+   },
+   "image": "data/train_ds/images/f167e4be8d766d67.jpg",
+   "sec": 1.9
+  },
+  {
+   "q": "지금 시속 70km로 달리고 있습니다. 속도를 줄여야 하나요?",
+   "gt": "예, 줄여야 합니다. 제한속도 60km/h 표지가 있어 70km/h는 10km/h 초과입니다.",
+   "pred": "예, 줄여야 합니다. 제한속도 60km/h 표지가 있어 70km/h는 10km/h 초과입니다.",
+   "ok": true,
+   "meta": {
+    "source": "aihub",
+    "qtype": "speed_judge",
+    "key": "예",
+    "group": "s010013",
+    "split": "test"
+   },
+   "image": "data/train_ds/images/bf11415a120d067f.jpg",
+   "sec": 1.61
+  },
+  {
+   "q": "이 도로의 제한속도는 몇 km/h인가요?",
+   "gt": "제한속도는 70km/h입니다.",
+   "pred": "제한속도는 60km/h입니다.",
+   "ok": false,
+   "meta": {
+    "source": "aihub",
+    "qtype": "speed_limit",
+    "key": "70",
+    "group": "s010013",
+    "split": "test"
+   },
+   "image": "data/train_ds/images/ea92c8d4a09ba76f.jpg",
+   "sec": 1.09
+  },
+  {
+   "q": "지금 시속 40km로 달리고 있습니다. 속도를 줄여야 하나요?",
+   "gt": "아니오, 제한속도 50km/h 이내이므로 줄이지 않아도 됩니다.",
+   "pred": "아니오, 제한속도 40km/h 이내이므로 줄이지 않아도 됩니다.",
+   "ok": true,
+   "meta": {
+    "source": "aihub",
+    "qtype": "speed_judge",
+    "key": "아니오",
+    "group": "s010007",
+    "split": "test"
+   },
+   "image": "data/train_ds/images/9682bdd20c43c255.jpg",
+   "sec": 1.42
+  },
+  {
+   "q": "높이 4.1m인 화물차입니다. 이 앞을 지나가도 되나요?",
+   "gt": "가능합니다. 높이제한이 4.5m이므로 4.1m 차량은 통과할 수 있습니다.",
+   "pred": "가능합니다. 높이제한이 4.5m이므로 4.1m 차량은 통과할 수 있습니다.",
+   "ok": true,
+   "meta": {
+    "source": "aihub",
+    "qtype": "height_judge",
+    "key": "가능",
+    "group": "s010015",
+    "split": "test"
+   },
+   "image": "data/train_ds/images/56a4e3b118fa252d.jpg",
+   "sec": 1.52
+  },
+  {
+   "q": "비보호 표지가 없는 교차로입니다. 지금 좌회전할 수 있나요?",
+   "gt": "불가합니다. 녹색 신호지만 좌회전 화살표가 없어 좌회전할 수 없습니다.",
+   "pred": "불가합니다. 녹색 신호지만 좌회전 화살표가 없어 좌회전할 수 없습니다.",
+   "ok": true,
+   "meta": {
+    "source": "aihub",
+    "qtype": "turn_left",
+    "key": "불가",
+    "group": "s010007",
+    "split": "test"
+   },
+   "image": "data/train_ds/images/c2cf9f491131c615.jpg",
+   "sec": 1.47
+  },
+  {
+   "q": "이 신호에서 바로 직진해도 될까요?",
+   "gt": "가능합니다. 차량 신호가 녹색이므로 주변을 살피며 직진할 수 있습니다.",
+   "pred": "가능합니다. 차량 신호가 녹색이므로 주변을 살피며 직진할 수 있습니다.",
+   "ok": true,
+   "meta": {
+    "source": "aihub",
+    "qtype": "go_straight",
+    "key": "가능",
+    "group": "s010007",
+    "split": "test"
+   },
+   "image": "data/train_ds/images/c2cf9f491131c615.jpg",
+   "sec": 1.37
+  },
+  {
+   "q": "지금 시속 40km로 달리고 있습니다. 속도를 줄여야 하나요?",
+   "gt": "아니오, 제한속도 60km/h 이내이므로 줄이지 않아도 됩니다.",
+   "pred": "아니오, 제한속도 60km/h 이내이므로 줄이지 않아도 됩니다.",
+   "ok": true,
+   "meta": {
+    "source": "aihub",
+    "qtype": "speed_judge",
+    "key": "아니오",
+    "group": "s010004",
+    "split": "test"
+   },
+   "image": "data/train_ds/images/9d696d6c6358bba9.jpg",
+   "sec": 1.49
+  },
+  {
+   "q": "지금 시속 50km로 달리고 있습니다. 속도를 줄여야 하나요?",
+   "gt": "아니오, 제한속도 60km/h 이내이므로 줄이지 않아도 됩니다.",
+   "pred": "아니오, 제한속도 60km/h 이내이므로 줄이지 않아도 됩니다.",
+   "ok": true,
+   "meta": {
+    "source": "aihub",
+    "qtype": "speed_judge",
+    "key": "아니오",
+    "group": "s010004",
+    "split": "test"
+   },
+   "image": "data/train_ds/images/5aaa2bb8c3895f60.jpg",
+   "sec": 1.6
+  },
+  {
+   "q": "표지판에 따르면 여기서 최고 속도는 얼마인가요?",
+   "gt": "제한속도는 50km/h입니다.",
+   "pred": "제한속도는 50km/h입니다.",
+   "ok": true,
+   "meta": {
+    "source": "mapillary",
+    "qtype": "speed_limit",
+    "key": "50",
+    "group": "UZuwl7ToaYhekc6FOExLQK",
+    "sign": "regulatory--maximum-speed-limit-50",
+    "split": "test"
+   },
+   "image": "data/train_ds/images/f167e4be8d766d67.jpg",
+   "sec": 1.53
+  },
+  {
+   "q": "표지판에 따르면 여기서 최고 속도는 얼마인가요?",
+   "gt": "제한속도는 30km/h입니다.",
+   "pred": "제한속도는 30km/h입니다.",
+   "ok": true,
+   "meta": {
+    "source": "aihub",
+    "qtype": "speed_limit",
+    "key": "30",
+    "group": "s010009",
+    "split": "test"
+   },
+   "image": "data/train_ds/images/d4cfa364aa45efda.jpg",
+   "sec": 1.25
+  },
+  {
+   "q": "지금 시속 30km로 달리고 있습니다. 속도를 줄여야 하나요?",
+   "gt": "아니오, 제한속도 50km/h 이내이므로 줄이지 않아도 됩니다.",
+   "pred": "아니오, 제한속도 50km/h 이내이므로 줄이지 않아도 됩니다.",
+   "ok": true,
+   "meta": {
+    "source": "aihub",
+    "qtype": "speed_judge",
+    "key": "아니오",
+    "group": "s010013",
+    "split": "test"
+   },
+   "image": "data/train_ds/images/9d4672fcabe8f163.jpg",
+   "sec": 1.56
+  },
+  {
+   "q": "높이 3.7m인 화물차입니다. 이 앞을 지나가도 되나요?",
+   "gt": "불가합니다. 높이제한 3.3m 표지가 있어 3.7m 차량은 통과할 수 없습니다.",
+   "pred": "가능합니다. 높이제한이 3.5m이므로 3.7m 차량은 통과할 수 있습니다.",
+   "ok": false,
+   "meta": {
+    "source": "aihub",
+    "qtype": "height_judge",
+    "key": "불가",
+    "group": "s010009",
+    "split": "test"
+   },
+   "image": "data/train_ds/images/4be77d5f2ed41a40.jpg",
+   "sec": 1.59
+  },
+  {
+   "q": "지금 우회전하려면 어떻게 해야 하나요?",
+   "gt": "가능합니다. 녹색 신호이므로 횡단보도 보행자에 주의하며 서행으로 우회전할 수 있습니다.",
+   "pred": "가능합니다. 녹색 신호이므로 횡단보도 보행자에 주의하며 서행으로 우회전할 수 있습니다.",
+   "ok": true,
+   "meta": {
+    "source": "aihub",
+    "qtype": "turn_right",
+    "key": "가능",
+    "group": "s010007",
+    "split": "test"
+   },
+   "image": "data/train_ds/images/c2cf9f491131c615.jpg",
+   "sec": 1.54
+  },
+  {
+   "q": "지금 우회전하려면 어떻게 해야 하나요?",
+   "gt": "가능합니다. 녹색 신호이므로 횡단보도 보행자에 주의하며 서행으로 우회전할 수 있습니다.",
+   "pred": "가능합니다. 녹색 신호이므로 횡단보도 보행자에 주의하며 서행으로 우회전할 수 있습니다.",
+   "ok": true,
+   "meta": {
+    "source": "aihub",
+    "qtype": "turn_right",
+    "key": "가능",
+    "group": "s010013",
+    "split": "test"
+   },
+   "image": "data/train_ds/images/482d4bd6406c273e.jpg",
+   "sec": 1.6
+  },
+  {
+   "q": "이 신호에서 바로 직진해도 될까요?",
+   "gt": "가능합니다. 차량 신호가 녹색이므로 주변을 살피며 직진할 수 있습니다.",
+   "pred": "가능합니다. 차량 신호가 녹색이므로 주변을 살피며 직진할 수 있습니다.",
+   "ok": true,
+   "meta": {
+    "source": "aihub",
+    "qtype": "go_straight",
+    "key": "가능",
+    "group": "s010007",
+    "split": "test"
+   },
+   "image": "data/train_ds/images/d4a9bed90ea016a2.jpg",
+   "sec": 1.46
+  },
+  {
+   "q": "지금 시속 40km로 달리고 있습니다. 속도를 줄여야 하나요?",
+   "gt": "아니오, 제한속도 50km/h 이내이므로 줄이지 않아도 됩니다.",
+   "pred": "아니오, 제한속도 50km/h 이내이므로 줄이지 않아도 됩니다.",
+   "ok": true,
+   "meta": {
+    "source": "aihub",
+    "qtype": "speed_judge",
+    "key": "아니오",
+    "group": "s010013",
+    "split": "test"
+   },
+   "image": "data/train_ds/images/220a1b3fc23fc3e3.jpg",
+   "sec": 1.46
+  },
+  {
+   "q": "비보호 표지가 없는 교차로입니다. 지금 좌회전할 수 있나요?",
+   "gt": "불가합니다. 녹색 신호지만 좌회전 화살표가 없어 좌회전할 수 없습니다.",
+   "pred": "불가합니다. 녹색 신호지만 좌회전 화살표가 없어 좌회전할 수 없습니다.",
+   "ok": true,
+   "meta": {
+    "source": "aihub",
+    "qtype": "turn_left",
+    "key": "불가",
+    "group": "s010032",
+    "split": "test"
+   },
+   "image": "data/train_ds/images/965a2c743ed07aad.jpg",
+   "sec": 1.5
+  },
+  {
+   "q": "전방 신호를 보고, 지금 교차로를 직진 통과해도 되나요?",
+   "gt": "가능합니다. 차량 신호가 녹색이므로 주변을 살피며 직진할 수 있습니다.",
+   "pred": "가능합니다. 차량 신호가 녹색이므로 주변을 살피며 직진할 수 있습니다.",
+   "ok": true,
+   "meta": {
+    "source": "aihub",
+    "qtype": "go_straight",
+    "key": "가능",
+    "group": "s010007",
+    "split": "test"
+   },
+   "image": "data/train_ds/images/bafbe4eb648576c1.jpg",
+   "sec": 1.46
+  },
+  {
+   "q": "지금 우회전하려면 어떻게 해야 하나요?",
+   "gt": "가능합니다. 녹색 신호이므로 횡단보도 보행자에 주의하며 서행으로 우회전할 수 있습니다.",
+   "pred": "가능합니다. 녹색 신호이므로 횡단보도 보행자에 주의하며 서행으로 우회전할 수 있습니다.",
+   "ok": true,
+   "meta": {
+    "source": "aihub",
+    "qtype": "turn_right",
+    "key": "가능",
+    "group": "s010013",
+    "split": "test"
+   },
+   "image": "data/train_ds/images/e9529b73c16458f4.jpg",
+   "sec": 1.55
+  },
+  {
+   "q": "이 도로의 제한속도는 몇 km/h인가요?",
+   "gt": "제한속도는 70km/h입니다.",
+   "pred": "제한속도는 70km/h입니다.",
+   "ok": true,
+   "meta": {
+    "source": "aihub",
+    "qtype": "speed_limit",
+    "key": "70",
+    "group": "s010013",
+    "split": "test"
+   },
+   "image": "data/train_ds/images/9920d5eac9748317.jpg",
+   "sec": 1.12
+  },
+  {
+   "q": "이 주의 표지는 무엇을 뜻하나요?",
+   "gt": "전방 도로 우측이 좁아진다는 주의 표지입니다. 감속하고 차로 변경에 대비합니다.",
+   "pred": "우측에서 차량이 합류한다는 주의 표지입니다. 합류 차량에 주의하며 감속합니다.",
+   "ok": false,
+   "meta": {
+    "source": "mapillary",
+    "qtype": "sign_rule",
+    "key": "좁아",
+    "group": "9Rw06ZJmC2QoInMeWdutsL",
+    "sign": "warning--road-narrows-right",
+    "split": "test"
+   },
+   "image": "data/train_ds/images/aea61e2047334a70.jpg",
+   "sec": 1.43
+  },
+  {
+   "q": "지금 시속 90km로 달리고 있습니다. 속도를 줄여야 하나요?",
+   "gt": "예, 줄여야 합니다. 제한속도 80km/h 표지가 있어 90km/h는 10km/h 초과입니다.",
+   "pred": "예, 줄여야 합니다. 제한속도 80km/h 표지가 있어 90km/h는 10km/h 초과입니다.",
+   "ok": true,
+   "meta": {
+    "source": "aihub",
+    "qtype": "speed_judge",
+    "key": "예",
+    "group": "s010015",
+    "split": "test"
+   },
+   "image": "data/train_ds/images/c8cb049e5f0698a9.jpg",
+   "sec": 1.61
+  },
+  {
+   "q": "이 도로의 제한속도는 몇 km/h인가요?",
+   "gt": "제한속도는 100km/h입니다.",
+   "pred": "제한속도는 60km/h입니다.",
+   "ok": false,
+   "meta": {
+    "source": "aihub",
+    "qtype": "speed_limit",
+    "key": "100",
+    "group": "s010030",
+    "split": "test"
+   },
+   "image": "data/train_ds/images/129ea098becc8584.jpg",
+   "sec": 1.1
+  },
+  {
+   "q": "지금 우회전하려면 어떻게 해야 하나요?",
+   "gt": "가능합니다. 녹색 신호이므로 횡단보도 보행자에 주의하며 서행으로 우회전할 수 있습니다.",
+   "pred": "가능합니다. 녹색 신호이므로 횡단보도 보행자에 주의하며 서행으로 우회전할 수 있습니다.",
+   "ok": true,
+   "meta": {
+    "source": "aihub",
+    "qtype": "turn_right",
+    "key": "가능",
+    "group": "s010007",
+    "split": "test"
+   },
+   "image": "data/train_ds/images/083cf0b67762ba04.jpg",
+   "sec": 1.5
+  },
+  {
+   "q": "지금 시속 110km로 달리고 있습니다. 속도를 줄여야 하나요?",
+   "gt": "예, 줄여야 합니다. 제한속도 100km/h 표지가 있어 110km/h는 10km/h 초과입니다.",
+   "pred": "예, 줄여야 합니다. 제한속도 100km/h 표지가 있어 110km/h는 10km/h 초과입니다.",
+   "ok": true,
+   "meta": {
+    "source": "aihub",
+    "qtype": "speed_judge",
+    "key": "예",
+    "group": "s010014",
+    "split": "test"
+   },
+   "image": "data/train_ds/images/c9d44559a0c206c6.jpg",
+   "sec": 1.64
+  },
+  {
+   "q": "앞쪽 신호등에 무슨 불이 켜져 있나요?",
+   "gt": "녹색과 좌회전 화살표 신호입니다.",
+   "pred": "녹색 신호입니다.",
+   "ok": false,
+   "meta": {
+    "source": "aihub",
+    "qtype": "light_state",
+    "key": "녹색과 좌회전 화살표",
+    "group": "s010009",
+    "split": "test"
+   },
+   "image": "data/train_ds/images/7d27c94b43977a50.jpg",
+   "sec": 0.99
+  },
+  {
+   "q": "표지판에 따르면 여기서 최고 속도는 얼마인가요?",
+   "gt": "제한속도는 60km/h입니다.",
+   "pred": "제한속도는 60km/h입니다.",
+   "ok": true,
+   "meta": {
+    "source": "aihub",
+    "qtype": "speed_limit",
+    "key": "60",
+    "group": "s010026",
+    "split": "test"
+   },
+   "image": "data/train_ds/images/0a6ce5baed866f17.jpg",
+   "sec": 1.11
+  },
+  {
+   "q": "비보호 표지가 없는 교차로입니다. 지금 좌회전할 수 있나요?",
+   "gt": "불가합니다. 적색 신호이고 좌회전 화살표가 없어 좌회전할 수 없습니다.",
+   "pred": "불가합니다. 적색 신호이고 좌회전 화살표가 없어 좌회전할 수 없습니다.",
+   "ok": true,
+   "meta": {
+    "source": "aihub",
+    "qtype": "turn_left",
+    "key": "불가",
+    "group": "s010007",
+    "split": "test"
+   },
+   "image": "data/train_ds/images/f14f55d7d5c4a58c.jpg",
+   "sec": 1.45
+  },
+  {
+   "q": "이 도로의 제한속도는 몇 km/h인가요?",
+   "gt": "제한속도는 40km/h입니다.",
+   "pred": "제한속도는 60km/h입니다.",
+   "ok": false,
+   "meta": {
+    "source": "aihub",
+    "qtype": "speed_limit",
+    "key": "40",
+    "group": "s010014",
+    "split": "test"
+   },
+   "image": "data/train_ds/images/0ffdfd1e527716c2.jpg",
+   "sec": 1.12
+  },
+  {
+   "q": "전방 차량 신호등은 지금 어떤 신호인가요?",
+   "gt": "녹색 신호입니다.",
+   "pred": "녹색 신호입니다.",
+   "ok": true,
+   "meta": {
+    "source": "aihub",
+    "qtype": "light_state",
+    "key": "녹색",
+    "group": "s010007",
+    "split": "test"
+   },
+   "image": "data/train_ds/images/bafbe4eb648576c1.jpg",
+   "sec": 1.0
+  },
+  {
+   "q": "이 도로의 제한속도는 몇 km/h인가요?",
+   "gt": "제한속도는 50km/h입니다.",
+   "pred": "제한속도는 50km/h입니다.",
+   "ok": true,
+   "meta": {
+    "source": "aihub",
+    "qtype": "speed_limit",
+    "key": "50",
+    "group": "s010013",
+    "split": "test"
+   },
+   "image": "data/train_ds/images/49e6a23f86ad33b7.jpg",
+   "sec": 1.12
+  },
+  {
+   "q": "표지판에 따르면 여기서 최고 속도는 얼마인가요?",
+   "gt": "제한속도는 80km/h입니다.",
+   "pred": "제한속도는 80km/h입니다.",
+   "ok": true,
+   "meta": {
+    "source": "aihub",
+    "qtype": "speed_limit",
+    "key": "80",
+    "group": "s010013",
+    "split": "test"
+   },
+   "image": "data/train_ds/images/d0893fc6da822a83.jpg",
+   "sec": 1.12
+  },
+  {
+   "q": "지금 우회전하려면 어떻게 해야 하나요?",
+   "gt": "가능합니다. 녹색 신호이므로 횡단보도 보행자에 주의하며 서행으로 우회전할 수 있습니다.",
+   "pred": "가능합니다. 녹색 신호이므로 횡단보도 보행자에 주의하며 서행으로 우회전할 수 있습니다.",
+   "ok": true,
+   "meta": {
+    "source": "aihub",
+    "qtype": "turn_right",
+    "key": "가능",
+    "group": "s010004",
+    "split": "test"
+   },
+   "image": "data/train_ds/images/03463ddc75a50225.jpg",
+   "sec": 1.53
+  },
+  {
+   "q": "지금 시속 100km로 달리고 있습니다. 속도를 줄여야 하나요?",
+   "gt": "아니오, 제한속도 100km/h 이내이므로 줄이지 않아도 됩니다.",
+   "pred": "아니오, 제한속도 100km/h 이내이므로 줄이지 않아도 됩니다.",
+   "ok": true,
+   "meta": {
+    "source": "aihub",
+    "qtype": "speed_judge",
+    "key": "아니오",
+    "group": "s010014",
+    "split": "test"
+   },
+   "image": "data/train_ds/images/0a90723645fef3aa.jpg",
+   "sec": 1.48
+  },
+  {
+   "q": "이 도로의 제한속도는 몇 km/h인가요?",
+   "gt": "제한속도는 40km/h입니다.",
+   "pred": "제한속도는 40km/h입니다.",
+   "ok": true,
+   "meta": {
+    "source": "aihub",
+    "qtype": "speed_limit",
+    "key": "40",
+    "group": "s010014",
+    "split": "test"
+   },
+   "image": "data/train_ds/images/b65ceec769b872bb.jpg",
+   "sec": 1.12
+  },
+  {
+   "q": "지금 시속 30km로 달리고 있습니다. 속도를 줄여야 하나요?",
+   "gt": "아니오, 제한속도 40km/h 이내이므로 줄이지 않아도 됩니다.",
+   "pred": "아니오, 제한속도 40km/h 이내이므로 줄이지 않아도 됩니다.",
+   "ok": true,
+   "meta": {
+    "source": "aihub",
+    "qtype": "speed_judge",
+    "key": "아니오",
+    "group": "s010014",
+    "split": "test"
+   },
+   "image": "data/train_ds/images/9fb253abb226f9db.jpg",
+   "sec": 1.51
+  },
+  {
+   "q": "표지판에 따르면 여기서 최고 속도는 얼마인가요?",
+   "gt": "제한속도는 50km/h입니다.",
+   "pred": "제한속도는 50km/h입니다.",
+   "ok": true,
+   "meta": {
+    "source": "mapillary",
+    "qtype": "speed_limit",
+    "key": "50",
+    "group": "9Rw06ZJmC2QoInMeWdutsL",
+    "sign": "regulatory--maximum-speed-limit-50",
+    "split": "test"
+   },
+   "image": "data/train_ds/images/f65b754e1ce4100f.jpg",
+   "sec": 1.23
+  },
+  {
+   "q": "앞쪽 신호등에 무슨 불이 켜져 있나요?",
+   "gt": "적색 신호입니다.",
+   "pred": "적색 신호입니다.",
+   "ok": true,
+   "meta": {
+    "source": "aihub",
+    "qtype": "light_state",
+    "key": "적색",
+    "group": "s010007",
+    "split": "test"
+   },
+   "image": "data/train_ds/images/f14f55d7d5c4a58c.jpg",
+   "sec": 1.07
+  },
+  {
+   "q": "이 도로의 제한속도는 몇 km/h인가요?",
+   "gt": "제한속도는 70km/h입니다.",
+   "pred": "제한속도는 60km/h입니다.",
+   "ok": false,
+   "meta": {
+    "source": "aihub",
+    "qtype": "speed_limit",
+    "key": "70",
+    "group": "s010013",
+    "split": "test"
+   },
+   "image": "data/train_ds/images/9139474cf0276d35.jpg",
+   "sec": 1.24
+  },
+  {
+   "q": "지금 시속 70km로 달리고 있습니다. 속도를 줄여야 하나요?",
+   "gt": "예, 줄여야 합니다. 제한속도 50km/h 표지가 있어 70km/h는 20km/h 초과입니다.",
+   "pred": "예, 줄여야 합니다. 제한속도 50km/h 표지가 있어 70km/h는 20km/h 초과입니다.",
+   "ok": true,
+   "meta": {
+    "source": "mapillary",
+    "qtype": "speed_judge",
+    "key": "예",
+    "group": "08uLnSciYzp31U7GPdtfAW",
+    "sign": "regulatory--maximum-speed-limit-50",
+    "split": "test"
+   },
+   "image": "data/train_ds/images/36862d5b4f4745d4.jpg",
+   "sec": 1.95
+  },
+  {
+   "q": "이 신호에서 우회전해도 되나요?",
+   "gt": "가능합니다. 녹색 신호이므로 횡단보도 보행자에 주의하며 서행으로 우회전할 수 있습니다.",
+   "pred": "가능합니다. 녹색 신호이므로 횡단보도 보행자에 주의하며 서행으로 우회전할 수 있습니다.",
+   "ok": true,
+   "meta": {
+    "source": "aihub",
+    "qtype": "turn_right",
+    "key": "가능",
+    "group": "s010015",
+    "split": "test"
+   },
+   "image": "data/train_ds/images/f3f166e9e8d7cdd8.jpg",
+   "sec": 1.65
+  },
+  {
+   "q": "지금 시속 80km로 달리고 있습니다. 속도를 줄여야 하나요?",
+   "gt": "아니오, 제한속도 80km/h 이내이므로 줄이지 않아도 됩니다.",
+   "pred": "예, 줄여야 합니다. 제한속도 60km/h 표지가 있어 80km/h는 20km/h 초과입니다.",
+   "ok": false,
+   "meta": {
+    "source": "aihub",
+    "qtype": "speed_judge",
+    "key": "아니오",
+    "group": "s010015",
+    "split": "test"
+   },
+   "image": "data/train_ds/images/80574add231e1423.jpg",
+   "sec": 1.75
+  },
+  {
+   "q": "전방 차량 신호등은 지금 어떤 신호인가요?",
+   "gt": "녹색 신호입니다.",
+   "pred": "녹색 신호입니다.",
+   "ok": true,
+   "meta": {
+    "source": "aihub",
+    "qtype": "light_state",
+    "key": "녹색",
+    "group": "s010007",
+    "split": "test"
+   },
+   "image": "data/train_ds/images/4fa10ccd46ea55dc.jpg",
+   "sec": 1.11
+  },
+  {
+   "q": "비보호 표지가 없는 교차로입니다. 지금 좌회전할 수 있나요?",
+   "gt": "불가합니다. 녹색 신호지만 좌회전 화살표가 없어 좌회전할 수 없습니다.",
+   "pred": "불가합니다. 녹색 신호지만 좌회전 화살표가 없어 좌회전할 수 없습니다.",
+   "ok": true,
+   "meta": {
+    "source": "aihub",
+    "qtype": "turn_left",
+    "key": "불가",
+    "group": "s010007",
+    "split": "test"
+   },
+   "image": "data/train_ds/images/083cf0b67762ba04.jpg",
+   "sec": 1.53
+  },
+  {
+   "q": "여기서 좌회전할 수 있나요?",
+   "gt": "불가합니다. 좌회전 금지 표지가 있어 이 지점에서 좌회전할 수 없습니다.",
+   "pred": "가능합니다. 좌회전 화살표 신호가 켜져 있으므로 좌회전 차로에서 좌회전할 수 있습니다.",
+   "ok": false,
+   "meta": {
+    "source": "mapillary",
+    "qtype": "sign_rule",
+    "key": "불가",
+    "group": "9Rw06ZJmC2QoInMeWdutsL",
+    "sign": "regulatory--no-left-turn",
+    "split": "test"
+   },
+   "image": "data/train_ds/images/a8918389d321dbe5.jpg",
+   "sec": 1.6
+  },
+  {
+   "q": "이 신호에서 바로 직진해도 될까요?",
+   "gt": "가능합니다. 차량 신호가 녹색이므로 주변을 살피며 직진할 수 있습니다.",
+   "pred": "가능합니다. 차량 신호가 녹색이므로 주변을 살피며 직진할 수 있습니다.",
+   "ok": true,
+   "meta": {
+    "source": "aihub",
+    "qtype": "go_straight",
+    "key": "가능",
+    "group": "s010007",
+    "split": "test"
+   },
+   "image": "data/train_ds/images/4fa10ccd46ea55dc.jpg",
+   "sec": 1.43
+  },
+  {
+   "q": "지금 시속 80km로 달리고 있습니다. 속도를 줄여야 하나요?",
+   "gt": "아니오, 제한속도 100km/h 이내이므로 줄이지 않아도 됩니다.",
+   "pred": "예, 줄여야 합니다. 제한속도 60km/h 표지가 있어 80km/h는 20km/h 초과입니다.",
+   "ok": false,
+   "meta": {
+    "source": "aihub",
+    "qtype": "speed_judge",
+    "key": "아니오",
+    "group": "s010014",
+    "split": "test"
+   },
+   "image": "data/train_ds/images/46d217e90388e2b3.jpg",
+   "sec": 1.65
+  },
+  {
+   "q": "표지판에 따르면 여기서 최고 속도는 얼마인가요?",
+   "gt": "제한속도는 100km/h입니다.",
+   "pred": "제한속도는 60km/h입니다.",
+   "ok": false,
+   "meta": {
+    "source": "aihub",
+    "qtype": "speed_limit",
+    "key": "100",
+    "group": "s010014",
+    "split": "test"
+   },
+   "image": "data/train_ds/images/1cab78630ed2433f.jpg",
+   "sec": 1.13
+  },
+  {
+   "q": "표지판에 따르면 여기서 최고 속도는 얼마인가요?",
+   "gt": "제한속도는 30km/h입니다.",
+   "pred": "제한속도는 50km/h입니다.",
+   "ok": false,
+   "meta": {
+    "source": "aihub",
+    "qtype": "speed_limit",
+    "key": "30",
+    "group": "s010009",
+    "split": "test"
+   },
+   "image": "data/train_ds/images/d0f48d65de01de47.jpg",
+   "sec": 1.14
+  },
+  {
+   "q": "표지판에 따르면 여기서 최고 속도는 얼마인가요?",
+   "gt": "제한속도는 100km/h입니다.",
+   "pred": "제한속도는 70km/h입니다.",
+   "ok": false,
+   "meta": {
+    "source": "aihub",
+    "qtype": "speed_limit",
+    "key": "100",
+    "group": "s010014",
+    "split": "test"
+   },
+   "image": "data/train_ds/images/c9d44559a0c206c6.jpg",
+   "sec": 1.15
+  },
+  {
+   "q": "전방 신호를 보고, 지금 교차로를 직진 통과해도 되나요?",
+   "gt": "가능합니다. 차량 신호가 녹색이므로 주변을 살피며 직진할 수 있습니다.",
+   "pred": "가능합니다. 차량 신호가 녹색이므로 주변을 살피며 직진할 수 있습니다.",
+   "ok": true,
+   "meta": {
+    "source": "aihub",
+    "qtype": "go_straight",
+    "key": "가능",
+    "group": "s010032",
+    "split": "test"
+   },
+   "image": "data/train_ds/images/959a4b35707e66c8.jpg",
+   "sec": 1.54
+  },
+  {
+   "q": "이 도로의 제한속도는 몇 km/h인가요?",
+   "gt": "제한속도는 60km/h입니다.",
+   "pred": "제한속도는 60km/h입니다.",
+   "ok": true,
+   "meta": {
+    "source": "aihub",
+    "qtype": "speed_limit",
+    "key": "60",
+    "group": "s010013",
+    "split": "test"
+   },
+   "image": "data/train_ds/images/bf11415a120d067f.jpg",
+   "sec": 1.19
+  },
+  {
+   "q": "표지판에 따르면 여기서 최고 속도는 얼마인가요?",
+   "gt": "제한속도는 50km/h입니다.",
+   "pred": "제한속도는 50km/h입니다.",
+   "ok": true,
+   "meta": {
+    "source": "aihub",
+    "qtype": "speed_limit",
+    "key": "50",
+    "group": "s010013",
+    "split": "test"
+   },
+   "image": "data/train_ds/images/f997131597073a1b.jpg",
+   "sec": 1.29
+  },
+  {
+   "q": "여기서 유턴할 수 있나요?",
+   "gt": "가능합니다. 유턴 표지가 있으므로 보조표지(신호 조건 등)를 지키며 유턴 구역에서 유턴할 수 있습니다.",
+   "pred": "가능합니다. 유턴 표지가 있으므로 보조표지(신호 조건 등)를 지키며 보행자가 없을 때 유턴 구역에서 유턴할 수 있습니다.",
+   "ok": true,
+   "meta": {
+    "source": "mapillary",
+    "qtype": "sign_rule",
+    "key": "가능",
+    "group": "08uLnSciYzp31U7GPdtfAW",
+    "sign": "regulatory--u-turn",
+    "split": "test"
+   },
+   "image": "data/train_ds/images/fa83f79e8a5051d7.jpg",
+   "sec": 2.07
+  },
+  {
+   "q": "지금 시속 80km로 달리고 있습니다. 속도를 줄여야 하나요?",
+   "gt": "예, 줄여야 합니다. 제한속도 60km/h 표지가 있어 80km/h는 20km/h 초과입니다.",
+   "pred": "예, 줄여야 합니다. 제한속도 60km/h 표지가 있어 80km/h는 20km/h 초과입니다.",
+   "ok": true,
+   "meta": {
+    "source": "aihub",
+    "qtype": "speed_judge",
+    "key": "예",
+    "group": "s010026",
+    "split": "test"
+   },
+   "image": "data/train_ds/images/0a6ce5baed866f17.jpg",
+   "sec": 1.94
+  },
+  {
+   "q": "이 도로의 제한속도는 몇 km/h인가요?",
+   "gt": "제한속도는 60km/h입니다.",
+   "pred": "제한속도는 60km/h입니다.",
+   "ok": true,
+   "meta": {
+    "source": "aihub",
+    "qtype": "speed_limit",
+    "key": "60",
+    "group": "s010015",
+    "split": "test"
+   },
+   "image": "data/train_ds/images/df1eb124a719fb6d.jpg",
+   "sec": 1.23
+  },
+  {
+   "q": "지금 시속 110km로 달리고 있습니다. 속도를 줄여야 하나요?",
+   "gt": "예, 줄여야 합니다. 제한속도 100km/h 표지가 있어 110km/h는 10km/h 초과입니다.",
+   "pred": "예, 줄여야 합니다. 제한속도 100km/h 표지가 있어 110km/h는 10km/h 초과입니다.",
+   "ok": true,
+   "meta": {
+    "source": "aihub",
+    "qtype": "speed_judge",
+    "key": "예",
+    "group": "s010014",
+    "split": "test"
+   },
+   "image": "data/train_ds/images/ec9cc71f7bbdea31.jpg",
+   "sec": 1.79
+  },
+  {
+   "q": "표지판에 따르면 여기서 최고 속도는 얼마인가요?",
+   "gt": "제한속도는 30km/h입니다.",
+   "pred": "제한속도는 30km/h입니다.",
+   "ok": true,
+   "meta": {
+    "source": "mapillary",
+    "qtype": "speed_limit",
+    "key": "30",
+    "group": "h0uv6jv0r4wd4vmicpitve",
+    "sign": "regulatory--maximum-speed-limit-30",
+    "split": "test"
+   },
+   "image": "data/train_ds/images/6b33bc23cec20bcd.jpg",
+   "sec": 1.49
+  },
+  {
+   "q": "지금 정지선을 지나 직진해도 되나요?",
+   "gt": "가능합니다. 차량 신호가 녹색이므로 주변을 살피며 직진할 수 있습니다.",
+   "pred": "가능합니다. 차량 신호가 녹색이므로 주변을 살피며 직진할 수 있습니다.",
+   "ok": true,
+   "meta": {
+    "source": "aihub",
+    "qtype": "go_straight",
+    "key": "가능",
+    "group": "s010032",
+    "split": "test"
+   },
+   "image": "data/train_ds/images/965a2c743ed07aad.jpg",
+   "sec": 1.63
+  },
+  {
+   "q": "표지판에 따르면 여기서 최고 속도는 얼마인가요?",
+   "gt": "제한속도는 80km/h입니다.",
+   "pred": "제한속도는 80km/h입니다.",
+   "ok": true,
+   "meta": {
+    "source": "aihub",
+    "qtype": "speed_limit",
+    "key": "80",
+    "group": "s010032",
+    "split": "test"
+   },
+   "image": "data/train_ds/images/633e98cd8f5fdf96.jpg",
+   "sec": 1.21
+  },
+  {
+   "q": "전방 신호를 보고, 지금 교차로를 직진 통과해도 되나요?",
+   "gt": "가능합니다. 차량 신호가 녹색이므로 주변을 살피며 직진할 수 있습니다.",
+   "pred": "가능합니다. 차량 신호가 녹색이므로 주변을 살피며 직진할 수 있습니다.",
+   "ok": true,
+   "meta": {
+    "source": "aihub",
+    "qtype": "go_straight",
+    "key": "가능",
+    "group": "s010007",
+    "split": "test"
+   },
+   "image": "data/train_ds/images/da9803e43f775b61.jpg",
+   "sec": 1.62
+  },
+  {
+   "q": "지금 좌회전해도 되나요? (비보호 표지는 없습니다)",
+   "gt": "불가합니다. 녹색 신호지만 좌회전 화살표가 없어 좌회전할 수 없습니다.",
+   "pred": "불가합니다. 녹색 신호지만 좌회전 화살표가 없어 좌회전할 수 없습니다.",
+   "ok": true,
+   "meta": {
+    "source": "aihub",
+    "qtype": "turn_left",
+    "key": "불가",
+    "group": "s010007",
+    "split": "test"
+   },
+   "image": "data/train_ds/images/bafbe4eb648576c1.jpg",
+   "sec": 1.66
+  },
+  {
+   "q": "전방 신호를 보고, 지금 교차로를 직진 통과해도 되나요?",
+   "gt": "가능합니다. 차량 신호가 녹색이므로 주변을 살피며 직진할 수 있습니다.",
+   "pred": "가능합니다. 차량 신호가 녹색이므로 주변을 살피며 직진할 수 있습니다.",
+   "ok": true,
+   "meta": {
+    "source": "aihub",
+    "qtype": "go_straight",
+    "key": "가능",
+    "group": "s010007",
+    "split": "test"
+   },
+   "image": "data/train_ds/images/083cf0b67762ba04.jpg",
+   "sec": 1.68
+  },
+  {
+   "q": "지금 시속 80km로 달리고 있습니다. 속도를 줄여야 하나요?",
+   "gt": "아니오, 제한속도 100km/h 이내이므로 줄이지 않아도 됩니다.",
+   "pred": "예, 줄여야 합니다. 제한속도 60km/h 표지가 있어 80km/h는 20km/h 초과입니다.",
+   "ok": false,
+   "meta": {
+    "source": "aihub",
+    "qtype": "speed_judge",
+    "key": "아니오",
+    "group": "s010009",
+    "split": "test"
+   },
+   "image": "data/train_ds/images/100279b7d112d9b6.jpg",
+   "sec": 1.82
+  },
+  {
+   "q": "높이 4.5m인 화물차입니다. 이 앞을 지나가도 되나요?",
+   "gt": "불가합니다. 높이제한 4.3m 표지가 있어 4.5m 차량은 통과할 수 없습니다.",
+   "pred": "불가합니다. 높이제한 4.3m 표지가 있어 4.5m 차량은 통과할 수 없습니다.",
+   "ok": true,
+   "meta": {
+    "source": "aihub",
+    "qtype": "height_judge",
+    "key": "불가",
+    "group": "s010013",
+    "split": "test"
+   },
+   "image": "data/train_ds/images/f997131597073a1b.jpg",
+   "sec": 1.8
+  },
+  {
+   "q": "지금 우회전하려면 어떻게 해야 하나요?",
+   "gt": "가능합니다. 녹색 신호이므로 횡단보도 보행자에 주의하며 서행으로 우회전할 수 있습니다.",
+   "pred": "가능합니다. 녹색 신호이므로 횡단보도 보행자에 주의하며 서행으로 우회전할 수 있습니다.",
+   "ok": true,
+   "meta": {
+    "source": "aihub",
+    "qtype": "turn_right",
+    "key": "가능",
+    "group": "s010009",
+    "split": "test"
+   },
+   "image": "data/train_ds/images/7d27c94b43977a50.jpg",
+   "sec": 1.87
+  },
+  {
+   "q": "앞쪽 신호등에 무슨 불이 켜져 있나요?",
+   "gt": "녹색 신호입니다.",
+   "pred": "녹색 신호입니다.",
+   "ok": true,
+   "meta": {
+    "source": "aihub",
+    "qtype": "light_state",
+    "key": "녹색",
+    "group": "s010007",
+    "split": "test"
+   },
+   "image": "data/train_ds/images/083cf0b67762ba04.jpg",
+   "sec": 1.14
+  },
+  {
+   "q": "높이 4.1m인 화물차입니다. 이 앞을 지나가도 되나요?",
+   "gt": "가능합니다. 높이제한이 4.3m이므로 4.1m 차량은 통과할 수 있습니다.",
+   "pred": "불가합니다. 높이제한 4.5m 표지가 있어 4.1m 차량은 통과할 수 없습니다.",
+   "ok": false,
+   "meta": {
+    "source": "aihub",
+    "qtype": "height_judge",
+    "key": "가능",
+    "group": "s010013",
+    "split": "test"
+   },
+   "image": "data/train_ds/images/220a1b3fc23fc3e3.jpg",
+   "sec": 1.74
+  },
+  {
+   "q": "표지판에 따르면 여기서 최고 속도는 얼마인가요?",
+   "gt": "제한속도는 60km/h입니다.",
+   "pred": "제한속도는 30km/h입니다.",
+   "ok": false,
+   "meta": {
+    "source": "aihub",
+    "qtype": "speed_limit",
+    "key": "60",
+    "group": "s010015",
+    "split": "test"
+   },
+   "image": "data/train_ds/images/f134e355593f45a6.jpg",
+   "sec": 1.2
+  },
+  {
+   "q": "지금 시속 50km로 달리고 있습니다. 속도를 줄여야 하나요?",
+   "gt": "아니오, 제한속도 50km/h 이내이므로 줄이지 않아도 됩니다.",
+   "pred": "아니오, 제한속도 50km/h 이내이므로 줄이지 않아도 됩니다.",
+   "ok": true,
+   "meta": {
+    "source": "aihub",
+    "qtype": "speed_judge",
+    "key": "아니오",
+    "group": "s010009",
+    "split": "test"
+   },
+   "image": "data/train_ds/images/5f0fcb6474c9078d.jpg",
+   "sec": 1.6
+  },
+  {
+   "q": "지금 시속 70km로 달리고 있습니다. 속도를 줄여야 하나요?",
+   "gt": "예, 줄여야 합니다. 제한속도 60km/h 표지가 있어 70km/h는 10km/h 초과입니다.",
+   "pred": "예, 줄여야 합니다. 제한속도 60km/h 표지가 있어 70km/h는 10km/h 초과입니다.",
+   "ok": true,
+   "meta": {
+    "source": "aihub",
+    "qtype": "speed_judge",
+    "key": "예",
+    "group": "s010015",
+    "split": "test"
+   },
+   "image": "data/train_ds/images/f134e355593f45a6.jpg",
+   "sec": 1.84
+  },
+  {
+   "q": "표지판에 따르면 여기서 최고 속도는 얼마인가요?",
+   "gt": "제한속도는 100km/h입니다.",
+   "pred": "제한속도는 100km/h입니다.",
+   "ok": true,
+   "meta": {
+    "source": "aihub",
+    "qtype": "speed_limit",
+    "key": "100",
+    "group": "s010014",
+    "split": "test"
+   },
+   "image": "data/train_ds/images/aef82727f2e20f64.jpg",
+   "sec": 1.24
+  },
+  {
+   "q": "표지판에 따르면 여기서 최고 속도는 얼마인가요?",
+   "gt": "제한속도는 100km/h입니다.",
+   "pred": "제한속도는 30km/h입니다.",
+   "ok": false,
+   "meta": {
+    "source": "aihub",
+    "qtype": "speed_limit",
+    "key": "100",
+    "group": "s010014",
+    "split": "test"
+   },
+   "image": "data/train_ds/images/46d217e90388e2b3.jpg",
+   "sec": 1.17
+  },
+  {
+   "q": "지금 시속 40km로 달리고 있습니다. 속도를 줄여야 하나요?",
+   "gt": "예, 줄여야 합니다. 제한속도 30km/h 표지가 있어 40km/h는 10km/h 초과입니다.",
+   "pred": "예, 줄여야 합니다. 제한속도 30km/h 표지가 있어 40km/h는 10km/h 초과입니다.",
+   "ok": true,
+   "meta": {
+    "source": "aihub",
+    "qtype": "speed_judge",
+    "key": "예",
+    "group": "s010015",
+    "split": "test"
+   },
+   "image": "data/train_ds/images/09f260f42bffeb22.jpg",
+   "sec": 1.76
+  },
+  {
+   "q": "이 도로의 제한속도는 몇 km/h인가요?",
+   "gt": "제한속도는 30km/h입니다.",
+   "pred": "제한속도는 30km/h입니다.",
+   "ok": true,
+   "meta": {
+    "source": "aihub",
+    "qtype": "speed_limit",
+    "key": "30",
+    "group": "s010009",
+    "split": "test"
+   },
+   "image": "data/train_ds/images/9d4fb143fca6aeb6.jpg",
+   "sec": 1.18
+  },
+  {
+   "q": "지금 시속 40km로 달리고 있습니다. 속도를 줄여야 하나요?",
+   "gt": "아니오, 제한속도 60km/h 이내이므로 줄이지 않아도 됩니다.",
+   "pred": "아니오, 제한속도 50km/h 이내이므로 줄이지 않아도 됩니다.",
+   "ok": true,
+   "meta": {
+    "source": "aihub",
+    "qtype": "speed_judge",
+    "key": "아니오",
+    "group": "s010015",
+    "split": "test"
+   },
+   "image": "data/train_ds/images/bc8338e3b1dc6590.jpg",
+   "sec": 1.59
+  },
+  {
+   "q": "지금 시속 60km로 달리고 있습니다. 속도를 줄여야 하나요?",
+   "gt": "아니오, 제한속도 70km/h 이내이므로 줄이지 않아도 됩니다.",
+   "pred": "아니오, 제한속도 70km/h 이내이므로 줄이지 않아도 됩니다.",
+   "ok": true,
+   "meta": {
+    "source": "aihub",
+    "qtype": "speed_judge",
+    "key": "아니오",
+    "group": "s010004",
+    "split": "test"
+   },
+   "image": "data/train_ds/images/8f7a3e498a71e53c.jpg",
+   "sec": 1.49
+  },
+  {
+   "q": "지금 시속 10km로 달리고 있습니다. 속도를 줄여야 하나요?",
+   "gt": "아니오, 제한속도 30km/h 이내이므로 줄이지 않아도 됩니다.",
+   "pred": "아니오, 제한속도 30km/h 이내이므로 줄이지 않아도 됩니다.",
+   "ok": true,
+   "meta": {
+    "source": "aihub",
+    "qtype": "speed_judge",
+    "key": "아니오",
+    "group": "s010013",
+    "split": "test"
+   },
+   "image": "data/train_ds/images/f60abe469aa20d3f.jpg",
+   "sec": 1.47
+  },
+  {
+   "q": "표지판에 따르면 여기서 최고 속도는 얼마인가요?",
+   "gt": "제한속도는 30km/h입니다.",
+   "pred": "제한속도는 30km/h입니다.",
+   "ok": true,
+   "meta": {
+    "source": "mapillary",
+    "qtype": "speed_limit",
+    "key": "30",
+    "group": "h0uv6jv0r4wd4vmicpitve",
+    "sign": "regulatory--maximum-speed-limit-30",
+    "split": "test"
+   },
+   "image": "data/train_ds/images/364e4558c33c3c24.jpg",
+   "sec": 1.45
+  },
+  {
+   "q": "표지판에 따르면 여기서 최고 속도는 얼마인가요?",
+   "gt": "제한속도는 90km/h입니다.",
+   "pred": "제한속도는 80km/h입니다.",
+   "ok": false,
+   "meta": {
+    "source": "aihub",
+    "qtype": "speed_limit",
+    "key": "90",
+    "group": "s010014",
+    "split": "test"
+   },
+   "image": "data/train_ds/images/91902e2332281b87.jpg",
+   "sec": 1.16
+  },
+  {
+   "q": "지금 좌회전해도 되나요? (비보호 표지는 없습니다)",
+   "gt": "불가합니다. 녹색 신호지만 좌회전 화살표가 없어 좌회전할 수 없습니다.",
+   "pred": "불가합니다. 녹색 신호지만 좌회전 화살표가 없어 좌회전할 수 없습니다.",
+   "ok": true,
+   "meta": {
+    "source": "aihub",
+    "qtype": "turn_left",
+    "key": "불가",
+    "group": "s010015",
+    "split": "test"
+   },
+   "image": "data/train_ds/images/b1992ce81d8fa5c5.jpg",
+   "sec": 1.5
+  },
+  {
+   "q": "표지판에 따르면 여기서 최고 속도는 얼마인가요?",
+   "gt": "제한속도는 30km/h입니다.",
+   "pred": "제한속도는 30km/h입니다.",
+   "ok": true,
+   "meta": {
+    "source": "aihub",
+    "qtype": "speed_limit",
+    "key": "30",
+    "group": "s010009",
+    "split": "test"
+   },
+   "image": "data/train_ds/images/e11b770a783e4307.jpg",
+   "sec": 1.13
+  },
+  {
+   "q": "이 표지가 있는 곳에서는 어떻게 운전해야 하나요?",
+   "gt": "양보해야 합니다. 양보 표지가 있으므로 교차 도로의 차량에 진로를 양보하고 필요하면 정지합니다.",
+   "pred": "양보해야 합니다. 양보 표지가 있으므로 교차 도로의 차량에 진로를 양보하고 필요하면 정지해야 합니다.",
+   "ok": true,
+   "meta": {
+    "source": "mapillary",
+    "qtype": "sign_rule",
+    "key": "양보",
+    "group": "LMMKgKOdSZsSMfvvB5wL5w",
+    "sign": "regulatory--yield",
+    "split": "test"
+   },
+   "image": "data/train_ds/images/603971496d06bef5.jpg",
+   "sec": 1.92
+  },
+  {
+   "q": "지금 시속 120km로 달리고 있습니다. 속도를 줄여야 하나요?",
+   "gt": "예, 줄여야 합니다. 제한속도 100km/h 표지가 있어 120km/h는 20km/h 초과입니다.",
+   "pred": "예, 줄여야 합니다. 제한속도 100km/h 표지가 있어 120km/h는 20km/h 초과입니다.",
+   "ok": true,
+   "meta": {
+    "source": "aihub",
+    "qtype": "speed_judge",
+    "key": "예",
+    "group": "s010030",
+    "split": "test"
+   },
+   "image": "data/train_ds/images/08bfb847b8640e73.jpg",
+   "sec": 1.68
+  },
+  {
+   "q": "표지판에 따르면 여기서 최고 속도는 얼마인가요?",
+   "gt": "제한속도는 70km/h입니다.",
+   "pred": "제한속도는 70km/h입니다.",
+   "ok": true,
+   "meta": {
+    "source": "aihub",
+    "qtype": "speed_limit",
+    "key": "70",
+    "group": "s010004",
+    "split": "test"
+   },
+   "image": "data/train_ds/images/1a7a9031ffb43688.jpg",
+   "sec": 1.13
+  },
+  {
+   "q": "이 도로의 제한속도는 몇 km/h인가요?",
+   "gt": "제한속도는 30km/h입니다.",
+   "pred": "제한속도는 60km/h입니다.",
+   "ok": false,
+   "meta": {
+    "source": "aihub",
+    "qtype": "speed_limit",
+    "key": "30",
+    "group": "s010009",
+    "split": "test"
+   },
+   "image": "data/train_ds/images/aab3a7f03d6ce76b.jpg",
+   "sec": 1.1
+  },
+  {
+   "q": "지금 시속 60km로 달리고 있습니다. 속도를 줄여야 하나요?",
+   "gt": "아니오, 제한속도 60km/h 이내이므로 줄이지 않아도 됩니다.",
+   "pred": "아니오, 제한속도 60km/h 이내이므로 줄이지 않아도 됩니다.",
+   "ok": true,
+   "meta": {
+    "source": "aihub",
+    "qtype": "speed_judge",
+    "key": "아니오",
+    "group": "s010014",
+    "split": "test"
+   },
+   "image": "data/train_ds/images/259c6c480652c19a.jpg",
+   "sec": 1.51
+  },
+  {
+   "q": "이 도로의 제한속도는 몇 km/h인가요?",
+   "gt": "제한속도는 100km/h입니다.",
+   "pred": "제한속도는 50km/h입니다.",
+   "ok": false,
+   "meta": {
+    "source": "aihub",
+    "qtype": "speed_limit",
+    "key": "100",
+    "group": "s010030",
+    "split": "test"
+   },
+   "image": "data/train_ds/images/08bfb847b8640e73.jpg",
+   "sec": 1.25
+  },
+  {
+   "q": "이 도로의 제한속도는 몇 km/h인가요?",
+   "gt": "제한속도는 50km/h입니다.",
+   "pred": "제한속도는 50km/h입니다.",
+   "ok": true,
+   "meta": {
+    "source": "aihub",
+    "qtype": "speed_limit",
+    "key": "50",
+    "group": "s010013",
+    "split": "test"
+   },
+   "image": "data/train_ds/images/1ff5c72d0d8f06ad.jpg",
+   "sec": 1.23
+  },
+  {
+   "q": "표지판에 따르면 여기서 최고 속도는 얼마인가요?",
+   "gt": "제한속도는 60km/h입니다.",
+   "pred": "제한속도는 60km/h입니다.",
+   "ok": true,
+   "meta": {
+    "source": "aihub",
+    "qtype": "speed_limit",
+    "key": "60",
+    "group": "s010004",
+    "split": "test"
+   },
+   "image": "data/train_ds/images/705bfa79b4843786.jpg",
+   "sec": 1.15
+  },
+  {
+   "q": "높이 4.3m인 화물차입니다. 이 앞을 지나가도 되나요?",
+   "gt": "가능합니다. 높이제한이 4.5m이므로 4.3m 차량은 통과할 수 있습니다.",
+   "pred": "가능합니다. 높이제한이 4.5m이므로 4.3m 차량은 통과할 수 있습니다.",
+   "ok": true,
+   "meta": {
+    "source": "aihub",
+    "qtype": "height_judge",
+    "key": "가능",
+    "group": "s010015",
+    "split": "test"
+   },
+   "image": "data/train_ds/images/a331689b6d3e55af.jpg",
+   "sec": 1.73
+  },
+  {
+   "q": "지금 시속 80km로 달리고 있습니다. 속도를 줄여야 하나요?",
+   "gt": "아니오, 제한속도 80km/h 이내이므로 줄이지 않아도 됩니다.",
+   "pred": "아니오, 제한속도 80km/h 이내이므로 줄이지 않아도 됩니다.",
+   "ok": true,
+   "meta": {
+    "source": "aihub",
+    "qtype": "speed_judge",
+    "key": "아니오",
+    "group": "s010032",
+    "split": "test"
+   },
+   "image": "data/train_ds/images/633e98cd8f5fdf96.jpg",
+   "sec": 1.57
+  },
+  {
+   "q": "전방 차량 신호등은 지금 어떤 신호인가요?",
+   "gt": "녹색 신호입니다.",
+   "pred": "녹색 신호입니다.",
+   "ok": true,
+   "meta": {
+    "source": "aihub",
+    "qtype": "light_state",
+    "key": "녹색",
+    "group": "s010032",
+    "split": "test"
+   },
+   "image": "data/train_ds/images/965a2c743ed07aad.jpg",
+   "sec": 1.13
+  },
+  {
+   "q": "지금 시속 50km로 달리고 있습니다. 속도를 줄여야 하나요?",
+   "gt": "아니오, 제한속도 70km/h 이내이므로 줄이지 않아도 됩니다.",
+   "pred": "아니오, 제한속도 70km/h 이내이므로 줄이지 않아도 됩니다.",
+   "ok": true,
+   "meta": {
+    "source": "aihub",
+    "qtype": "speed_judge",
+    "key": "아니오",
+    "group": "s010013",
+    "split": "test"
+   },
+   "image": "data/train_ds/images/8c6c137a7be7d0c7.jpg",
+   "sec": 1.66
+  },
+  {
+   "q": "지금 시속 50km로 달리고 있습니다. 속도를 줄여야 하나요?",
+   "gt": "아니오, 제한속도 60km/h 이내이므로 줄이지 않아도 됩니다.",
+   "pred": "아니오, 제한속도 60km/h 이내이므로 줄이지 않아도 됩니다.",
+   "ok": true,
+   "meta": {
+    "source": "aihub",
+    "qtype": "speed_judge",
+    "key": "아니오",
+    "group": "s010014",
+    "split": "test"
+   },
+   "image": "data/train_ds/images/50a2495395bee203.jpg",
+   "sec": 1.55
+  },
+  {
+   "q": "지금 정지선을 지나 직진해도 되나요?",
+   "gt": "가능합니다. 차량 신호가 녹색이므로 주변을 살피며 직진할 수 있습니다.",
+   "pred": "가능합니다. 차량 신호가 녹색이므로 주변을 살피며 직진할 수 있습니다.",
+   "ok": true,
+   "meta": {
+    "source": "aihub",
+    "qtype": "go_straight",
+    "key": "가능",
+    "group": "s010009",
+    "split": "test"
+   },
+   "image": "data/train_ds/images/7d27c94b43977a50.jpg",
+   "sec": 1.56
+  },
+  {
+   "q": "전방 차량 신호등은 지금 어떤 신호인가요?",
+   "gt": "녹색 신호입니다.",
+   "pred": "녹색 신호입니다.",
+   "ok": true,
+   "meta": {
+    "source": "aihub",
+    "qtype": "light_state",
+    "key": "녹색",
+    "group": "s010014",
+    "split": "test"
+   },
+   "image": "data/train_ds/images/d03cb768345bdf87.jpg",
+   "sec": 1.06
+  },
+  {
+   "q": "이 도로의 제한속도는 몇 km/h인가요?",
+   "gt": "제한속도는 70km/h입니다.",
+   "pred": "제한속도는 70km/h입니다.",
+   "ok": true,
+   "meta": {
+    "source": "aihub",
+    "qtype": "speed_limit",
+    "key": "70",
+    "group": "s010004",
+    "split": "test"
+   },
+   "image": "data/train_ds/images/c470e2f4f87bd64f.jpg",
+   "sec": 1.18
+  }
+ ]
+}

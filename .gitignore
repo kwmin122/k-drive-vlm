@@ -1,0 +1,25 @@
+# 공개 범위: 코드·QA 데이터셋·평가 결과·문서만. AI Hub 이미지, 가중치, 비밀값은 제외
+/*
+!/.gitignore
+!/README.md
+!/scripts/
+!/demo/
+!/docs/
+!/dataset/
+!/outputs/
+/outputs/*
+!/outputs/*.json
+!/outputs/*.txt
+__pycache__/
+.DS_Store
+.env
+*.pt
+*.safetensors
+*.npz
+# AI Hub test 사진이 들어 있는 발표 미디어 (제출용 압축파일에만 포함)
+/docs/presentation/film/
+/docs/presentation/video/
+/docs/presentation/img/
+/docs/presentation/overview.png
+/docs/presentation/_*.html
+/docs/*.pptx

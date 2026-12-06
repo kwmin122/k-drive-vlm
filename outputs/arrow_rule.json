@@ -1,0 +1,1460 @@
+{
+ "params": [
+  0.35,
+  0.65,
+  0.0,
+  0.01
+ ],
+ "test": [
+  {
+   "img": "data/train_ds_v2/images/23612e3d40c21844.jpg",
+   "state": "green",
+   "arrow": false,
+   "span": 0.21686746987951808,
+   "red": 0.0,
+   "green": 0.08857049820905243,
+   "asp": 2.2432432432432434,
+   "pred": 0.0
+  },
+  {
+   "img": "data/train_ds_v2/images/4d098caefa6bd8ae.jpg",
+   "state": "red",
+   "arrow": false,
+   "span": 0,
+   "red": 0.19413919413919414,
+   "green": 0.0,
+   "asp": 3.230769230769231,
+   "pred": 0.0
+  },
+  {
+   "img": "data/train_ds_v2/images/ab3646034d9a2613.jpg",
+   "state": "green+left",
+   "arrow": true,
+   "span": 0.631578947368421,
+   "red": 0.0,
+   "green": 0.12200956937799043,
+   "asp": 3.4545454545454546,
+   "pred": 1.0
+  },
+  {
+   "img": "data/train_ds_v2/images/555d22019b6d10db.jpg",
+   "state": "red",
+   "arrow": false,
+   "span": 0,
+   "red": 0.08779761904761904,
+   "green": 0.0,
+   "asp": 2.625,
+   "pred": 0.0
+  },
+  {
+   "img": "data/train_ds_v2/images/a5b95426dbc08fe3.jpg",
+   "state": "green",
+   "arrow": false,
+   "span": 0.2375,
+   "red": 0.0,
+   "green": 0.09333333333333334,
+   "asp": 2.6666666666666665,
+   "pred": 0.0
+  },
+  {
+   "img": "data/train_ds_v2/images/c66ec64519eebf5d.jpg",
+   "state": "green",
+   "arrow": false,
+   "span": 0.3448275862068966,
+   "red": 0.0,
+   "green": 0.1206896551724138,
+   "asp": 2.9,
+   "pred": 0.0
+  },
+  {
+   "img": "data/train_ds_v2/images/38c8589d376d955e.jpg",
+   "state": "green",
+   "arrow": false,
+   "span": 0.2682926829268293,
+   "red": 0.0,
+   "green": 0.1991869918699187,
+   "asp": 3.4166666666666665,
+   "pred": 0.0
+  },
+  {
+   "img": "data/train_ds_v2/images/89febb83071d5a55.jpg",
+   "state": "green",
+   "arrow": false,
+   "span": 0.28169014084507044,
+   "red": 0.0,
+   "green": 0.07934272300469483,
+   "asp": 2.3666666666666667,
+   "pred": 0.0
+  },
+  {
+   "img": "data/train_ds_v2/images/d74e8c7f02e257eb.jpg",
+   "state": "yellow",
+   "arrow": false,
+   "span": 0,
+   "red": 0.1518353726362625,
+   "green": 0.0,
+   "asp": 2.1379310344827585,
+   "pred": 0.0
+  },
+  {
+   "img": "data/train_ds_v2/images/f1477165d0e38175.jpg",
+   "state": "red",
+   "arrow": false,
+   "span": 0,
+   "red": 0.1896551724137931,
+   "green": 0.0,
+   "asp": 3.625,
+   "pred": 0.0
+  },
+  {
+   "img": "data/train_ds_v2/images/03248636a064086b.jpg",
+   "state": "red",
+   "arrow": false,
+   "span": 0,
+   "red": 0.08958333333333333,
+   "green": 0.0,
+   "asp": 3.3333333333333335,
+   "pred": 0.0
+  },
+  {
+   "img": "data/train_ds_v2/images/720c8dadc0610778.jpg",
+   "state": "green",
+   "arrow": false,
+   "span": 0.2857142857142857,
+   "red": 0.0,
+   "green": 0.030612244897959183,
+   "asp": 3.0,
+   "pred": 0.0
+  },
+  {
+   "img": "data/train_ds_v2/images/5060e75799c06cae.jpg",
+   "state": "green",
+   "arrow": false,
+   "span": 0.18556701030927836,
+   "red": 0.0,
+   "green": 0.0625920471281296,
+   "asp": 3.4642857142857144,
+   "pred": 0.0
+  },
+  {
+   "img": "data/train_ds_v2/images/6685588478c26e82.jpg",
+   "state": "green+left",
+   "arrow": true,
+   "span": 0.42105263157894735,
+   "red": 0.0,
+   "green": 0.16040100250626566,
+   "asp": 4.071428571428571,
+   "pred": 1.0
+  },
+  {
+   "img": "data/train_ds_v2/images/02f60324a2e762e3.jpg",
+   "state": "red",
+   "arrow": false,
+   "span": 0.1346153846153846,
+   "red": 0.10576923076923077,
+   "green": 0.029914529914529916,
+   "asp": 2.888888888888889,
+   "pred": 1.0
+  },
+  {
+   "img": "data/train_ds_v2/images/af559ad183ee9ea8.jpg",
+   "state": "green+left",
+   "arrow": true,
+   "span": 0.3235294117647059,
+   "red": 0.0,
+   "green": 0.08455882352941177,
+   "asp": 4.25,
+   "pred": 0.0
+  },
+  {
+   "img": "data/train_ds_v2/images/289a757e184c7cb0.jpg",
+   "state": "red",
+   "arrow": false,
+   "span": 0,
+   "red": 0.11538461538461539,
+   "green": 0.0,
+   "asp": 2.4615384615384617,
+   "pred": 0.0
+  },
+  {
+   "img": "data/train_ds_v2/images/8a2e9b3ab028c9aa.jpg",
+   "state": "red",
+   "arrow": false,
+   "span": 0,
+   "red": 0.07738095238095238,
+   "green": 0.0,
+   "asp": 4.666666666666667,
+   "pred": 0.0
+  },
+  {
+   "img": "data/train_ds_v2/images/3c1a54dbd68440aa.jpg",
+   "state": "red",
+   "arrow": false,
+   "span": 0,
+   "red": 0.05745769382133018,
+   "green": 0.0,
+   "asp": 2.3333333333333335,
+   "pred": 0.0
+  },
+  {
+   "img": "data/train_ds_v2/images/258661654bc071cd.jpg",
+   "state": "green",
+   "arrow": false,
+   "span": 0.2,
+   "red": 0.0005952380952380953,
+   "green": 0.05029761904761905,
+   "asp": 3.28125,
+   "pred": 0.0
+  },
+  {
+   "img": "data/train_ds_v2/images/c91d4af8b89d1e9f.jpg",
+   "state": "red",
+   "arrow": false,
+   "span": 0,
+   "red": 0.0798611111111111,
+   "green": 0.0,
+   "asp": 2.0,
+   "pred": 0.0
+  },
+  {
+   "img": "data/train_ds_v2/images/845f6d4356a1f550.jpg",
+   "state": "green",
+   "arrow": false,
+   "span": 0.18518518518518517,
+   "red": 0.0,
+   "green": 0.09259259259259259,
+   "asp": 3.6,
+   "pred": 0.0
+  },
+  {
+   "img": "data/train_ds_v2/images/6b7daaf10c69fe3f.jpg",
+   "state": "green",
+   "arrow": false,
+   "span": 0.14285714285714285,
+   "red": 0.0,
+   "green": 0.022857142857142857,
+   "asp": 2.3333333333333335,
+   "pred": 0.0
+  },
+  {
+   "img": "data/train_ds_v2/images/cbe4afa72d59b86f.jpg",
+   "state": "green",
+   "arrow": false,
+   "span": 0.2,
+   "red": 0.0,
+   "green": 0.12,
+   "asp": 5.0,
+   "pred": 0.0
+  },
+  {
+   "img": "data/train_ds_v2/images/eeb9f8cb0cf00077.jpg",
+   "state": "red",
+   "arrow": false,
+   "span": 0.047619047619047616,
+   "red": 0.07312925170068027,
+   "green": 0.015306122448979591,
+   "asp": 3.0,
+   "pred": 1.0
+  },
+  {
+   "img": "data/train_ds_v2/images/8c9f6c7f9fc173bd.jpg",
+   "state": "green",
+   "arrow": false,
+   "span": 1.0,
+   "red": 0.0,
+   "green": 0.13338139870223503,
+   "asp": 3.8421052631578947,
+   "pred": 0.0
+  },
+  {
+   "img": "data/train_ds_v2/images/2fec5049a5924a09.jpg",
+   "state": "green",
+   "arrow": false,
+   "span": 0.13333333333333333,
+   "red": 0.0,
+   "green": 0.059722222222222225,
+   "asp": 2.8125,
+   "pred": 0.0
+  },
+  {
+   "img": "data/train_ds_v2/images/c815ba6eebbd2fc9.jpg",
+   "state": "red",
+   "arrow": false,
+   "span": 0,
+   "red": 0.09696969696969697,
+   "green": 0.0,
+   "asp": 3.3,
+   "pred": 0.0
+  },
+  {
+   "img": "data/train_ds_v2/images/7077e08176682ce0.jpg",
+   "state": "green+left",
+   "arrow": true,
+   "span": 0.4827586206896552,
+   "red": 0.0,
+   "green": 0.22844827586206898,
+   "asp": 3.625,
+   "pred": 1.0
+  },
+  {
+   "img": "data/train_ds_v2/images/023e424b2e4c5362.jpg",
+   "state": "green",
+   "arrow": false,
+   "span": 0.25,
+   "red": 0.0,
+   "green": 0.022222222222222223,
+   "asp": 3.6,
+   "pred": 0.0
+  },
+  {
+   "img": "data/train_ds_v2/images/75777f7366230b12.jpg",
+   "state": "red",
+   "arrow": false,
+   "span": 0,
+   "red": 0.15252976190476192,
+   "green": 0.001488095238095238,
+   "asp": 2.3333333333333335,
+   "pred": 0.0
+  },
+  {
+   "img": "data/train_ds_v2/images/59fb3d509d414a42.jpg",
+   "state": "red",
+   "arrow": false,
+   "span": 0,
+   "red": 0.14027149321266968,
+   "green": 0.0,
+   "asp": 2.6153846153846154,
+   "pred": 0.0
+  },
+  {
+   "img": "data/train_ds_v2/images/2571c2ed361181d4.jpg",
+   "state": "red",
+   "arrow": false,
+   "span": 0,
+   "red": 0.09027777777777778,
+   "green": 0.0,
+   "asp": 3.5555555555555554,
+   "pred": 0.0
+  },
+  {
+   "img": "data/train_ds_v2/images/9951acaa96d04f6a.jpg",
+   "state": "green",
+   "arrow": false,
+   "span": 0.23333333333333334,
+   "red": 0.0,
+   "green": 0.09166666666666666,
+   "asp": 2.5,
+   "pred": 0.0
+  },
+  {
+   "img": "data/train_ds_v2/images/bb23f3fa67b3e433.jpg",
+   "state": "green+left",
+   "arrow": true,
+   "span": 0.25,
+   "red": 0.0,
+   "green": 0.125,
+   "asp": 3.0,
+   "pred": 0.0
+  },
+  {
+   "img": "data/train_ds_v2/images/beea6c6f2c57525a.jpg",
+   "state": "green",
+   "arrow": false,
+   "span": 0.3076923076923077,
+   "red": 0.0,
+   "green": 0.23461538461538461,
+   "asp": 2.6,
+   "pred": 0.0
+  },
+  {
+   "img": "data/train_ds_v2/images/cb14f0d457f46001.jpg",
+   "state": "green",
+   "arrow": false,
+   "span": 0.3333333333333333,
+   "red": 0.0,
+   "green": 0.16835016835016836,
+   "asp": 2.4545454545454546,
+   "pred": 0.0
+  },
+  {
+   "img": "data/train_ds_v2/images/82419a940fc1d5ae.jpg",
+   "state": "green",
+   "arrow": false,
+   "span": 0.2608695652173913,
+   "red": 0.0,
+   "green": 0.075,
+   "asp": 2.3,
+   "pred": 0.0
+  },
+  {
+   "img": "data/train_ds_v2/images/d0960713dbd2e054.jpg",
+   "state": "green",
+   "arrow": false,
+   "span": 0.3055555555555556,
+   "red": 0.0,
+   "green": 0.03611111111111111,
+   "asp": 3.6,
+   "pred": 0.0
+  },
+  {
+   "img": "data/train_ds_v2/images/a385c7ea3e3c89c7.jpg",
+   "state": "green",
+   "arrow": false,
+   "span": 0.16129032258064516,
+   "red": 0.0,
+   "green": 0.014960261804581581,
+   "asp": 4.043478260869565,
+   "pred": 0.0
+  },
+  {
+   "img": "data/train_ds_v2/images/8d7b67126e408aa5.jpg",
+   "state": "green+left",
+   "arrow": true,
+   "span": 0.43636363636363634,
+   "red": 0.0,
+   "green": 0.14331550802139037,
+   "asp": 3.235294117647059,
+   "pred": 1.0
+  },
+  {
+   "img": "data/train_ds_v2/images/51e608598bf025f0.jpg",
+   "state": "green",
+   "arrow": false,
+   "span": 0.1590909090909091,
+   "red": 0.0,
+   "green": 0.06060606060606061,
+   "asp": 3.6666666666666665,
+   "pred": 0.0
+  },
+  {
+   "img": "data/train_ds_v2/images/414099cd3b755781.jpg",
+   "state": "red",
+   "arrow": false,
+   "span": 0,
+   "red": 0.14857142857142858,
+   "green": 0.0,
+   "asp": 3.5714285714285716,
+   "pred": 0.0
+  },
+  {
+   "img": "data/train_ds_v2/images/a8d9ee3308523050.jpg",
+   "state": "red",
+   "arrow": false,
+   "span": 0,
+   "red": 0.1482919254658385,
+   "green": 0.002329192546583851,
+   "asp": 2.4347826086956523,
+   "pred": 0.0
+  },
+  {
+   "img": "data/train_ds_v2/images/75e1487c6271024d.jpg",
+   "state": "red",
+   "arrow": false,
+   "span": 0,
+   "red": 0.08958333333333333,
+   "green": 0.0,
+   "asp": 3.3333333333333335,
+   "pred": 0.0
+  },
+  {
+   "img": "data/train_ds_v2/images/6de8912a4e107af6.jpg",
+   "state": "green",
+   "arrow": false,
+   "span": 0.2127659574468085,
+   "red": 0.0,
+   "green": 0.017408123791102514,
+   "asp": 4.2727272727272725,
+   "pred": 0.0
+  },
+  {
+   "img": "data/train_ds_v2/images/850ad97d76a4ab47.jpg",
+   "state": "green+left",
+   "arrow": true,
+   "span": 0.3673469387755102,
+   "red": 0.008403361344537815,
+   "green": 0.027611044417767107,
+   "asp": 2.8823529411764706,
+   "pred": 1.0
+  },
+  {
+   "img": "data/train_ds_v2/images/00a844839f21e406.jpg",
+   "state": "red",
+   "arrow": false,
+   "span": 0.09090909090909091,
+   "red": 0.05757575757575758,
+   "green": 0.00909090909090909,
+   "asp": 3.3,
+   "pred": 0.0
+  },
+  {
+   "img": "data/train_ds_v2/images/96f0d3e00bdb0c4d.jpg",
+   "state": "green",
+   "arrow": false,
+   "span": 0.17073170731707318,
+   "red": 0.0,
+   "green": 0.022172949002217297,
+   "asp": 3.727272727272727,
+   "pred": 0.0
+  },
+  {
+   "img": "data/train_ds_v2/images/e273b4e5335d211e.jpg",
+   "state": "green",
+   "arrow": false,
+   "span": 0.25,
+   "red": 0.0,
+   "green": 0.10416666666666667,
+   "asp": 3.0,
+   "pred": 0.0
+  },
+  {
+   "img": "data/train_ds_v2/images/7583af72f6966b15.jpg",
+   "state": "green+left",
+   "arrow": true,
+   "span": 0.3958333333333333,
+   "red": 0.0,
+   "green": 0.16041666666666668,
+   "asp": 4.8,
+   "pred": 1.0
+  },
+  {
+   "img": "data/train_ds_v2/images/a7493acf4622bbb3.jpg",
+   "state": "green",
+   "arrow": false,
+   "span": 0.30303030303030304,
+   "red": 0.0,
+   "green": 0.049586776859504134,
+   "asp": 3.0,
+   "pred": 0.0
+  },
+  {
+   "img": "data/train_ds_v2/images/5690893e29d8cff2.jpg",
+   "state": "red+left",
+   "arrow": true,
+   "span": 0.18181818181818182,
+   "red": 0.041666666666666664,
+   "green": 0.06060606060606061,
+   "asp": 4.125,
+   "pred": 1.0
+  },
+  {
+   "img": "data/train_ds_v2/images/488d0dbab7a2c465.jpg",
+   "state": "red",
+   "arrow": false,
+   "span": 0,
+   "red": 0.1522956326987682,
+   "green": 0.0,
+   "asp": 2.473684210526316,
+   "pred": 0.0
+  },
+  {
+   "img": "data/train_ds_v2/images/24a5606b0db24631.jpg",
+   "state": "red",
+   "arrow": false,
+   "span": 0,
+   "red": 0.1971153846153846,
+   "green": 0.0,
+   "asp": 3.25,
+   "pred": 0.0
+  },
+  {
+   "img": "data/train_ds_v2/images/b1992ce81d8fa5c5.jpg",
+   "state": "green",
+   "arrow": false,
+   "span": 0.2727272727272727,
+   "red": 0.0,
+   "green": 0.09917355371900827,
+   "asp": 3.0,
+   "pred": 0.0
+  },
+  {
+   "img": "data/train_ds_v2/images/713142da89430920.jpg",
+   "state": "yellow",
+   "arrow": false,
+   "span": 0,
+   "red": 0.0019230769230769232,
+   "green": 0.0019230769230769232,
+   "asp": 3.076923076923077,
+   "pred": 0.0
+  },
+  {
+   "img": "data/train_ds_v2/images/493c28a11d2e3744.jpg",
+   "state": "green",
+   "arrow": false,
+   "span": 0.21978021978021978,
+   "red": 0.0,
+   "green": 0.03917821309125657,
+   "asp": 3.9565217391304346,
+   "pred": 0.0
+  },
+  {
+   "img": "data/train_ds_v2/images/92244a0985ceab37.jpg",
+   "state": "red",
+   "arrow": false,
+   "span": 0,
+   "red": 0.07284926911095135,
+   "green": 0.0023963575365444525,
+   "asp": 2.7435897435897436,
+   "pred": 0.0
+  },
+  {
+   "img": "data/train_ds_v2/images/3a0c9cd5856f6ea6.jpg",
+   "state": "green+left",
+   "arrow": true,
+   "span": 0.41935483870967744,
+   "red": 0.0,
+   "green": 0.15725806451612903,
+   "asp": 3.875,
+   "pred": 1.0
+  },
+  {
+   "img": "data/train_ds_v2/images/ca79973089eca99a.jpg",
+   "state": "green",
+   "arrow": false,
+   "span": 0.24324324324324326,
+   "red": 0.0,
+   "green": 0.0777027027027027,
+   "asp": 2.3125,
+   "pred": 0.0
+  },
+  {
+   "img": "data/train_ds_v2/images/8eef5042d9631bf4.jpg",
+   "state": "green",
+   "arrow": false,
+   "span": 0.3,
+   "red": 0.0,
+   "green": 0.048484848484848485,
+   "asp": 2.727272727272727,
+   "pred": 0.0
+  },
+  {
+   "img": "data/train_ds_v2/images/d6ac51e2f0ece44d.jpg",
+   "state": "green",
+   "arrow": false,
+   "span": 0.045454545454545456,
+   "red": 0.0,
+   "green": 0.01818181818181818,
+   "asp": 4.4,
+   "pred": 0.0
+  },
+  {
+   "img": "data/train_ds_v2/images/123e65d2ca8a5219.jpg",
+   "state": "green",
+   "arrow": false,
+   "span": 0.13333333333333333,
+   "red": 0.0,
+   "green": 0.02,
+   "asp": 3.0,
+   "pred": 0.0
+  },
+  {
+   "img": "data/train_ds_v2/images/0cb127c22fc00f51.jpg",
+   "state": "green+left",
+   "arrow": true,
+   "span": 0.55,
+   "red": 0.0,
+   "green": 0.11136363636363636,
+   "asp": 3.6363636363636362,
+   "pred": 1.0
+  },
+  {
+   "img": "data/train_ds_v2/images/d98bbb89158d2adf.jpg",
+   "state": "red",
+   "arrow": false,
+   "span": 0,
+   "red": 0.04597701149425287,
+   "green": 0.0,
+   "asp": 2.4166666666666665,
+   "pred": 0.0
+  },
+  {
+   "img": "data/train_ds_v2/images/1034d6f872ed6884.jpg",
+   "state": "green",
+   "arrow": false,
+   "span": 0.2777777777777778,
+   "red": 0.0,
+   "green": 0.11375661375661375,
+   "asp": 3.857142857142857,
+   "pred": 0.0
+  },
+  {
+   "img": "data/train_ds_v2/images/387e10c0f8211686.jpg",
+   "state": "yellow",
+   "arrow": false,
+   "span": 0,
+   "red": 0.02224824355971897,
+   "green": 0.0,
+   "asp": 4.357142857142857,
+   "pred": 0.0
+  },
+  {
+   "img": "data/train_ds_v2/images/4baa4942d750a8f2.jpg",
+   "state": "red",
+   "arrow": false,
+   "span": 0,
+   "red": 0.1502767134951043,
+   "green": 0.0,
+   "asp": 2.793103448275862,
+   "pred": 0.0
+  },
+  {
+   "img": "data/train_ds_v2/images/2f14c05121306756.jpg",
+   "state": "red",
+   "arrow": false,
+   "span": 0,
+   "red": 0.1396103896103896,
+   "green": 0.0,
+   "asp": 2.5454545454545454,
+   "pred": 0.0
+  },
+  {
+   "img": "data/train_ds_v2/images/d3ad4c4c6ca1a571.jpg",
+   "state": "green",
+   "arrow": false,
+   "span": 0.26666666666666666,
+   "red": 0.0,
+   "green": 0.06851851851851852,
+   "asp": 3.75,
+   "pred": 0.0
+  },
+  {
+   "img": "data/train_ds_v2/images/9ffa26021134e7e4.jpg",
+   "state": "green",
+   "arrow": false,
+   "span": 0.21212121212121213,
+   "red": 0.0,
+   "green": 0.13350900307422048,
+   "asp": 4.304347826086956,
+   "pred": 0.0
+  },
+  {
+   "img": "data/train_ds_v2/images/c9362b0b2b6fb577.jpg",
+   "state": "green",
+   "arrow": false,
+   "span": 0.13043478260869565,
+   "red": 0.0,
+   "green": 0.04917184265010352,
+   "asp": 2.4642857142857144,
+   "pred": 0.0
+  },
+  {
+   "img": "data/train_ds_v2/images/0863b9b72068c78f.jpg",
+   "state": "green",
+   "arrow": false,
+   "span": 0.7692307692307693,
+   "red": 0.0,
+   "green": 0.08846153846153847,
+   "asp": 2.6,
+   "pred": 0.0
+  },
+  {
+   "img": "data/train_ds_v2/images/59207aa8119dfcda.jpg",
+   "state": "green",
+   "arrow": false,
+   "span": 0.16216216216216217,
+   "red": 0.0,
+   "green": 0.04914004914004914,
+   "asp": 3.3636363636363638,
+   "pred": 0.0
+  },
+  {
+   "img": "data/train_ds_v2/images/17aa6e9cdb8fef53.jpg",
+   "state": "red",
+   "arrow": false,
+   "span": 0,
+   "red": 0.45811051693404636,
+   "green": 0.0,
+   "asp": 1.9411764705882353,
+   "pred": 0.0
+  },
+  {
+   "img": "data/train_ds_v2/images/ddee2724bfbbf308.jpg",
+   "state": "green",
+   "arrow": false,
+   "span": 0.20833333333333334,
+   "red": 0.0,
+   "green": 0.06666666666666667,
+   "asp": 2.4,
+   "pred": 0.0
+  },
+  {
+   "img": "data/train_ds_v2/images/0ceebc3ce7bace4b.jpg",
+   "state": "red",
+   "arrow": false,
+   "span": 0,
+   "red": 0.07950191570881227,
+   "green": 0.0,
+   "asp": 3.2222222222222223,
+   "pred": 0.0
+  },
+  {
+   "img": "data/train_ds_v2/images/2c7999b4d3f4ee96.jpg",
+   "state": "red",
+   "arrow": false,
+   "span": 0,
+   "red": 0.21220159151193635,
+   "green": 0.0,
+   "asp": 2.230769230769231,
+   "pred": 0.0
+  },
+  {
+   "img": "data/train_ds_v2/images/f6e9eac9cb2d71af.jpg",
+   "state": "red+left",
+   "arrow": true,
+   "span": 0.5142857142857142,
+   "red": 0.03636363636363636,
+   "green": 0.05974025974025974,
+   "asp": 3.1818181818181817,
+   "pred": 1.0
+  },
+  {
+   "img": "data/train_ds_v2/images/f3607225147347c3.jpg",
+   "state": "green",
+   "arrow": false,
+   "span": 0.2826086956521739,
+   "red": 0.0,
+   "green": 0.21739130434782608,
+   "asp": 3.2857142857142856,
+   "pred": 0.0
+  },
+  {
+   "img": "data/train_ds_v2/images/e9ed978c7f8f3934.jpg",
+   "state": "red",
+   "arrow": false,
+   "span": 0,
+   "red": 0.09618506493506493,
+   "green": 0.0,
+   "asp": 3.142857142857143,
+   "pred": 0.0
+  },
+  {
+   "img": "data/train_ds_v2/images/ccf73ee28b0cb2ac.jpg",
+   "state": "green",
+   "arrow": false,
+   "span": 0.13793103448275862,
+   "red": 0.0,
+   "green": 0.08620689655172414,
+   "asp": 3.625,
+   "pred": 0.0
+  },
+  {
+   "img": "data/train_ds_v2/images/e96d18b92c068373.jpg",
+   "state": "yellow",
+   "arrow": false,
+   "span": 0.016129032258064516,
+   "red": 0.023689516129032258,
+   "green": 0.0025201612903225806,
+   "asp": 1.9375,
+   "pred": 0.0
+  },
+  {
+   "img": "data/train_ds_v2/images/290fb139cdc9e182.jpg",
+   "state": "green+left",
+   "arrow": true,
+   "span": 0.5,
+   "red": 0.0,
+   "green": 0.04326923076923077,
+   "asp": 3.25,
+   "pred": 1.0
+  },
+  {
+   "img": "data/train_ds_v2/images/446c7b7ac4f3eebe.jpg",
+   "state": "red",
+   "arrow": false,
+   "span": 0,
+   "red": 0.03636363636363636,
+   "green": 0.0,
+   "asp": 3.1818181818181817,
+   "pred": 0.0
+  },
+  {
+   "img": "data/train_ds_v2/images/0eb60678067bdae3.jpg",
+   "state": "green",
+   "arrow": false,
+   "span": 0.42424242424242425,
+   "red": 0.0,
+   "green": 0.2765151515151515,
+   "asp": 4.125,
+   "pred": 1.0
+  },
+  {
+   "img": "data/train_ds_v2/images/a00f2ac35e6e1304.jpg",
+   "state": "green",
+   "arrow": false,
+   "span": 1.0,
+   "red": 0.0,
+   "green": 0.05576441102756892,
+   "asp": 4.421052631578948,
+   "pred": 0.0
+  },
+  {
+   "img": "data/train_ds_v2/images/9c5a533cdbe5c6c6.jpg",
+   "state": "red+left",
+   "arrow": true,
+   "span": 0.14705882352941177,
+   "red": 0.0915032679738562,
+   "green": 0.058823529411764705,
+   "asp": 3.7777777777777777,
+   "pred": 1.0
+  },
+  {
+   "img": "data/train_ds_v2/images/225cad82af1989c9.jpg",
+   "state": "green",
+   "arrow": false,
+   "span": 0.24324324324324326,
+   "red": 0.0,
+   "green": 0.14864864864864866,
+   "asp": 2.3125,
+   "pred": 0.0
+  },
+  {
+   "img": "data/train_ds_v2/images/ef0c07b6cc94145a.jpg",
+   "state": "green",
+   "arrow": false,
+   "span": 1.0,
+   "red": 0.0,
+   "green": 0.26053639846743293,
+   "asp": 3.2222222222222223,
+   "pred": 0.0
+  },
+  {
+   "img": "data/train_ds_v2/images/1e328be05f3a8bff.jpg",
+   "state": "red",
+   "arrow": false,
+   "span": 0,
+   "red": 0.042735042735042736,
+   "green": 0.0,
+   "asp": 6.5,
+   "pred": 0.0
+  },
+  {
+   "img": "data/train_ds_v2/images/b711df2fe093855e.jpg",
+   "state": "green",
+   "arrow": false,
+   "span": 0.9642857142857143,
+   "red": 0.0,
+   "green": 0.125,
+   "asp": 2.3333333333333335,
+   "pred": 0.0
+  },
+  {
+   "img": "data/train_ds_v2/images/a1e5525a08aee1d2.jpg",
+   "state": "red",
+   "arrow": false,
+   "span": 0,
+   "red": 0.19615384615384615,
+   "green": 0.0,
+   "asp": 2.6,
+   "pred": 0.0
+  },
+  {
+   "img": "data/train_ds_v2/images/4d6aa2a92f5b0e45.jpg",
+   "state": "yellow",
+   "arrow": false,
+   "span": 0,
+   "red": 0.0,
+   "green": 0.0,
+   "asp": 2.7777777777777777,
+   "pred": 0.0
+  },
+  {
+   "img": "data/train_ds_v2/images/1e21ca4f0acdcfae.jpg",
+   "state": "green+left",
+   "arrow": true,
+   "span": 0.4642857142857143,
+   "red": 0.0,
+   "green": 0.051587301587301584,
+   "asp": 3.111111111111111,
+   "pred": 1.0
+  },
+  {
+   "img": "data/train_ds_v2/images/f8fa38acf6666c4c.jpg",
+   "state": "red",
+   "arrow": false,
+   "span": 0,
+   "red": 0.10059171597633136,
+   "green": 0.0,
+   "asp": 3.0,
+   "pred": 0.0
+  },
+  {
+   "img": "data/train_ds_v2/images/247292a5769ac500.jpg",
+   "state": "green",
+   "arrow": false,
+   "span": 0.1724137931034483,
+   "red": 0.0,
+   "green": 0.05172413793103448,
+   "asp": 2.9,
+   "pred": 0.0
+  },
+  {
+   "img": "data/train_ds_v2/images/fc96510821234ec6.jpg",
+   "state": "red",
+   "arrow": false,
+   "span": 0,
+   "red": 0.06941838649155722,
+   "green": 0.0,
+   "asp": 3.1538461538461537,
+   "pred": 0.0
+  },
+  {
+   "img": "data/train_ds_v2/images/aef7e60621a981cf.jpg",
+   "state": "red",
+   "arrow": false,
+   "span": 0,
+   "red": 0.12410714285714286,
+   "green": 0.0,
+   "asp": 2.8,
+   "pred": 0.0
+  },
+  {
+   "img": "data/train_ds_v2/images/17f77db8ea6429ee.jpg",
+   "state": "green+left",
+   "arrow": true,
+   "span": 0.41935483870967744,
+   "red": 0.0,
+   "green": 0.052109181141439205,
+   "asp": 2.3846153846153846,
+   "pred": 1.0
+  },
+  {
+   "img": "data/train_ds_v2/images/8f7b03aaf4f5bf67.jpg",
+   "state": "green",
+   "arrow": false,
+   "span": 0.19047619047619047,
+   "red": 0.0,
+   "green": 0.11538461538461539,
+   "asp": 3.230769230769231,
+   "pred": 0.0
+  },
+  {
+   "img": "data/train_ds_v2/images/dd4ded40ce120444.jpg",
+   "state": "green",
+   "arrow": false,
+   "span": 0.16666666666666666,
+   "red": 0.0,
+   "green": 0.0875,
+   "asp": 3.75,
+   "pred": 0.0
+  },
+  {
+   "img": "data/train_ds_v2/images/435c10d789cc24b2.jpg",
+   "state": "red",
+   "arrow": false,
+   "span": 0.3055555555555556,
+   "red": 0.04365079365079365,
+   "green": 0.047619047619047616,
+   "asp": 5.142857142857143,
+   "pred": 1.0
+  },
+  {
+   "img": "data/train_ds_v2/images/8e900caf8e46fbdd.jpg",
+   "state": "green+left",
+   "arrow": true,
+   "span": 0.24390243902439024,
+   "red": 0.0,
+   "green": 0.08455284552845528,
+   "asp": 2.7333333333333334,
+   "pred": 0.0
+  },
+  {
+   "img": "data/train_ds_v2/images/11b038267f1357a5.jpg",
+   "state": "red",
+   "arrow": false,
+   "span": 0,
+   "red": 0.31212121212121213,
+   "green": 0.0,
+   "asp": 2.727272727272727,
+   "pred": 0.0
+  },
+  {
+   "img": "data/train_ds_v2/images/95797180567d9f9b.jpg",
+   "state": "red",
+   "arrow": false,
+   "span": 0,
+   "red": 0.013888888888888888,
+   "green": 0.0,
+   "asp": 2.6666666666666665,
+   "pred": 0.0
+  },
+  {
+   "img": "data/train_ds_v2/images/3af0b7b528642ec8.jpg",
+   "state": "green+left",
+   "arrow": true,
+   "span": 0.4411764705882353,
+   "red": 0.0,
+   "green": 0.06092436974789916,
+   "asp": 3.238095238095238,
+   "pred": 1.0
+  },
+  {
+   "img": "data/train_ds_v2/images/b7c046653bf13ae9.jpg",
+   "state": "green+left",
+   "arrow": true,
+   "span": 0.20833333333333334,
+   "red": 0.0,
+   "green": 0.13690476190476192,
+   "asp": 3.4285714285714284,
+   "pred": 0.0
+  },
+  {
+   "img": "data/train_ds_v2/images/28e1acab5083a767.jpg",
+   "state": "green",
+   "arrow": false,
+   "span": 0.09523809523809523,
+   "red": 0.0,
+   "green": 0.03759398496240601,
+   "asp": 3.3157894736842106,
+   "pred": 0.0
+  },
+  {
+   "img": "data/train_ds_v2/images/b2d154d5dfa992c0.jpg",
+   "state": "green",
+   "arrow": false,
+   "span": 0.2972972972972973,
+   "red": 0.0,
+   "green": 0.07567567567567568,
+   "asp": 2.466666666666667,
+   "pred": 0.0
+  },
+  {
+   "img": "data/train_ds_v2/images/c640ac83e62b8d8e.jpg",
+   "state": "red",
+   "arrow": false,
+   "span": 0,
+   "red": 0.06764705882352941,
+   "green": 0.0,
+   "asp": 3.4,
+   "pred": 0.0
+  },
+  {
+   "img": "data/train_ds_v2/images/2443a96ef049dbed.jpg",
+   "state": "green",
+   "arrow": false,
+   "span": 0.03773584905660377,
+   "red": 0.0,
+   "green": 0.01553829078801332,
+   "asp": 3.1176470588235294,
+   "pred": 0.0
+  },
+  {
+   "img": "data/train_ds_v2/images/59b34572c6e44286.jpg",
+   "state": "red",
+   "arrow": false,
+   "span": 0,
+   "red": 0.095,
+   "green": 0.0,
+   "asp": 3.5,
+   "pred": 0.0
+  },
+  {
+   "img": "data/train_ds_v2/images/2087185663adec1d.jpg",
+   "state": "red",
+   "arrow": false,
+   "span": 0,
+   "red": 0.09233891425672247,
+   "green": 0.0,
+   "asp": 2.7037037037037037,
+   "pred": 0.0
+  },
+  {
+   "img": "data/train_ds_v2/images/4b12dfc2327c38a3.jpg",
+   "state": "red",
+   "arrow": false,
+   "span": 0,
+   "red": 0.05761316872427984,
+   "green": 0.0,
+   "asp": 3.0,
+   "pred": 0.0
+  },
+  {
+   "img": "data/train_ds_v2/images/2666fea36550396c.jpg",
+   "state": "red",
+   "arrow": false,
+   "span": 0,
+   "red": 0.10697977821265492,
+   "green": 0.0,
+   "asp": 3.4761904761904763,
+   "pred": 0.0
+  },
+  {
+   "img": "data/train_ds_v2/images/9b2fda25bc65d7f8.jpg",
+   "state": "green",
+   "arrow": false,
+   "span": 0.14705882352941177,
+   "red": 0.0,
+   "green": 0.016042780748663103,
+   "asp": 3.090909090909091,
+   "pred": 0.0
+  },
+  {
+   "img": "data/train_ds_v2/images/9ca1a1e8c2dc1016.jpg",
+   "state": "red",
+   "arrow": false,
+   "span": 0,
+   "red": 0.08783783783783784,
+   "green": 0.0,
+   "asp": 3.0833333333333335,
+   "pred": 0.0
+  },
+  {
+   "img": "data/train_ds_v2/images/3c0146147e6af723.jpg",
+   "state": "green",
+   "arrow": false,
+   "span": 0.11594202898550725,
+   "red": 0.0,
+   "green": 0.0440150295222759,
+   "asp": 2.5555555555555554,
+   "pred": 0.0
+  },
+  {
+   "img": "data/train_ds_v2/images/d4130a3fa6d02b45.jpg",
+   "state": "yellow",
+   "arrow": false,
+   "span": 0,
+   "red": 0.02560819462227913,
+   "green": 0.0,
+   "asp": 3.227272727272727,
+   "pred": 0.0
+  },
+  {
+   "img": "data/train_ds_v2/images/5ce2a864a0521bb3.jpg",
+   "state": "green",
+   "arrow": false,
+   "span": 0.24242424242424243,
+   "red": 0.0,
+   "green": 0.12121212121212122,
+   "asp": 2.4444444444444446,
+   "pred": 0.0
+  },
+  {
+   "img": "data/train_ds_v2/images/34191ac970268ee7.jpg",
+   "state": "red",
+   "arrow": false,
+   "span": 0,
+   "red": 0.0761904761904762,
+   "green": 0.0,
+   "asp": 2.8,
+   "pred": 0.0
+  },
+  {
+   "img": "data/train_ds_v2/images/7567bbade25f13de.jpg",
+   "state": "green+left",
+   "arrow": true,
+   "span": 0.358974358974359,
+   "red": 0.0,
+   "green": 0.14615384615384616,
+   "asp": 3.9,
+   "pred": 1.0
+  },
+  {
+   "img": "data/train_ds_v2/images/5decb095380b3cf5.jpg",
+   "state": "yellow",
+   "arrow": false,
+   "span": 0,
+   "red": 0.004651162790697674,
+   "green": 0.0,
+   "asp": 2.8666666666666667,
+   "pred": 0.0
+  },
+  {
+   "img": "data/train_ds_v2/images/f79d2152e374b7e8.jpg",
+   "state": "red",
+   "arrow": false,
+   "span": 0,
+   "red": 0.17692307692307693,
+   "green": 0.0,
+   "asp": 2.6,
+   "pred": 0.0
+  },
+  {
+   "img": "data/train_ds_v2/images/54e8280a817d0d8e.jpg",
+   "state": "red",
+   "arrow": false,
+   "span": 0,
+   "red": 0.13953488372093023,
+   "green": 0.0,
+   "asp": 3.3076923076923075,
+   "pred": 0.0
+  },
+  {
+   "img": "data/train_ds_v2/images/95baed4f3e5205e0.jpg",
+   "state": "red",
+   "arrow": false,
+   "span": 0,
+   "red": 0.18518518518518517,
+   "green": 0.0,
+   "asp": 2.6666666666666665,
+   "pred": 0.0
+  },
+  {
+   "img": "data/train_ds_v2/images/1d801cd7fff41034.jpg",
+   "state": "red",
+   "arrow": false,
+   "span": 0,
+   "red": 0.11428571428571428,
+   "green": 0.0,
+   "asp": 2.8,
+   "pred": 0.0
+  },
+  {
+   "img": "data/train_ds_v2/images/44578398abd583ac.jpg",
+   "state": "green+left",
+   "arrow": true,
+   "span": 0.28,
+   "red": 0.0,
+   "green": 0.096,
+   "asp": 2.5,
+   "pred": 0.0
+  },
+  {
+   "img": "data/train_ds_v2/images/ba844b129da8dd1d.jpg",
+   "state": "yellow",
+   "arrow": false,
+   "span": 0,
+   "red": 0.014814814814814815,
+   "green": 0.0,
+   "asp": 3.3333333333333335,
+   "pred": 0.0
+  },
+  {
+   "img": "data/train_ds_v2/images/cf75de124d87dd85.jpg",
+   "state": "red",
+   "arrow": false,
+   "span": 0,
+   "red": 0.1111111111111111,
+   "green": 0.0,
+   "asp": 3.25,
+   "pred": 0.0
+  },
+  {
+   "img": "data/train_ds_v2/images/5adec380c011ec25.jpg",
+   "state": "green+left",
+   "arrow": true,
+   "span": 0.48484848484848486,
+   "red": 0.0,
+   "green": 0.1774891774891775,
+   "asp": 4.714285714285714,
+   "pred": 1.0
+  },
+  {
+   "img": "data/train_ds_v2/images/e9a94819ae09e88c.jpg",
+   "state": "yellow",
+   "arrow": false,
+   "span": 0.025,
+   "red": 0.008064516129032258,
+   "green": 0.01653225806451613,
+   "asp": 2.5806451612903225,
+   "pred": 0.0
+  },
+  {
+   "img": "data/train_ds_v2/images/3114a0c8f5dad251.jpg",
+   "state": "green+left",
+   "arrow": true,
+   "span": 0.2982456140350877,
+   "red": 0.0,
+   "green": 0.04594820384294068,
+   "asp": 2.7142857142857144,
+   "pred": 0.0
+  },
+  {
+   "img": "data/train_ds_v2/images/590272f88012f2c1.jpg",
+   "state": "yellow",
+   "arrow": false,
+   "span": 0,
+   "red": 0.0,
+   "green": 0.0,
+   "asp": 4.6875,
+   "pred": 0.0
+  },
+  {
+   "img": "data/train_ds_v2/images/293f64b76c124178.jpg",
+   "state": "green+left",
+   "arrow": true,
+   "span": 0.7843137254901961,
+   "red": 0.0,
+   "green": 0.12009803921568628,
+   "asp": 3.642857142857143,
+   "pred": 0.0
+  },
+  {
+   "img": "data/train_ds_v2/images/2e38c122bcb11773.jpg",
+   "state": "yellow",
+   "arrow": false,
+   "span": 0,
+   "red": 0.05714285714285714,
+   "green": 0.0,
+   "asp": 2.5,
+   "pred": 0.0
+  },
+  {
+   "img": "data/train_ds_v2/images/5eef25adae519812.jpg",
+   "state": "green+left",
+   "arrow": true,
+   "span": 0.2465753424657534,
+   "red": 0.0,
+   "green": 0.03898840885142255,
+   "asp": 1.8717948717948718,
+   "pred": 0.0
+  },
+  {
+   "img": "data/train_ds_v2/images/b800af9e7463d46c.jpg",
+   "state": "green+left",
+   "arrow": true,
+   "span": 0.24242424242424243,
+   "red": 0.0,
+   "green": 0.10227272727272728,
+   "asp": 4.125,
+   "pred": 0.0
+  },
+  {
+   "img": "data/train_ds_v2/images/607c8047e71b823b.jpg",
+   "state": "yellow",
+   "arrow": false,
+   "span": 0,
+   "red": 0.0125,
+   "green": 0.0,
+   "asp": 3.2,
+   "pred": 0.0
+  },
+  {
+   "img": "data/train_ds_v2/images/b2bf878c6a110113.jpg",
+   "state": "green+left",
+   "arrow": true,
+   "span": 0.9583333333333334,
+   "red": 0.0,
+   "green": 0.3472222222222222,
+   "asp": 4.0,
+   "pred": 0.0
+  },
+  {
+   "img": "data/train_ds_v2/images/9a4ca7eb0e22723e.jpg",
+   "state": "green+left",
+   "arrow": true,
+   "span": 0.38028169014084506,
+   "red": 0.0,
+   "green": 0.08651911468812877,
+   "asp": 3.380952380952381,
+   "pred": 1.0
+  },
+  {
+   "img": "data/train_ds_v2/images/b62c2e75fd2efed1.jpg",
+   "state": "red+left",
+   "arrow": true,
+   "span": 0.13432835820895522,
+   "red": 0.029850746268656716,
+   "green": 0.03544776119402985,
+   "asp": 4.1875,
+   "pred": 1.0
+  },
+  {
+   "img": "data/train_ds_v2/images/61b8b1db511dbf78.jpg",
+   "state": "yellow",
+   "arrow": false,
+   "span": 0,
+   "red": 0.0009578544061302681,
+   "green": 0.0,
+   "asp": 3.2222222222222223,
+   "pred": 0.0
+  }
+ ]
+}

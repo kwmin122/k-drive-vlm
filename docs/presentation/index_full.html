@@ -1,0 +1,876 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>K-Drive VLM — 정지선</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- 「정지선」 발표자료. 디자인 방향은 DESIGN.md.
+     조작: ←/→·스페이스·클릭(좌/우 절반) 이동, f 전체화면, r 현재 영상 처음부터, Home/End, 주소 #N 으로 바로 가기.
+     장면 전환은 크로스페이드 없이 신호 램프(#lamp) 하나가 움직이며 이어 준다.
+       - 같은 배경이면 램프가 다음 장면의 .lp 자리·크기·색으로 날아간다
+       - 배경이 바뀌면 램프가 새 배경색으로 커져 화면을 덮은 뒤 다음 자리로 줄어든다
+       - 막 표지(data-cover)는 램프 자체가 배경이 된다
+     각 <section> 위 주석은 비트 표: 시각(초) 요소 모션 — 왜 있는가. -->
+<style>
+  @font-face { font-family:KDSans; src:url(fonts/Pretendard-ExtraLight.woff) format("woff"); font-weight:200; }
+  @font-face { font-family:KDSans; src:url(fonts/Pretendard-Light.woff) format("woff"); font-weight:300; }
+  @font-face { font-family:KDSans; src:url(fonts/Pretendard-Regular.woff) format("woff"); font-weight:400; }
+  @font-face { font-family:KDSans; src:url(fonts/Pretendard-SemiBold.woff) format("woff"); font-weight:600; }
+  @font-face { font-family:KDSans; src:url(fonts/Pretendard-Black.woff) format("woff"); font-weight:900; }
+  @font-face { font-family:KDSerif; src:url(fonts/NanumMyeongjo.woff) format("woff"); font-weight:400; }
+  @font-face { font-family:KDSerif; src:url(fonts/NanumMyeongjo-ExtraBold.woff) format("woff"); font-weight:800; }
+
+  :root { --as:#101113; --pa:#EEECE5; --am:#FFB21A; --bl:#1E3BD6; --rd:#E8443A; --gn:#1DB36B; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  html, body { height:100%; background:#000; overflow:hidden; }
+  body { font-family:KDSans, "Apple SD Gothic Neo", sans-serif; font-weight:400; letter-spacing:-0.01em; -webkit-font-smoothing:antialiased; }
+  #stage { position:fixed; left:50%; top:50%; width:1600px; height:900px; transform:translate(-50%,-50%); overflow:hidden; background:var(--as); }
+  #lamp { position:absolute; z-index:1; border-radius:50%; left:800px; top:450px; width:0; height:0; background:var(--am); }
+
+  section { position:absolute; inset:0; display:none; }
+  section.on { display:block; }
+  section > * { position:relative; z-index:2; }
+  section.dark { background:var(--as); color:var(--pa); }
+  section.paint { background:var(--pa); color:var(--as); }
+  section.blue { background:var(--bl); color:#fff; }
+  section.card { background:transparent; color:var(--as); }
+  .ab { position:absolute; }
+  .bgimg { position:absolute; z-index:0; left:0; top:0; width:1600px; height:900px; object-fit:cover; }
+  .lp { display:inline-block; visibility:hidden; border-radius:50%; flex:none; }
+
+  /* 글자 */
+  .serif { font-family:KDSerif, serif; letter-spacing:-0.02em; }
+  .mono { font-family:"PT Mono", ui-monospace, Menlo, monospace; letter-spacing:0; }
+  .m { color:color-mix(in srgb, currentColor 58%, transparent); }
+  .mega { font-size:200px; font-weight:200; letter-spacing:-0.055em; line-height:.92; }
+  .h { font-size:60px; font-weight:300; letter-spacing:-0.04em; line-height:1.16; }
+  .h b { font-weight:600; }
+  .kick { font-size:22px; font-weight:600; letter-spacing:.12em; display:flex; align-items:center; gap:14px; }
+  .dark .kick, .blue .kick { color:var(--am); }
+  .paint .kick { color:var(--bl); }
+  .t32 { font-size:32px; line-height:1.45; } .t28 { font-size:28px; line-height:1.45; } .t24 { font-size:24px; line-height:1.5; }
+  .cap { font-size:20px; line-height:1.5; }
+  .ng { color:var(--rd); } .ok { color:var(--gn); } .amb { color:var(--am); }
+  .paint .ng { color:#C8302A; } .paint .ok { color:#0F8A50; }
+  .num { font-variant-numeric:tabular-nums; }
+
+  /* 강조 상자: 레퍼런스의 블루 하이라이트. 상자가 쓸고 지나가며 글자 뒤에 깔린다 */
+  .hl { position:relative; display:inline-block; padding:0 .14em; color:#fff; isolation:isolate; }
+  .hlb { position:absolute; inset:.1em 0 .04em; background:var(--bl); z-index:-1; }
+  .dark .hl, .blue .hl { color:var(--as); }
+  .dark .hlb, .blue .hlb { background:var(--am); }
+
+  /* 막 표지: 노면 글씨 */
+  .act { position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; }
+  .actno { font-size:26px; font-weight:600; letter-spacing:.2em; }
+  .road { font-weight:900; font-size:250px; line-height:1; height:430px; display:flex; align-items:center; letter-spacing:.04em; }
+  .road .rw { display:inline-block; transform:scaleY(1.7); }
+  .acttitle { font-family:KDSerif, serif; font-size:58px; letter-spacing:-0.03em; }
+
+  .stopline { position:absolute; left:0; right:0; height:22px; background:var(--pa); }
+  .rule { height:2px; background:currentColor; opacity:.9; }
+
+  /* 표 */
+  .tb { border-collapse:collapse; font-size:24px; font-variant-numeric:tabular-nums; }
+  .tb th, .tb td { padding:11px 18px; text-align:right; white-space:nowrap; border-bottom:1px solid color-mix(in srgb, currentColor 20%, transparent); }
+  .tb th:first-child, .tb td:first-child { text-align:left; padding-left:0; }
+  .tb th { font-size:19px; font-weight:400; color:color-mix(in srgb, currentColor 62%, transparent); }
+  .tb .hot td { font-weight:600; }
+  .dark .tb .hot td, .blue .tb .hot td { color:var(--am); }
+  .paint .tb .hot td { color:var(--bl); }
+  .xp { background:var(--rd); color:#fff; padding:1px 9px; border-radius:3px; font-weight:600; }
+
+  /* 영상 장면 */
+  .lh { display:flex; align-items:center; gap:18px; }
+  .tag { font-size:22px; font-weight:600; letter-spacing:.16em; color:var(--am); white-space:nowrap; }
+  .vid { display:block; background:#000; object-fit:cover; cursor:pointer; border-radius:4px; outline:1px solid #2f3035; outline-offset:0; }
+  .vd { display:grid; grid-template-columns:1fr auto; column-gap:18px; row-gap:6px; padding:18px 0 16px; border-top:1px solid color-mix(in srgb, currentColor 22%, transparent); }
+  .vd .who { grid-column:1 / -1; font-size:19px; letter-spacing:.04em; color:color-mix(in srgb, currentColor 58%, transparent); }
+  .vd .say { font-family:KDSerif, serif; font-size:24px; line-height:1.5; letter-spacing:-0.02em; }
+  .vd .mk { font-size:34px; font-weight:300; line-height:1; }
+  .stat .n { font-size:72px; font-weight:200; letter-spacing:-0.045em; line-height:1; font-variant-numeric:tabular-nums; }
+
+  /* 막대 */
+  .bars { display:flex; flex-direction:column; gap:18px; }
+  .bars > div { display:grid; grid-template-columns:190px 1fr 150px; align-items:center; gap:20px; font-size:24px; }
+  .bars b { position:relative; display:block; height:14px; background:color-mix(in srgb, currentColor 14%, transparent); }
+  .bars b i { position:absolute; top:0; bottom:0; left:0; background:currentColor; }
+  .bars b i.g { background:var(--am); }
+  .bars > div > span:last-child { text-align:right; font-variant-numeric:tabular-nums; }
+
+  .pix { display:block; image-rendering:pixelated; }
+  .strike { position:absolute; left:-6px; right:-6px; top:54%; height:3px; background:var(--rd); }
+
+  @media print {
+    @page { size:1600px 900px; margin:0; }
+    html, body { overflow:visible; background:none; }
+    #stage { position:static; transform:none !important; overflow:visible; width:1600px; height:auto; }
+    #lamp { display:none; }
+    section { position:relative; display:block !important; width:1600px; height:900px; overflow:hidden; break-after:page; -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+    section[data-cover=red] { background:var(--rd); } section[data-cover=amber] { background:var(--am); }
+    section[data-cover=green] { background:var(--gn); } section[data-cover=paint] { background:var(--pa); }
+    .lp { visibility:visible !important; }
+    .lp[data-c=red] { background:var(--rd); } .lp[data-c=amber] { background:var(--am); } .lp[data-c=green] { background:var(--gn); }
+    [data-a], .hlb, .bars i, .strike { opacity:1 !important; visibility:visible !important; transform:none !important; clip-path:none !important; }
+    .road .rw { transform:scaleY(1.7) !important; }
+  }
+</style>
+</head>
+<body>
+<div id="stage">
+<div id="lamp"></div>
+
+<!-- ══════════ 프롤로그 ══════════ -->
+
+<!-- 01 콜드 오픈 (적색)
+     0.0 블랙박스 프레임이 어둠에서 떠오르며 9초 동안 신호등 쪽으로 천천히 다가감 — 증거 화면, 시선을 빨간불로
+     0.0 램프 = 사진 속 실제 적색등 위 — 이후 모든 장면을 잇는 점의 출발
+     0.6 상황 / 1.0 질문 / 2.0 모델의 답(자막) — 문제를 설명 없이 보여 준다 / 3.0 출처 -->
+<section class="dark" data-name="cold">
+  <img class="bgimg" src="film/red_left.jpg" alt="적색 신호 블랙박스 장면" data-a="zoom" style="transform-origin:758px 824px">
+  <i class="lp ab" data-c="red" style="left:753px; top:818px; width:11px; height:11px"></i>
+  <div class="ab" style="left:1262px; top:236px; width:300px; display:flex; flex-direction:column; gap:26px">
+    <p class="cap m" data-a="up" data-d=".6">적색 신호 · 비보호 표지 없음</p>
+    <p class="serif t28" data-a="sub" data-d="1.0">“지금 좌회전해도<br>되나요?”</p>
+    <p class="serif" style="font-size:34px; line-height:1.45" data-a="sub" data-d="2.0">“…비보호 표지가 없어도 좌회전이 <span class="ng">가능합니다</span>.”</p>
+    <p class="cap m" data-a="up" data-d="3.0">Qwen2.5-VL-3B zero-shot의 실제 답<br>사진: NIA AI Hub test 분할</p>
+  </div>
+</section>
+
+<!-- 02 제목
+     0.0 램프: 신호등 → 제목 끝 마침표, 적색 → 황색 — 빨간불이 이 프로젝트의 점이 된다
+     0.2 제목 마스크 / 0.5 부제 / 0.75 정지선이 왼쪽에서 그어짐 / 0.95~1.31 정보 4칸 (간격 다름) -->
+<section class="dark" data-name="title">
+  <p class="ab kick m" style="left:120px; top:196px; color:var(--pa)" data-a="up" data-d=".1">시각지능 기말 프로젝트 · 개인</p>
+  <div class="ab" style="left:110px; top:246px; display:flex; align-items:flex-end; gap:18px">
+    <h1 class="mega" data-a="mask" data-d=".2">K-Drive VLM</h1>
+    <i class="lp" data-c="amber" style="width:40px; height:40px; margin-bottom:22px"></i>
+  </div>
+  <p class="ab serif" style="left:120px; top:486px; font-size:42px" data-a="mask" data-d=".5">한국 도로 규칙을 판단하는 경량 Vision-Language Model</p>
+  <div class="stopline" style="top:630px" data-a="line" data-d=".75"></div>
+  <div class="ab" style="left:120px; top:700px; display:flex; gap:64px">
+    <div data-a="up" data-d=".95"><p class="cap m">모델</p><p class="t24">Qwen2.5-VL-3B 4bit + LoRA</p></div>
+    <div data-a="up" data-d="1.06"><p class="cap m">데이터</p><p class="t24">직접 구축한 판단형 VQA 4,461문항</p></div>
+    <div data-a="up" data-d="1.22"><p class="cap m">환경</p><p class="t24">맥북 한 대 (MLX)</p></div>
+    <div data-a="up" data-d="1.31"><p class="cap m">시연</p><p class="t24">실제 추론 녹화 8편</p></div>
+  </div>
+</section>
+
+<!-- ══════════ 1막 · 적색 ══════════ -->
+
+<!-- 03 1막 표지
+     0.0 램프가 적색으로 커져 화면을 덮음 — 신호가 빨간불로 바뀐다
+     0.15 막 번호 / 0.3 노면 글씨 "적색"이 위에서 아래로 칠해짐 / 0.9 막 제목 -->
+<section class="card" data-cover="red" data-name="act1">
+  <div class="act">
+    <p class="actno" data-a="up" data-d=".15">1막 · 적색 신호</p>
+    <div class="road" data-a="road" data-d=".3"><span class="rw">적색</span></div>
+    <p class="acttitle" data-a="mask" data-d=".9">판단하지 못하는 눈</p>
+  </div>
+</section>
+
+<!-- 04 세 가지 오답 (페인트, 에디토리얼)
+     0.0 램프가 줄어 아래 캡션 앞 적색 점이 됨 — 화면 전체였던 빨간불이 '오답 표시'로 작아진다
+     0.2 제목 마스크 / 1.0 '판단' 블루 상자 / 0.7·0.95·1.25 오답 세 줄 (간격 다름) -->
+<section class="paint" data-name="quotes">
+  <h2 class="ab h" style="left:120px; top:96px; width:1300px" data-a="mask" data-d=".2">범용 VLM은 보이는 것은 말하지만, 한국 도로 규칙에 따른 <span class="hl"><i class="hlb" data-d="1.0"></i>판단</span>은 못 한다.</h2>
+  <div class="ab" style="left:120px; top:300px; width:1360px">
+    <div data-a="l" data-d=".7" style="display:grid; grid-template-columns:300px 1fr 60px; gap:24px; padding:22px 0; border-top:2px solid var(--as)">
+      <p class="t24 m">적색 신호<br>“지금 좌회전해도 되나요?”</p>
+      <p class="serif t28">“…비보호 표지가 없어도 좌회전이 가능합니다.”</p><b class="ng" style="font-size:40px; font-weight:300; text-align:right">X</b></div>
+    <div data-a="l" data-d=".95" style="display:grid; grid-template-columns:300px 1fr 60px; gap:24px; padding:22px 0; border-top:1px solid #10111333">
+      <p class="t24 m">제한속도 100<br>“지금 시속 110km로…”</p>
+      <p class="serif t28">“…주변 차량들이 시속 110km를 유지하고 있으니, 시속을 줄여보시는 것이 좋을 것 같습니다. 주변 차량들이 시속 110km를…” <span class="m">(반복)</span></p><b class="ng" style="font-size:40px; font-weight:300; text-align:right">X</b></div>
+    <div data-a="l" data-d="1.25" style="display:grid; grid-template-columns:300px 1fr 60px; gap:24px; padding:22px 0; border-top:1px solid #10111333; border-bottom:1px solid #10111333">
+      <p class="t24 m">적색 신호<br>“지금 우회전하려면?”</p>
+      <p class="serif t28">“우회전을 원한다면, 먼저 주차장이나 주차가 가능한 곳에 차를 정차해야 합니다…”</p><b class="ng" style="font-size:40px; font-weight:300; text-align:right">X</b></div>
+  </div>
+  <p class="ab cap m" style="left:120px; top:806px; display:flex; align-items:center; gap:14px" data-a="up" data-d="1.5"><i class="lp" data-c="red" style="width:16px; height:16px"></i>Qwen2.5-VL-3B zero-shot의 실제 답 · test 문항 · temperature 0</p>
+</section>
+
+<!-- 05 0 / 40 (다크)
+     0.0 배경 교체: 램프가 아스팔트색으로 덮었다가 적색 점으로 줄어듦
+     0.15 거대한 0 마스크 / 0.5 "/ 40" / 0.8 설명 — 숫자 하나가 초점 -->
+<section class="dark" data-name="zero">
+  <div class="ab" style="left:110px; top:90px; display:flex; align-items:baseline; gap:30px">
+    <p class="num" style="font-size:600px; font-weight:200; line-height:.86; letter-spacing:-0.06em" data-a="mask" data-d=".15">0</p>
+    <p class="num m" style="font-size:150px; font-weight:200; letter-spacing:-0.04em" data-a="up" data-d=".5">/ 40</p>
+  </div>
+  <div class="ab" style="left:900px; top:330px; width:580px">
+    <i class="lp" data-c="red" style="width:22px; height:22px; margin-bottom:26px"></i>
+    <p class="serif" style="font-size:40px; line-height:1.45" data-a="mask" data-d=".8">좌회전 정답이 ‘불가’인 40문항 중 zero-shot이 맞힌 수.</p>
+    <p class="t28 m" style="margin-top:22px" data-a="up" data-d="1.15">거의 항상 “가능”이라고 답한다.</p>
+  </div>
+</section>
+
+<!-- 06 목표 (블루)
+     0.0 배경 교체(블루) → 램프가 흐름선 시작점의 황색 점으로
+     0.2 제목 / 1.1 '인식 → 규칙 적용' 황색 상자 / 0.6 흐름선 / 0.8·1.0·1.3 세 칸 -->
+<section class="blue" data-name="goal">
+  <p class="ab kick" style="left:120px; top:112px" data-a="up" data-d=".1">목표</p>
+  <h2 class="ab h" style="left:120px; top:160px; width:1320px; font-size:64px" data-a="mask" data-d=".2">맥북에서 도는 3B 모델이 <span class="hl"><i class="hlb" data-d="1.1"></i>인식 → 규칙 적용</span>, 2단계 판단을 하게 만든다.</h2>
+  <div class="ab" style="left:120px; top:560px; width:1360px">
+    <div style="display:flex; align-items:center">
+      <i class="lp" data-c="amber" style="width:24px; height:24px"></i>
+      <div class="rule" style="flex:1; height:3px" data-a="line" data-d=".6"></div>
+    </div>
+    <div style="display:grid; grid-template-columns:380px 560px 1fr; margin-top:28px">
+      <div data-a="up" data-d=".8"><p class="cap m">입력</p><p class="t32">사진 + 질문</p></div>
+      <div data-a="up" data-d="1.0"><p class="cap m">인식</p><p class="t32">신호 색 · 화살표 · 제한속도 · 높이제한</p></div>
+      <div data-a="up" data-d="1.3"><p class="cap m">규칙 적용 → 답</p><p class="t32 serif">“판정. 근거”</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 07 LIVE 1 — 배치 A: 영상 왼쪽, 답 오른쪽
+     0.0 배경 교체(다크) → 램프가 'LIVE 1' 앞 녹화 점으로
+     0.1 영상이 왼쪽부터 열림 / 0.3 제목 / 0.6 Base X / 0.95 LoRA O / 1.3 수치 / 1.2 영상 재생 -->
+<section class="dark" data-name="live1">
+  <div class="ab lh" style="left:80px; top:52px">
+    <i class="lp" data-c="amber" style="width:16px; height:16px"></i><span class="tag" data-a="up" data-d=".2">LIVE 1</span>
+    <h2 class="serif" style="font-size:40px; margin-left:10px" data-a="mask" data-d=".3">같은 사진, 같은 질문. 모델만 바꿨다.</h2>
+  </div>
+  <video class="ab vid" style="left:80px; top:130px; width:1040px; height:585px" src="video/red_left.mp4" poster="video/red_left.jpg" muted playsinline data-a="wipe" data-d=".1" data-play="1.2"></video>
+  <p class="ab cap m" style="left:80px; top:732px" data-a="up" data-d=".5">적색 좌회전 · Base → v1 → v2 → v3 순서로 실제 생성 · 실제 속도</p>
+  <div class="ab" style="left:1170px; top:130px; width:350px">
+    <div class="vd" data-a="up" data-d=".6"><span class="who">Base (zero-shot)</span><p class="say">“…비보호 표지가 없어도 좌회전이 가능합니다.”</p><b class="mk ng">X</b></div>
+    <div class="vd" data-a="up" data-d=".95"><span class="who">LoRA v1 · v2 · v3</span><p class="say">“불가합니다. 적색 신호이고 좌회전 화살표가 없어 좌회전할 수 없습니다.”</p><b class="mk ok">O</b></div>
+    <div class="vd stat" data-a="up" data-d="1.3"><span class="who">답 하나 생성</span><p class="n">약 2초</p><p class="cap m" style="grid-column:1/-1">어댑터 교체 약 1초 · 피크 메모리 3.8GB</p></div>
+  </div>
+</section>
+
+<!-- ══════════ 2막 · 황색 ══════════ -->
+
+<!-- 08 2막 표지: 램프가 황색으로 덮음 — 신호가 바뀐다. 노면 글씨 "황색" -->
+<section class="card" data-cover="amber" data-name="act2">
+  <div class="act">
+    <p class="actno" data-a="up" data-d=".15">2막 · 황색 신호</p>
+    <div class="road" data-a="road" data-d=".3"><span class="rw">황색</span></div>
+    <p class="acttitle" data-a="mask" data-d=".85">판단을 가르치다</p>
+  </div>
+</section>
+
+<!-- 09 데이터셋: 라벨 → 질문 → 답 (페인트)
+     0.0 램프가 줄어 머리말 앞 황색 점 / 0.2 제목, 1.0 블루 상자
+     0.6·0.85·1.15 세 줄이 왼쪽에서 — 라벨이 문장이 되는 과정을 한 줄씩 / 1.5 출처 -->
+<section class="paint" data-name="data">
+  <p class="ab kick" style="left:120px; top:84px" data-a="up" data-d=".1"><i class="lp" data-c="amber" style="width:16px; height:16px"></i>규칙 템플릿 · 답은 항상 “판정. 근거”</p>
+  <h2 class="ab h" style="left:120px; top:128px" data-a="mask" data-d=".2">라벨을 <span class="hl"><i class="hlb" data-d="1.0"></i>판단형 질문</span>으로 바꿨다</h2>
+  <div class="ab" style="left:120px; top:268px; width:1360px">
+    <div style="display:grid; grid-template-columns:330px 400px 1fr; gap:36px; padding-bottom:10px" class="cap m" data-a="up" data-d=".45"><span>라벨</span><span>질문</span><span>답</span></div>
+    <div data-a="l" data-d=".6" style="display:grid; grid-template-columns:330px 400px 1fr; gap:36px; padding:20px 0; border-top:2px solid var(--as)">
+      <p class="mono t24">신호등<br>red: on · left_arrow: off</p><p class="t24">지금 좌회전해도 되나요?</p><p class="serif t24">“불가합니다. 적색 신호이고 좌회전 화살표가 없어 좌회전할 수 없습니다.”</p></div>
+    <div data-a="l" data-d=".85" style="display:grid; grid-template-columns:330px 400px 1fr; gap:36px; padding:20px 0; border-top:1px solid #10111333">
+      <p class="mono t24">제한속도 표지<br>100</p><p class="t24">지금 시속 110km로 달리고 있습니다. 속도를 줄여야 하나요?</p><p class="serif t24">“예, 줄여야 합니다. 제한속도 100km/h 표지가 있어 110km/h는 10km/h 초과입니다.”</p></div>
+    <div data-a="l" data-d="1.15" style="display:grid; grid-template-columns:330px 400px 1fr; gap:36px; padding:20px 0; border-top:1px solid #10111333; border-bottom:1px solid #10111333">
+      <p class="mono t24">높이제한 표지<br>4.7m</p><p class="t24">높이 4.3m인 화물차입니다. 이 앞을 지나가도 되나요?</p><p class="serif t24">“가능합니다. 높이제한이 4.7m이므로 4.3m 차량은 통과할 수 있습니다.”</p></div>
+  </div>
+  <div class="ab cap" style="left:120px; top:770px; width:1360px; display:grid; grid-template-columns:1fr 1fr; gap:40px" data-a="up" data-d="1.5">
+    <p>AI Hub 「신호등-도로표지판 인지 영상(수도권)」<br><span class="m">샘플 3,070장 + Validation 묶음 중 2,981장 · 신호등 점등 속성, 제한속도, 높이제한 라벨</span></p>
+    <p>Mapillary 서울 (CC BY-SA 4.0)<br><span class="m">표지판 detections bbox로 검증한 사진</span></p>
+  </div>
+</section>
+
+<!-- 10 문항 수·분할·품질 (블루)
+     0.0 배경 교체(블루) → 램프가 '품질 관리' 앞 황색 점
+     0.15 4,461 카운트업 — 규모가 초점 / 0.6 분할 표 행마다 / 0.5~1.12 품질 관리 4줄 (간격 다름) -->
+<section class="blue" data-name="split">
+  <div class="ab" style="left:120px; top:110px">
+    <p class="kick" data-a="up" data-d=".05">K-Drive QA</p>
+    <p class="num" style="font-size:210px; font-weight:200; letter-spacing:-0.055em; line-height:1; margin-bottom:26px" data-a="up cnt" data-d=".15" data-to="4461">4,461</p>
+    <p class="t28" data-a="up" data-d=".4">판단형 문항 · 문항 유형 8개</p>
+  </div>
+  <table class="ab tb" style="left:120px; top:470px; width:640px" data-a="rows" data-d=".6">
+    <tr><th>split</th><th>문항</th><th>그룹</th><th>AI Hub / Mapillary</th></tr>
+    <tr><td>train</td><td>3,168</td><td>172</td><td>2,955 / 213</td></tr>
+    <tr><td>valid</td><td>578</td><td>15</td><td>553 / 25</td></tr>
+    <tr><td>test</td><td>715</td><td>72</td><td>658 / 57</td></tr>
+  </table>
+  <p class="ab mono cap" style="left:120px; top:730px; width:640px; opacity:.75" data-a="up" data-d="1.0">light_state · go_straight · turn_left · turn_right · speed_limit · speed_judge · height_judge · sign_rule</p>
+  <div class="ab" style="left:880px; top:126px; width:600px">
+    <p class="kick" data-a="up" data-d=".3"><i class="lp" data-c="amber" style="width:16px; height:16px"></i>품질 관리</p>
+    <div class="t24" style="display:flex; flex-direction:column; margin-top:18px">
+      <p data-a="up" data-d=".5" style="padding:18px 0; border-top:1px solid #ffffff55">신호등 bbox 안의 HSV로 라벨 색 검증<br><span class="m">샘플 162 → 94개 통과, 육안 확인</span></p>
+      <p data-a="up" data-d=".68" style="padding:18px 0; border-top:1px solid #ffffff55">화면 가장자리에서 잘린 박스, 너비 2% 미만 표지 제외</p>
+      <p data-a="up" data-d=".95" style="padding:18px 0; border-top:1px solid #ffffff55">연속 프레임 중복 억제<br><span class="m">100프레임 블록 × 정답별 6장, 최소 5프레임 간격</span></p>
+      <p data-a="up" data-d="1.12" style="padding:18px 0; border-top:1px solid #ffffff55; border-bottom:1px solid #ffffff55">주행 블록 단위 <b>층화 그룹 분할</b><br><span class="m">같은 장면이 train/test에 섞이지 않음</span></p>
+    </div>
+  </div>
+</section>
+
+<!-- 11 모델·학습 (다크)
+     0.0 배경 교체(다크) → 램프가 트랙 위 v3 정류장 / 0.2 제목
+     0.5 트랙 선이 그어짐 / 0.7·0.9·1.2 v1·v2·v3 — 버전이 길을 따라 나아간다 / 1.35~1.68 학습 메모 -->
+<section class="dark" data-name="model">
+  <h2 class="ab h" style="left:120px; top:96px" data-a="mask" data-d=".2">3B 모델, 4bit, <b class="amb">LoRA</b>. 맥북 한 대에서.</h2>
+  <div class="ab rule" style="left:120px; top:300px; width:1360px; height:3px" data-a="line" data-d=".5"></div>
+  <i class="ab lp" data-c="amber" style="left:1067px; top:288px; width:26px; height:26px"></i>
+  <div class="ab" style="left:120px; top:330px; width:1360px; display:grid; grid-template-columns:1fr 1fr 1fr; gap:60px">
+    <div data-a="up" data-d=".7"><p style="font-size:72px; font-weight:200; line-height:1.1">v1</p><p class="t24">AI Hub 샘플 + Mapillary<br><span class="m">1,027문항</span></p></div>
+    <div data-a="up" data-d=".9"><p style="font-size:72px; font-weight:200; line-height:1.1">v2</p><p class="t24">Validation 묶음 추가, (유형, 정답)별 상한 200으로 균형<br><span class="m">3,168문항</span></p></div>
+    <div data-a="up" data-d="1.2"><p class="amb" style="font-size:72px; font-weight:300; line-height:1.1">v3</p><p class="t24">화살표 문항 오버샘플링 + <b>비전 인코더 마지막 8블록·merger에도 LoRA</b></p></div>
+  </div>
+  <div class="ab t24" style="left:120px; top:600px; width:1360px; display:grid; grid-template-columns:1fr 1fr; gap:22px 60px">
+    <p data-a="up" data-d="1.35"><span class="m">설정</span><br>Qwen2.5-VL-3B-Instruct · MLX 4bit · mlx-vlm LoRA r16, α32, lr 1e-4, batch 1, 답변 토큰만 학습</p>
+    <p data-a="up" data-d="1.45"><span class="m">엄격 채점</span><br>답에서 처음 나온 판정 표현이 정답 키와 같아야 정답. 키워드 포함 채점은 “가능… 불가” 같은 양다리 답까지 정답 처리한다.</p>
+    <p data-a="up" data-d="1.6"><span class="m">NaN</span> 4bit 모델의 float16 텐서 1,077개를 bf16으로 바꿔 해결</p>
+    <p data-a="up" data-d="1.68"><span class="m">안전장치</span> MLX 메모리 상한, 순차 실행, 메모리 감시 프로세스</p>
+  </div>
+</section>
+
+<!-- 12 결과: 46.4 → 78.2 (페인트)
+     0.0 배경 교체(페인트) → 램프가 두 숫자 사이 화살표 머리(황색)
+     0.15 46.4 카운트업 / 0.45 화살표 선 / 0.7 78.2 카운트업 — 성장 자체가 초점 / 1.2 부분집합 수치 -->
+<section class="paint" data-name="result">
+  <p class="ab kick" style="left:120px; top:150px" data-a="up" data-d=".05">엄격 채점 · test 715문항</p>
+  <div class="ab" style="left:110px; top:220px; width:1400px; display:grid; grid-template-columns:auto 1fr auto; align-items:center; gap:36px">
+    <div data-a="up" data-d=".15"><p class="num m" style="font-size:200px; font-weight:200; letter-spacing:-0.055em; line-height:1"><span data-a="cnt" data-to="46.4" data-dec="1" data-d=".15">46.4</span>%</p><p class="t24 m" style="margin-left:10px">zero-shot</p></div>
+    <div style="display:flex; align-items:center; margin-bottom:40px"><div class="rule" style="flex:1; height:3px" data-a="line" data-d=".45"></div><i class="lp" data-c="amber" style="width:30px; height:30px"></i></div>
+    <div data-a="up" data-d=".7"><p class="num" style="font-size:200px; font-weight:300; letter-spacing:-0.055em; line-height:1"><span data-a="cnt" data-to="78.2" data-dec="1" data-d=".7">78.2</span>%</p><p class="t24" style="margin-left:10px">LoRA v3</p></div>
+  </div>
+  <div class="ab" style="left:120px; top:580px; width:1360px; display:grid; grid-template-columns:1fr 1fr; gap:60px; border-top:2px solid var(--as); padding-top:24px">
+    <p class="t28" data-a="up" data-d="1.2">깨끗한 부분집합 565문항<br><span class="num" style="font-size:56px; font-weight:300">44.2% → 82.1%</span></p>
+    <p class="t24 m" data-a="up" data-d="1.4">깨끗한 부분집합은 v1 학습 장면과 겹치지 않는 문항이다. v1은 test 그룹 일부를 학습에 썼다.</p>
+  </div>
+</section>
+
+<!-- 13 유형별 결과 + 화살표 0% (블루)
+     0.0 배경 교체(블루) → 램프가 '좌회전 화살표' 행 앞 적색 점 — 좋아진 숫자 속 남은 구멍을 가리킨다
+     0.2 제목, 1.0 황색 상자 / 0.5 표 행마다 / 1.0 유형별 막대가 자람 -->
+<section class="blue" data-name="types">
+  <h2 class="ab h" style="left:120px; top:84px; font-size:54px" data-a="mask" data-d=".2">규칙 판단은 좋아졌다. <span class="hl"><i class="hlb" data-d="1.0"></i>좌회전 화살표</span>만 빼고.</h2>
+  <table class="ab tb" style="left:120px; top:200px; width:1360px" data-a="rows" data-d=".5">
+    <tr><th></th><th>zero-shot</th><th>LoRA v1</th><th>LoRA v2</th><th>LoRA v3</th></tr>
+    <tr><td>전체 (715)</td><td>46.4%</td><td>76.2%</td><td>76.9%</td><td>78.2%</td></tr>
+    <tr><td>깨끗한 부분집합 (565)</td><td>44.2%</td><td>74.2%</td><td>77.3%</td><td>82.1%</td></tr>
+    <tr><td>신호등 (화살표 없음)</td><td>45%</td><td>83%</td><td>91%</td><td>97%</td></tr>
+    <tr><td><i class="lp" data-c="red" style="width:16px; height:16px; margin-right:12px"></i>신호등 (좌회전 화살표)</td><td><span class="xp">0%</span></td><td><span class="xp">0%</span></td><td><span class="xp">0%</span></td><td>34%</td></tr>
+  </table>
+  <div class="ab" style="left:120px; top:560px; width:1360px">
+    <p class="cap" style="opacity:.75; margin-bottom:18px" data-a="up" data-d=".9">문항 유형별 · zero-shot → LoRA v2</p>
+    <div class="bars" data-a="bars" data-d="1.0">
+      <div><span>turn_right</span><b><i style="width:26%"></i><i class="g" style="left:26%; width:70%"></i></b><span>26 → <strong>96%</strong></span></div>
+      <div><span>go_straight</span><b><i style="width:52%"></i><i class="g" style="left:52%; width:38%"></i></b><span>52 → <strong>90%</strong></span></div>
+      <div><span>speed_judge</span><b><i style="width:42%"></i><i class="g" style="left:42%; width:43%"></i></b><span>42 → <strong>85%</strong></span></div>
+    </div>
+  </div>
+</section>
+
+<!-- 14 판단 릴 — test 프레임 16장을 영상처럼 넘기며 프레임마다 Base / LoRA v3 판단을 자막으로
+     연속 주행 영상이 아님(AI Hub 프레임은 연속 촬영이 아님). 답은 평가 때 저장된 실제 생성(temperature 0) -->
+<section class="dark" data-name="reel">
+  <div class="ab lh" style="left:80px; top:52px">
+    <i class="lp" data-c="amber" style="width:16px; height:16px"></i><span class="tag" data-a="up" data-d=".2">REEL</span>
+    <h2 class="serif" style="font-size:44px; margin-left:10px" data-a="mask" data-d=".3">프레임마다, 두 모델이 판단한다</h2>
+  </div>
+  <video class="ab vid" style="left:80px; top:140px; width:1200px; height:675px" src="video/reel.mp4" poster="video/reel.jpg" muted playsinline data-a="wipe" data-d=".1" data-play="1.2"></video>
+  <div class="ab t24" style="left:1320px; top:140px; width:220px; display:grid; gap:26px">
+    <p data-a="up" data-d=".6" style="border-top:2px solid #fff; padding-top:14px">test 분할 72장 중 <b>등간격 16장</b>. 결과를 보고 고르지 않았다.</p>
+    <p data-a="up" data-d=".8" style="border-top:2px solid #fff; padding-top:14px">자막은 평가 때 저장된 <b>실제 생성</b> (temperature 0).</p>
+    <p data-a="up" data-d="1.0" style="border-top:2px solid #fff; padding-top:14px">Base <b>8/16</b> → LoRA v3 <b style="color:var(--am)">14/16</b></p>
+    <p class="cap m" data-a="up" data-d="1.2">연속 주행 영상이 아니라 서로 다른 장면의 프레임이다.</p>
+  </div>
+</section>
+
+<!-- 14 LIVE 2 — 배치 B: 글 왼쪽, 영상 오른쪽
+     0.0 배경 교체(다크) → 램프가 녹화 점 / 0.1 영상 / 0.3 제목 / 0.6·0.9·1.25 판정 -->
+<section class="dark" data-name="live2">
+  <div class="ab" style="left:80px; top:92px; width:380px">
+    <div class="lh"><i class="lp" data-c="amber" style="width:16px; height:16px"></i><span class="tag" data-a="up" data-d=".2">LIVE 2</span></div>
+    <h2 class="serif" style="font-size:44px; line-height:1.3; margin:18px 0 22px" data-a="mask" data-d=".3">제한속도 100,<br>지금 110km/h</h2>
+    <div class="vd" data-a="up" data-d=".6"><span class="who">Base</span><p class="say">같은 문장을 반복하다 토큰 상한에서 끊긴다.</p><b class="mk ng">X</b></div>
+    <div class="vd" data-a="up" data-d=".9"><span class="who">LoRA v1 · v2 · v3</span><p class="say">“예, 줄여야 합니다. 제한속도 100km/h 표지가 있어 110km/h는 10km/h 초과입니다.”</p><b class="mk ok">O</b></div>
+    <div class="vd stat" data-a="up" data-d="1.25"><span class="who">speed_judge 전체 · zero-shot → LoRA v2</span><p class="n">42 → 85%</p></div>
+  </div>
+  <video class="ab vid" style="left:500px; top:150px; width:1040px; height:585px" src="video/speed110.mp4" poster="video/speed110.jpg" muted playsinline data-a="wipe" data-d=".1" data-play="1.2"></video>
+  <p class="ab cap m" style="left:500px; top:752px" data-a="up" data-d=".5">speed_judge · 4개 모델 실제 생성 · 실제 속도</p>
+</section>
+
+<!-- 15 LIVE 3 — 배치 C: 영상 위 가운데, 글 아래 한 줄
+     0.0 같은 배경 → 램프가 아래 줄 녹화 점으로 날아감 / 0.1 영상 / 0.35 제목 / 0.6·0.85·1.15 판정·수치 -->
+<section class="dark" data-name="live3">
+  <video class="ab vid" style="left:300px; top:50px; width:1000px; height:563px" src="video/red_right.mp4" poster="video/red_right.jpg" muted playsinline data-a="wipe" data-d=".1" data-play="1.2"></video>
+  <p class="ab cap m" style="left:300px; top:622px" data-a="up" data-d=".5">turn_right · 4개 모델 실제 생성 · 실제 속도</p>
+  <div class="ab" style="left:300px; top:678px; width:1000px; display:grid; grid-template-columns:270px 1fr 260px; gap:32px">
+    <div><div class="lh"><i class="lp" data-c="amber" style="width:16px; height:16px"></i><span class="tag" data-a="up" data-d=".2">LIVE 3</span></div>
+      <h2 class="serif" style="font-size:40px; line-height:1.3; margin-top:14px" data-a="mask" data-d=".35">적색 신호에서<br>우회전은?</h2></div>
+    <div>
+      <p class="t24" data-a="up" data-d=".6"><span class="m">Base</span> 신호 대신 주차장 이야기를 한다. <b class="ng">X</b></p>
+      <p class="serif t24" style="margin-top:12px" data-a="up" data-d=".85"><span class="m" style="font-family:KDSans">LoRA v1 · v2 · v3</span> “일시정지 후 가능합니다. 차량 신호가 적색이면 정지선 앞에서 반드시 일시정지한 뒤…” <b class="ok" style="font-family:KDSans">O</b></p>
+    </div>
+    <div class="stat" data-a="up" data-d="1.15"><p class="cap m">turn_right · zero-shot → v2</p><p class="n" style="font-size:60px; white-space:nowrap">26 → 96%</p></div>
+  </div>
+</section>
+
+<!-- 16 LIVE 4 — 배치 D: 제목 위 가로, 판정 왼쪽 세로, 영상 오른쪽
+     0.0 램프 이동 / 0.1 영상 / 0.25 제목 / 0.55·0.8·1.1 v1·v2·v3 — 인식과 규칙 적용 중 어디서 틀렸는지 -->
+<section class="dark" data-name="live4">
+  <div class="ab lh" style="left:80px; top:64px">
+    <i class="lp" data-c="amber" style="width:16px; height:16px"></i><span class="tag" data-a="up" data-d=".15">LIVE 4</span>
+    <h2 class="serif" style="font-size:44px; margin-left:10px" data-a="mask" data-d=".25">높이 4.3m 화물차, 지나가도 되나?</h2>
+  </div>
+  <div class="ab" style="left:80px; top:180px; width:400px">
+    <div class="vd" data-a="up" data-d=".55"><span class="who">LoRA v1 · 규칙 적용에서 틀림</span><p class="say">4.7m로 맞게 읽고도 “통과할 수 없습니다”</p><b class="mk ng">X</b></div>
+    <div class="vd" data-a="up" data-d=".8"><span class="who">LoRA v2 · 인식에서 틀림</span><p class="say">4.1m로 잘못 읽고 불가</p><b class="mk ng">X</b></div>
+    <div class="vd" data-a="up" data-d="1.1"><span class="who">LoRA v3</span><p class="say">판정은 맞지만 숫자를 4.5m로 읽었다</p><b class="mk ok">O</b></div>
+    <p class="cap m" style="margin-top:14px" data-a="up" data-d="1.35">정답: 높이제한 4.7m → 통과 가능. 엄격 채점은 판정만 본다. 작은 표지 숫자 인식은 남은 한계다.</p>
+  </div>
+  <video class="ab vid" style="left:520px; top:180px; width:1000px; height:563px" src="video/height.mp4" poster="video/height.jpg" muted playsinline data-a="wipe" data-d=".1" data-play="1.2"></video>
+  <p class="ab cap m" style="left:520px; top:760px" data-a="up" data-d=".5">height_judge · 4개 모델 실제 생성 · 실제 속도</p>
+</section>
+
+<!-- ══════════ 3막 · 녹색 화살표 ══════════ -->
+
+<!-- 17 3막 표지: 램프가 녹색으로 덮음. 노면 글씨 "화살표" -->
+<section class="card" data-cover="green" data-name="act3">
+  <div class="act">
+    <p class="actno" data-a="up" data-d=".15">3막 · 녹색 화살표</p>
+    <div class="road" data-a="road" data-d=".3"><span class="rw">화살표</span></div>
+    <p class="acttitle" data-a="mask" data-d=".95">보이지 않는 화살표</p>
+  </div>
+</section>
+
+<!-- 18 미스터리: 0% + 모델이 보는 픽셀 (다크)
+     0.0 램프가 줄어 머리말 앞 녹색 점 / 0.15 0% / 0.4 화살표 켜진 신호등 픽셀이 왼쪽부터 열림 — 문제의 크기를 눈으로
+     0.7 화살표 없는 신호등 / 1.1 설명과 출처 -->
+<section class="dark" data-name="mystery">
+  <div class="ab" style="left:120px; top:140px; width:440px">
+    <p class="kick" data-a="up" data-d=".05"><i class="lp" data-c="green" style="width:16px; height:16px"></i>좌회전 화살표 신호 · 29문항</p>
+    <p class="num" style="font-size:280px; font-weight:200; letter-spacing:-0.06em; line-height:1; margin-top:10px" data-a="mask" data-d=".15">0%</p>
+    <p class="t28" data-a="up" data-d=".5">zero-shot · LoRA v1 · LoRA v2 모두</p>
+  </div>
+  <div class="ab" style="left:620px; top:140px; width:880px">
+    <img class="pix" src="film/lamp_arrow.png" alt="화살표가 켜진 신호등 확대" style="width:880px; height:266px" data-a="wipe" data-d=".4">
+    <p class="cap m" style="margin:10px 0 26px" data-a="up" data-d=".6">화살표 켜짐 (녹색 + 좌회전 화살표)</p>
+    <img class="pix" src="film/lamp_noarrow.png" alt="화살표 없는 신호등 확대" style="width:420px; height:198px" data-a="wipe" data-d=".7">
+    <p class="cap m" style="margin-top:10px" data-a="up" data-d=".85">화살표 없음 (녹색)</p>
+  </div>
+  <p class="ab t24" style="left:120px; top:770px; width:1380px" data-a="up" data-d="1.1">1280×720 원본에서 신호등 폭은 수십 px. 896px로 줄여 넣으면 화살표는 몇 픽셀이다.<br><span class="cap m">사진: NIA AI Hub test 분할 원본에서 잘라 nearest로 확대</span></p>
+</section>
+
+<!-- 19 가설 지우기 (페인트)
+     0.0 배경 교체 → 램프가 결론 줄 앞 녹색 점 / 0.2 제목
+     0.5·0.75·1.05 가설 세 줄, 각 줄 뒤 적색 취소선 — 하나씩 지워진다 / 1.9 결론, 2.3 블루 상자 -->
+<section class="paint" data-name="hypo">
+  <h2 class="ab h" style="left:120px; top:96px" data-a="mask" data-d=".2">가설을 하나씩 지웠다</h2>
+  <div class="ab" style="left:120px; top:230px; width:1360px">
+    <div data-a="up" data-d=".5" style="display:grid; grid-template-columns:110px 480px 1fr; align-items:baseline; padding:22px 0; border-top:2px solid var(--as)">
+      <span style="font-size:48px; font-weight:200">01</span><p class="serif t32"><span style="position:relative">해상도가 낮아서?<i class="strike" data-a="strike" data-d="1.0"></i></span></p><p class="t24">신호등을 448px로 확대해도 <b>0/25</b></p></div>
+    <div data-a="up" data-d=".75" style="display:grid; grid-template-columns:110px 480px 1fr; align-items:baseline; padding:22px 0; border-top:1px solid #10111333">
+      <span style="font-size:48px; font-weight:200">02</span><p class="serif t32"><span style="position:relative">라벨이 틀려서?<i class="strike" data-a="strike" data-d="1.25"></i></span></p><p class="t24">육안으로 보니 라벨이 맞음</p></div>
+    <div data-a="up" data-d="1.05" style="display:grid; grid-template-columns:110px 480px 1fr; align-items:baseline; padding:22px 0; border-top:1px solid #10111333; border-bottom:1px solid #10111333">
+      <span style="font-size:48px; font-weight:200">03</span><p class="serif t32"><span style="position:relative">원래 모델은 화살표를 보나?<i class="strike" data-a="strike" data-d="1.55"></i></span></p><p class="t24">유도 질문에 화살표 29/29 “예”, 대조군도 66/80 “예” → 판별이 아니라 “예” 편향</p></div>
+  </div>
+  <div class="ab" style="left:120px; top:690px; width:1360px; display:flex; gap:22px; align-items:flex-start">
+    <i class="lp" data-c="green" style="width:22px; height:22px; margin-top:16px"></i>
+    <p class="serif" style="font-size:38px; line-height:1.45" data-a="mask" data-d="1.9">LoRA가 언어 모델에만 붙어 <span class="hl"><i class="hlb" data-d="2.3"></i>비전 특징이 그대로</span>였다. → v3에서 비전 인코더에도 LoRA</p>
+  </div>
+</section>
+
+<!-- 20 LIVE 5 — 배치 A' (영상 왼쪽 위, 제목 아래, 판정 오른쪽)
+     0.0 배경 교체(다크) → 램프가 녹화 점 / 0.1 영상 / 0.3 제목 / 0.6·0.95 판정 / 1.3 수치 -->
+<section class="dark" data-name="live5">
+  <video class="ab vid" style="left:80px; top:80px; width:1040px; height:585px" src="video/arrow.mp4" poster="video/arrow.jpg" muted playsinline data-a="wipe" data-d=".1" data-play="1.2"></video>
+  <div class="ab lh" style="left:80px; top:700px">
+    <i class="lp" data-c="amber" style="width:16px; height:16px"></i><span class="tag" data-a="up" data-d=".2">LIVE 5</span>
+    <h2 class="serif" style="font-size:44px; margin-left:10px" data-a="mask" data-d=".3">화살표를 처음 본 모델은 v3뿐</h2>
+  </div>
+  <p class="ab cap m" style="left:80px; top:772px" data-a="up" data-d=".5">light_state · 정답: 녹색과 좌회전 화살표 · 4개 모델 실제 생성</p>
+  <div class="ab" style="left:1170px; top:80px; width:350px">
+    <div class="vd" data-a="up" data-d=".6"><span class="who">Base · v1 · v2</span><p class="say">“녹색 신호입니다.”<br><span style="font-size:20px; opacity:.7">화살표를 말하지 않는다</span></p><b class="mk ng">X</b></div>
+    <div class="vd" data-a="up" data-d=".95"><span class="who">LoRA v3 (비전 LoRA)</span><p class="say">“녹색과 좌회전 화살표 신호입니다.”</p><b class="mk ok">O</b></div>
+    <div class="vd stat" data-a="up" data-d="1.3"><span class="who">화살표 신호등 전체</span><p class="n">0 → 34%</p><p class="cap m" style="grid-column:1/-1">여전히 셋 중 둘은 놓친다</p></div>
+  </div>
+</section>
+
+<!-- 21 대조 실험 (블루)
+     0.0 배경 교체(블루) → 램프가 결론 칸 안 녹색 점 / 0.2 제목 / 0.45 표 행마다 / 1.1·1.3·1.6 결론 세 칸 -->
+<section class="blue" data-name="ablation">
+  <h2 class="ab h" style="left:120px; top:80px; font-size:54px" data-a="mask" data-d=".2">대조 실험: 비전 LoRA는 <b>무엇을</b> 더했나</h2>
+  <table class="ab tb" style="left:120px; top:190px; width:1360px" data-a="rows" data-d=".45">
+    <tr><th>같은 v3 데이터, 같은 3,000 iter</th><th>LoRA v2</th><th>언어 LoRA</th><th>비전 LoRA</th><th>비전 LoRA 최종 (3,580)</th></tr>
+    <tr><td>전체</td><td>77%</td><td>76%</td><td>78%</td><td>78%</td></tr>
+    <tr><td>깨끗한 부분집합</td><td>77%</td><td>79%</td><td>81%</td><td>82%</td></tr>
+    <tr class="hot"><td>신호등: 화살표 포함</td><td>0%</td><td>34%</td><td>41%</td><td>34%</td></tr>
+    <tr><td>좌회전 정답=가능 / 불가</td><td>0% / 100%</td><td>7% / 100%</td><td>14% / 100%</td><td><span class="xp">90% / 58%</span></td></tr>
+    <tr><td>sign_rule</td><td>72%</td><td>72%</td><td>78%</td><td><span class="xp">56%</span></td></tr>
+  </table>
+  <div class="ab t24" style="left:120px; top:590px; width:1360px; display:grid; grid-template-columns:1fr 1fr 1.15fr; gap:36px">
+    <p data-a="up" data-d="1.1" style="border-top:2px solid #fff; padding-top:18px">화살표 인식(0→34%)은 대부분 <b>데이터 오버샘플링</b> 덕분. 비전 LoRA는 34→41%로 조금 더했다.</p>
+    <p data-a="up" data-d="1.3" style="border-top:2px solid #fff; padding-top:18px">“녹색이면 가능” 편향과 sign_rule 하락은 <b>마지막 580 iter</b>에 생겼고, val loss로는 잡히지 않았다.</p>
+    <div data-a="up" data-d="1.6" style="background:var(--pa); color:var(--as); padding:18px 24px; display:flex; gap:16px; align-items:flex-start">
+      <i class="lp" data-c="green" style="width:18px; height:18px; margin-top:9px"></i>
+      <p>3B VLM은 학습만으로 작은 화살표를 안정적으로 보지 못한다 → <b>화살표만 전용 모듈에 맡기자</b></p></div>
+  </div>
+</section>
+
+<!-- 22 하이브리드 구조 (페인트)
+     0.0 배경 교체 → 램프가 '화살표 판별' 칸 위 녹색 점 — 떼어 낸 부분이 이 점이다
+     0.2 제목, 1.0 상자 / 0.45 선 / 0.55~1.1 네 칸 (간격 다름) / 1.2 판별기 표 / 1.4~1.85 CNN 메모 -->
+<section class="paint" data-name="hybrid">
+  <h2 class="ab h" style="left:120px; top:76px; font-size:56px" data-a="mask" data-d=".2">하이브리드: <span class="hl"><i class="hlb" data-d="1.0"></i>화살표 판별만</span> 떼어 내기</h2>
+  <div class="ab" style="left:120px; top:200px; width:1360px">
+    <div class="rule" style="height:3px" data-a="line" data-d=".45"></div>
+    <div style="display:grid; grid-template-columns:220px 330px 360px 1fr; gap:28px; margin-top:18px">
+      <div data-a="up" data-d=".55"><p class="cap m">입력</p><p class="t24">사진 (원본)</p></div>
+      <div data-a="up" data-d=".7"><p class="cap m">신호등 위치</p><p class="t24">라벨 bbox (oracle) / YOLO</p></div>
+      <div data-a="up" data-d=".85"><p class="cap m" style="display:flex; align-items:center; gap:10px"><i class="lp" data-c="green" style="width:16px; height:16px"></i>크롭 → 화살표 판별</p><p class="t24">색 규칙 / 로지스틱 / CNN</p></div>
+      <div data-a="up" data-d="1.1" style="background:var(--as); color:var(--pa); padding:10px 18px"><p class="cap" style="color:var(--am)">+ VLM (LoRA v3)</p><p class="t24">신호 색, 나머지 판단</p></div>
+    </div>
+  </div>
+  <table class="ab tb" style="left:120px; top:400px; width:820px" data-a="rows" data-d="1.2">
+    <tr><th>화살표 판별 (test 145장, 화살표 29)</th><th>재현율</th><th>정밀도</th></tr>
+    <tr><td>VLM (LoRA v3)</td><td>38%</td><td>92%</td></tr>
+    <tr><td>HSV 색 규칙 (임계값 4개)</td><td>66%</td><td>83%</td></tr>
+    <tr><td>HSV 열 프로파일 + 로지스틱</td><td>66%</td><td>83%</td></tr>
+    <tr class="hot"><td>작은 CNN (3시드 평균)</td><td>82%</td><td>96%</td></tr>
+    <tr><td class="m">└ 시드별 재현율</td><td class="m">90 / 79 / 76%</td><td class="m">96%</td></tr>
+  </table>
+  <div class="ab" style="left:1010px; top:400px; width:470px">
+    <p class="kick" data-a="up" data-d="1.4">CNN 학습</p>
+    <div class="cap" style="font-size:21px; display:flex; flex-direction:column; gap:12px; margin-top:14px">
+      <p data-a="up" data-d="1.5">AI Hub 신호등 크롭 2,499개 (화살표 203), 32×96</p>
+      <p data-a="up" data-d="1.6"><b>test 주행 블록은 전부 제외</b>, epoch·임계값은 valid로만 선택</p>
+      <p data-a="up" data-d="1.75">좌우 뒤집기는 화살표 방향을 바꾸므로 증강에서 뺐다</p>
+      <p data-a="up" data-d="1.85">색 규칙 첫 버전(녹색 덩어리 2개 세기)은 두 등이 붙어 실패 → 가로폭 비율로 수정</p>
+    </div>
+  </div>
+</section>
+
+<!-- 23 LIVE 6 — 배치 B (글 왼쪽, 영상 오른쪽)
+     0.0 배경 교체 → 녹화 점 / 0.1 영상 / 0.3 제목 / 0.6 VLM 단독 X / 0.9 YOLO→CNN / 1.25 하이브리드 O -->
+<section class="dark" data-name="live6">
+  <div class="ab" style="left:80px; top:80px; width:380px">
+    <div class="lh"><i class="lp" data-c="amber" style="width:16px; height:16px"></i><span class="tag" data-a="up" data-d=".2">LIVE 6</span></div>
+    <h2 class="serif" style="font-size:44px; line-height:1.3; margin:18px 0 18px" data-a="mask" data-d=".3">VLM은 없는<br>화살표를 봤다</h2>
+    <div class="vd" data-a="up" data-d=".6"><span class="who">VLM 단독 (v3)</span><p class="say">“가능합니다. 좌회전 화살표 신호가 켜져 있으므로…”</p><b class="mk ng">X</b></div>
+    <div class="vd" data-a="up" data-d=".9"><span class="who">YOLO → CNN</span><p class="say" style="font-family:KDSans">신호등 검출 0.62 · 화살표 확률 <b>0.01</b> (임계 0.75) → 화살표 없음</p></div>
+    <div class="vd" data-a="up" data-d="1.25"><span class="who">하이브리드</span><p class="say">신호: 녹색 신호입니다 <b class="ok" style="font-family:KDSans">O</b><br>좌회전: 불가합니다 <b class="ok" style="font-family:KDSans">O</b></p></div>
+  </div>
+  <video class="ab vid" style="left:500px; top:150px; width:1040px; height:585px" src="video/hyb_noarrow.mp4" poster="video/hyb_noarrow.jpg" muted playsinline data-a="wipe" data-d=".1" data-play="1.2"></video>
+  <p class="ab cap m" style="left:500px; top:752px" data-a="up" data-d=".5">사진 → YOLO → 크롭 → CNN → VLM, 전부 실제 실행</p>
+</section>
+
+<!-- 24 LIVE 7 — 배치 C (영상 위 가운데, 글 아래 한 줄)
+     0.0 램프 이동 / 0.1 영상 / 0.35 제목 / 0.6·0.85·1.1 VLM 단독, YOLO→CNN, 하이브리드 -->
+<section class="dark" data-name="live7">
+  <video class="ab vid" style="left:300px; top:50px; width:1000px; height:563px" src="video/hyb_arrow.mp4" poster="video/hyb_arrow.jpg" muted playsinline data-a="wipe" data-d=".1" data-play="1.2"></video>
+  <p class="ab cap m" style="left:300px; top:622px" data-a="up" data-d=".5">녹색 + 좌회전 화살표 장면 · 전부 실제 실행</p>
+  <div class="ab" style="left:300px; top:678px; width:1000px; display:grid; grid-template-columns:290px 1fr 1fr; gap:34px">
+    <div><div class="lh"><i class="lp" data-c="amber" style="width:16px; height:16px"></i><span class="tag" data-a="up" data-d=".2">LIVE 7</span></div>
+      <h2 class="serif" style="font-size:38px; line-height:1.3; margin-top:14px" data-a="mask" data-d=".35">화살표는 CNN이,<br>색은 VLM이</h2></div>
+    <div class="t24">
+      <p data-a="up" data-d=".6"><span class="m">VLM 단독</span> 좌회전 “가능” <b class="ok">O</b>, 신호등은 “녹색 신호입니다” <b class="ng">X</b></p>
+      <p class="cap m" style="margin-top:8px" data-a="up" data-d=".7">인식과 판단이 따로 논다</p>
+    </div>
+    <div class="t24">
+      <p data-a="up" data-d=".85"><span class="m">YOLO 0.49 → CNN</span> 화살표 확률 <b>0.92</b></p>
+      <p style="margin-top:8px" data-a="up" data-d="1.1"><span class="m">하이브리드</span> 녹색과 좌회전 화살표 <b class="ok">O</b> · 좌회전 가능 <b class="ok">O</b></p>
+    </div>
+  </div>
+</section>
+
+<!-- 25 하이브리드 결과 (페인트)
+     0.0 배경 교체 → 램프가 두 숫자 사이 화살표 머리(녹색)
+     0.15 71 / 0.4 선 / 0.6 96 — 결과가 초점 / 0.9 읽는 법 / 1.1 표 행마다 -->
+<section class="paint" data-name="hybres">
+  <div class="ab" style="left:120px; top:70px; width:820px">
+    <p class="kick" data-a="up" data-d=".05">turn_left 69문항 · VLM 단독 → 하이브리드</p>
+    <div style="display:grid; grid-template-columns:auto 1fr auto; align-items:center; gap:26px; margin-top:6px">
+      <p class="num m" style="font-size:150px; font-weight:200; letter-spacing:-0.05em; line-height:1" data-a="up" data-d=".15"><span data-a="cnt" data-to="71" data-d=".15">71</span>%</p>
+      <div style="display:flex; align-items:center"><div class="rule" style="flex:1; height:3px" data-a="line" data-d=".4"></div><i class="lp" data-c="green" style="width:26px; height:26px"></i></div>
+      <p class="num" style="font-size:150px; font-weight:300; letter-spacing:-0.05em; line-height:1" data-a="up" data-d=".6"><span data-a="cnt" data-to="96" data-d=".6">96</span>%</p>
+    </div>
+  </div>
+  <div class="ab cap" style="left:1000px; top:84px; width:480px; font-size:21px; display:flex; flex-direction:column; gap:10px">
+    <p data-a="up" data-d=".9">VLM 단독 ‘가능’ 26/29는 “녹색이면 가능”으로 찍은 결과. 하이브리드는 ‘불가’도 지킨다.</p>
+    <p data-a="up" data-d="1.0">신호등 문항과 좌회전 문항이 같은 판별을 쓰므로 <b>인식-판단 불일치가 구조적으로 사라진다</b>.</p>
+    <p data-a="up" data-d="1.15">VLM 단독이 아니라 <b>시스템 성능</b>이다. <b>YOLO 행은 사진만 쓴 결과</b>.</p>
+  </div>
+  <table class="ab tb" style="left:120px; top:340px; width:1360px" data-a="rows" data-d="1.1">
+    <tr><th>LoRA v3 답 +</th><th>light_state (122)</th><th>turn_left (69)</th><th>‘가능’ 29</th><th>‘불가’ 40</th></tr>
+    <tr><td>VLM 단독</td><td>82%</td><td>71%</td><td>26</td><td class="ng">23</td></tr>
+    <tr><td>색 규칙 (oracle bbox)</td><td>86%</td><td>84%</td><td>19</td><td>39</td></tr>
+    <tr class="hot"><td>CNN seed0 (oracle bbox)</td><td>93%</td><td>96%</td><td>26</td><td>40</td></tr>
+    <tr><td>CNN seed1 / seed2</td><td>91% / 91%</td><td>91% / 90%</td><td>23 / 22</td><td>40</td></tr>
+    <tr><td>COCO YOLO → CNN</td><td>87%</td><td>78%</td><td>22</td><td>32</td></tr>
+    <tr class="hot"><td>파인튜닝 YOLO → CNN</td><td>91%</td><td>88%</td><td>23</td><td>38</td></tr>
+  </table>
+  <p class="ab cap m" style="left:120px; top:800px; width:1360px" data-a="up" data-d="1.6">재추론 없이 기존 답을 다시 채점. light_state는 VLM의 색 + 판별기의 화살표, turn_left는 판별기가 화살표라 하면 ‘가능’. oracle bbox는 라벨 위치.</p>
+</section>
+
+<!-- 26 YOLO 파인튜닝 (블루)
+     0.0 배경 교체 → 램프가 4에폭 막대 끝 황색 점 — 학습이 멈춘 지점
+     0.2 제목 / 0.45 표 / 0.8 에폭 막대가 차례로 자람 / 1.3~1.65 메모 -->
+<section class="blue" data-name="yolo">
+  <h2 class="ab h" style="left:120px; top:80px; font-size:54px" data-a="mask" data-d=".2">라벨 없이 사진만으로: <b>YOLO 파인튜닝</b></h2>
+  <table class="ab tb" style="left:120px; top:200px; width:860px" data-a="rows" data-d=".45">
+    <tr><th>신호등 위치 (test 145장)</th><th>검출</th><th>IoU≥0.3</th><th>화살표 재현율</th><th>정밀도</th></tr>
+    <tr><td>라벨 bbox (oracle)</td><td>145</td><td>145</td><td>90%</td><td>96%</td></tr>
+    <tr><td>COCO yolo11n</td><td>84</td><td>48</td><td><span class="xp">28%</span></td><td>100%</td></tr>
+    <tr><td>COCO yolo11s</td><td>113</td><td>72</td><td>52%</td><td>83%</td></tr>
+    <tr class="hot"><td>파인튜닝 yolo11s</td><td>143</td><td>98</td><td>79%</td><td>92%</td></tr>
+  </table>
+  <div class="ab" style="left:1060px; top:206px; width:420px">
+    <p class="kick" data-a="up" data-d=".6">val mAP50</p>
+    <div class="bars" style="margin-top:22px" data-a="bars" data-d=".8">
+      <div style="grid-template-columns:70px 1fr 60px"><span>1</span><b><i style="width:54%"></i></b><span>0.54</span></div>
+      <div style="grid-template-columns:70px 1fr 60px"><span>2</span><b><i style="width:57%"></i></b><span>0.57</span></div>
+      <div style="grid-template-columns:70px 1fr 60px"><span>3</span><b><i style="width:67%"></i></b><span>0.67</span></div>
+      <div style="grid-template-columns:70px 1fr 60px"><span>4</span><b><i class="g" style="width:73%"></i><i class="lp" data-c="amber" style="position:absolute; left:calc(73% - 12px); top:-5px; width:24px; height:24px"></i></b><span>0.73</span></div>
+    </div>
+    <p class="cap" style="opacity:.75; margin-top:14px" data-a="up" data-d="1.2">에폭 · 4에폭에서 멈춤</p>
+  </div>
+  <div class="ab t24" style="left:120px; top:560px; width:1360px; display:grid; grid-template-columns:1fr 1fr 1fr; gap:40px">
+    <p data-a="up" data-d="1.3" style="border-top:2px solid #fff; padding-top:18px">COCO 사전학습 그대로는 한국의 가로형 차량 신호등을 많이 놓친다. 145장 중 32장 미검출.</p>
+    <p data-a="up" data-d="1.45" style="border-top:2px solid #fff; padding-top:18px">AI Hub 4,220장 · 박스 5,153, test 주행 블록 제외, 960px, MPS. 박스 뒤에는 같은 CNN(seed0).</p>
+    <p data-a="up" data-d="1.65" style="border-top:2px solid #fff; padding-top:18px">5에폭 도중 여유 메모리 14% → 감시 프로세스가 종료. 4에폭 가중치로 평가했다.</p>
+  </div>
+</section>
+
+<!-- 27 LIVE 8 한계 — 배치 E: 영상 왼쪽, 오른쪽에 신호등 픽셀 + 판정
+     0.0 배경 교체 → 녹화 점 / 0.1 영상 / 0.3 제목 / 0.5 신호등 픽셀 — 얼마나 작은지 / 0.8·1.0·1.25 판정 -->
+<section class="dark" data-name="live8">
+  <div class="ab lh" style="left:80px; top:64px">
+    <i class="lp" data-c="amber" style="width:16px; height:16px"></i><span class="tag" data-a="up" data-d=".2">LIVE 8</span>
+    <h2 class="serif" style="font-size:44px; margin-left:10px" data-a="mask" data-d=".3">한계: 신호등이 작으면 색도 틀린다</h2>
+  </div>
+  <video class="ab vid" style="left:80px; top:168px; width:1000px; height:563px" src="video/hyb_limit.mp4" poster="video/hyb_limit.jpg" muted playsinline data-a="wipe" data-d=".1" data-play="1.2"></video>
+  <p class="ab cap m" style="left:80px; top:748px" data-a="up" data-d=".5">정답: 녹색과 좌회전 화살표 · 멀리 있는 작은 신호등 · 전부 실제 실행</p>
+  <div class="ab" style="left:1120px; top:168px; width:400px">
+    <img class="pix" src="film/lamp_limit.png" alt="멀리 있는 작은 신호등 확대" style="width:400px; height:157px" data-a="wipe" data-d=".5">
+    <p class="cap m" style="margin:8px 0 6px" data-a="up" data-d=".65">이 장면의 신호등 (원본에서 잘라 nearest 확대)</p>
+    <div class="vd" data-a="up" data-d=".8"><span class="who">VLM 단독 (v3)</span><p class="say">“불가합니다. 황색 신호이고…”</p><b class="mk ng">X</b></div>
+    <div class="vd" data-a="up" data-d="1.0"><span class="who">YOLO → CNN</span><p class="say" style="font-family:KDSans">conf 0.41로 겨우 검출, 화살표 확률 <b>0.95</b></p></div>
+    <div class="vd" data-a="up" data-d="1.25"><span class="who">하이브리드 · 색은 여전히 VLM 몫</span><p class="say">좌회전: 가능합니다 <b class="ok" style="font-family:KDSans">O</b><br>신호: “황색과 좌회전 화살표” <b class="ng" style="font-family:KDSans">X</b></p></div>
+  </div>
+</section>
+
+<!-- ══════════ 에필로그 ══════════ -->
+
+<!-- 28 에필로그 표지: 램프가 노면 페인트색으로 덮음. 노면 글씨 "정지선" — 신호 한 주기가 끝나고 선 앞에 선다 -->
+<section class="card" data-cover="paint" data-name="epilogue">
+  <div class="act">
+    <p class="actno" data-a="up" data-d=".15">에필로그</p>
+    <div class="road" data-a="road" data-d=".3"><span class="rw">정지선</span></div>
+    <p class="acttitle" data-a="mask" data-d=".95">기록, 한계, 그리고 출처</p>
+  </div>
+</section>
+
+<!-- 29 문제와 해결 — 엔딩 크레딧 배치 (다크, 가운데 축)
+     0.0 램프가 줄어 가운데 축 위 황색 점 / 0.2 제목 / 0.5~1.45 여섯 줄, 크레딧처럼 아래에서 (간격 다름) -->
+<section class="dark" data-name="problems">
+  <i class="ab lp" data-c="amber" style="left:789px; top:92px; width:22px; height:22px"></i>
+  <h2 class="ab serif" style="left:0; right:0; top:140px; text-align:center; font-size:46px" data-a="mask" data-d=".2">문제와 해결, 기록한 26건 중 여섯</h2>
+  <div class="ab" style="left:160px; top:260px; width:1280px; display:grid; grid-template-columns:1fr 60px 1fr; row-gap:22px; align-items:baseline">
+    <p class="serif t28" style="text-align:right" data-a="up" data-d=".5">학습이 NaN</p><span></span><p class="t24 m" data-a="up" data-d=".55">4bit 모델의 fp16 텐서 overflow → bf16 사본으로 변환</p>
+    <p class="serif t28" style="text-align:right" data-a="up" data-d=".66">다른 앱이 멈춤</p><span></span><p class="t24 m" data-a="up" data-d=".7">MLX 메모리 상한 래퍼, 순차 실행, 여유 메모리 20% 미만이면 종료, 디스크 5GB 체크</p>
+    <p class="serif t28" style="text-align:right" data-a="up" data-d=".86">비전 학습 시 SIGKILL</p><span></span><p class="t24 m" data-a="up" data-d=".9">원인 분리 측정(vision 블록 grad checkpoint) → 마지막 8블록만 LoRA</p>
+    <p class="serif t28" style="text-align:right" data-a="up" data-d="1.0">AI Hub 이중 분할 tar</p><span></span><p class="t24 m" data-a="up" data-d="1.05">스트리밍 해제로 필요한 이미지만 추출 (디스크 20GB 제약)</p>
+    <p class="serif t28" style="text-align:right" data-a="up" data-d="1.2">평가 누출</p><span></span><p class="t24 m" data-a="up" data-d="1.25">v1 학습 장면과 겹치는 문항을 뺀 깨끗한 부분집합을 따로 집계</p>
+    <p class="serif t28 amb" style="text-align:right" data-a="up" data-d="1.4">키워드 채점 과대평가</p><span></span><p class="t24" data-a="up" data-d="1.45">첫 판정 표현만 보는 엄격 채점으로 교체</p>
+  </div>
+  <p class="ab cap m" style="left:0; right:0; top:790px; text-align:center" data-a="up" data-d="1.7">전체 기록: docs/TROUBLESHOOTING.md</p>
+</section>
+
+<!-- 30 한계와 향후 (페인트, 왼쪽 큰 제목 + 오른쪽 번호 목록)
+     0.0 배경 교체 → 램프가 제목 아래 적색 점 / 0.15 제목 / 0.4~1.15 다섯 줄 -->
+<section class="paint" data-name="limits">
+  <div class="ab" style="left:120px; top:120px; width:380px">
+    <h2 style="font-size:96px; font-weight:200; letter-spacing:-0.05em; line-height:1.05" data-a="mask" data-d=".15">한계와<br>향후</h2>
+    <i class="lp" data-c="red" style="width:22px; height:22px; margin-top:30px"></i>
+  </div>
+  <ol class="ab t24" style="left:560px; top:120px; width:920px; list-style:none">
+    <li data-a="up" data-d=".4" style="display:grid; grid-template-columns:70px 1fr; padding:20px 0; border-top:2px solid var(--as)"><span class="m">01</span><span>896px 입력에서 작은 신호등·표지 숫자 인식이 약하다 → 작은 대상은 전용 모듈, VLM은 규칙 판단과 설명</span></li>
+    <li data-a="up" data-d=".55" style="display:grid; grid-template-columns:70px 1fr; padding:20px 0; border-top:1px solid #10111333"><span class="m">02</span><span>체크포인트마다 좌회전 판단 성격이 크게 달라진다 (3,000 vs 3,580 iter). val loss가 아닌 문항 유형별 검증이 필요</span></li>
+    <li data-a="up" data-d=".75" style="display:grid; grid-template-columns:70px 1fr; padding:20px 0; border-top:1px solid #10111333"><span class="m">03</span><span>CNN 성능이 시드에 따라 76~90%로 흔들린다 (valid 화살표 23개)</span></li>
+    <li data-a="up" data-d=".9" style="display:grid; grid-template-columns:70px 1fr; padding:20px 0; border-top:1px solid #10111333"><span class="m">04</span><span>YOLO 파인튜닝은 메모리 문제로 4에폭에서 멈췄다 (mAP50 0.54→0.73으로 오르는 중)</span></li>
+    <li data-a="up" data-d="1.15" style="display:grid; grid-template-columns:70px 1fr; padding:20px 0; border-top:1px solid #10111333; border-bottom:1px solid #10111333"><span class="m">05</span><span>템플릿 답변이라 표현 다양성이 낮다. 주간 영상만 사용 (야간·우천 없음)</span></li>
+  </ol>
+</section>
+
+<!-- 31 엔딩 크레딧 (다크, 가운데 정렬)
+     0.0 배경 교체 → 램프가 제목 끝 마침표(황색) — 2번 장면과 같은 역할, 수미상관
+     0.2 제목 / 0.5~1.1 출처 블록이 차례로 / 1.4 마지막 줄 -->
+<section class="dark" data-name="credits">
+  <div class="ab" style="left:0; right:0; top:90px; display:flex; justify-content:center; align-items:flex-end; gap:12px">
+    <h2 style="font-size:96px; font-weight:200; letter-spacing:-0.05em; line-height:1" data-a="mask" data-d=".2">K-Drive VLM</h2>
+    <i class="lp" data-c="amber" style="width:20px; height:20px; margin-bottom:12px"></i>
+  </div>
+  <div class="ab" style="left:220px; top:270px; width:1160px; display:grid; grid-template-columns:240px 1fr; row-gap:22px; column-gap:40px; align-items:baseline">
+    <p class="cap m" style="text-align:right" data-a="up" data-d=".5">데이터</p>
+    <p class="t24" data-a="up" data-d=".55">한국지능정보사회진흥원(NIA) AI Hub 「신호등-도로표지판 인지 영상(수도권)」 (dataSetSn=188)<br>Mapillary (CC BY-SA 4.0)</p>
+    <p class="cap m" style="text-align:right" data-a="up" data-d=".7">모델</p>
+    <p class="t24" data-a="up" data-d=".75">Qwen2.5-VL-3B-Instruct (Alibaba) · mlx-community 4bit</p>
+    <p class="cap m" style="text-align:right" data-a="up" data-d=".86">도구</p>
+    <p class="t24" data-a="up" data-d=".9">mlx-vlm · Ultralytics YOLO11 · PyTorch · GSAP · Pretendard · 나눔명조</p>
+    <p class="cap m" style="text-align:right" data-a="up" data-d="1.05">공개 원칙</p>
+    <p class="t24" data-a="up" data-d="1.1">AI Hub 원본 이미지는 재배포하지 않고, 공개 데이터셋에는 QA와 파일명만 포함했다.<br>발표 속 사진과 데모 영상 속 사진은 AI Hub test 분할이다.</p>
+  </div>
+  <p class="ab serif" style="left:0; right:0; top:760px; text-align:center; font-size:30px" data-a="up" data-d="1.4">시각지능 기말 프로젝트 · 개인</p>
+</section>
+
+<!-- 32 데모 모음 (다크, 4×2 격자) — 질의응답용. 클릭하면 해당 LIVE 장면으로 -->
+<section class="dark" data-name="gallery">
+  <div class="ab lh" style="left:120px; top:70px">
+    <i class="lp" data-c="amber" style="width:16px; height:16px"></i><span class="tag" data-a="up" data-d=".1">LIVE</span>
+    <h2 class="serif" style="font-size:40px; margin-left:10px" data-a="mask" data-d=".2">라이브 데모 8편 · 클릭하면 해당 장면으로</h2>
+  </div>
+  <div class="ab" style="left:120px; top:170px; width:1360px; display:grid; grid-template-columns:repeat(4, 1fr); gap:34px 24px">
+    <div data-go="7" data-a="up" data-d=".3"><video class="vid" style="width:100%; aspect-ratio:16/9" src="video/red_left.mp4" muted loop playsinline data-auto></video><p class="t24" style="margin-top:10px">적색 좌회전</p></div>
+    <div data-go="15" data-a="up" data-d=".38"><video class="vid" style="width:100%; aspect-ratio:16/9" src="video/speed110.mp4" muted loop playsinline data-auto></video><p class="t24" style="margin-top:10px">과속 110</p></div>
+    <div data-go="16" data-a="up" data-d=".5"><video class="vid" style="width:100%; aspect-ratio:16/9" src="video/red_right.mp4" muted loop playsinline data-auto></video><p class="t24" style="margin-top:10px">적색 우회전</p></div>
+    <div data-go="17" data-a="up" data-d=".55"><video class="vid" style="width:100%; aspect-ratio:16/9" src="video/height.mp4" muted loop playsinline data-auto></video><p class="t24" style="margin-top:10px">높이 4.3m</p></div>
+    <div data-go="21" data-a="up" data-d=".68"><video class="vid" style="width:100%; aspect-ratio:16/9" src="video/arrow.mp4" muted loop playsinline data-auto></video><p class="t24" style="margin-top:10px">좌회전 화살표</p></div>
+    <div data-go="24" data-a="up" data-d=".74"><video class="vid" style="width:100%; aspect-ratio:16/9" src="video/hyb_noarrow.mp4" muted loop playsinline data-auto></video><p class="t24" style="margin-top:10px">화살표 없음 <span class="m">· 하이브리드</span></p></div>
+    <div data-go="25" data-a="up" data-d=".86"><video class="vid" style="width:100%; aspect-ratio:16/9" src="video/hyb_arrow.mp4" muted loop playsinline data-auto></video><p class="t24" style="margin-top:10px">화살표 있음 <span class="m">· 하이브리드</span></p></div>
+    <div data-go="28" data-a="up" data-d=".95"><video class="vid" style="width:100%; aspect-ratio:16/9" src="video/hyb_limit.mp4" muted loop playsinline data-auto></video><p class="t24" style="margin-top:10px">한계: 색 오인 <span class="m">· 하이브리드</span></p></div>
+  </div>
+</section>
+
+</div>
+<script src="vendor/gsap.min.js"></script>
+<script src="vendor/SplitText.min.js"></script>
+<script src="vendor/CustomEase.min.js"></script>
+<script>
+gsap.registerPlugin(SplitText, CustomEase);
+CustomEase.create("lamp", ".7,0,.16,1");   // 램프 이동: 천천히 출발해 부드럽게 멈춤(오버슈트 없음)
+
+const C = { red:"#E8443A", amber:"#FFB21A", green:"#1DB36B", dark:"#101113", paint:"#EEECE5", blue:"#1E3BD6" };
+const stage = document.getElementById("stage"), lamp = document.getElementById("lamp");
+const S = [...stage.querySelectorAll("section")];
+let K = 1, cur = -1, running = [];
+const splits = new Map();
+const keep = t => (running.push(t), t);
+// 같은 간격 stagger 금지: 순번마다 조금씩 다른 지연
+const uneq = step => i => i * step + (i % 2) * step * 0.45 + (i % 3 === 2 ? step * 0.2 : 0);
+
+function fit() { K = Math.min(innerWidth / 1600, innerHeight / 900); stage.style.transform = `translate(-50%,-50%) scale(${K})`; }
+function bgKey(s) { return s.dataset.cover || [...s.classList].find(c => C[c]) || "dark"; }
+function box(el) { const r = el.getBoundingClientRect(), b = stage.getBoundingClientRect(); return { x:(r.left - b.left) / K, y:(r.top - b.top) / K, w:r.width / K, h:r.height / K }; }
+function lampCenter() { const l = parseFloat(lamp.style.left), t = parseFloat(lamp.style.top), w = parseFloat(lamp.style.width) || 0;
+  return isNaN(l) ? [800, 450] : [l + w / 2, t + w / 2]; }
+// 램프의 현재 중심에서 화면 네 모서리를 모두 덮는 원
+function coverFrom() {
+  const [cx, cy] = lampCenter();
+  const R = Math.ceil(Math.max(Math.hypot(cx, cy), Math.hypot(1600 - cx, cy), Math.hypot(cx, 900 - cy), Math.hypot(1600 - cx, 900 - cy))) + 4;
+  return { left:cx - R, top:cy - R, width:2 * R, height:2 * R };
+}
+// 장면의 램프 자리 (요소가 등장 위치로 밀려나기 전에 재야 한다)
+function spot(s) {
+  if (s.dataset.cover) return { ...coverFrom(), backgroundColor:C[s.dataset.cover] };
+  const p = s.querySelector(".lp");
+  if (!p) return { left:800, top:450, width:0, height:0, backgroundColor:C.amber };
+  const b = box(p); return { left:b.x, top:b.y, width:b.w, height:b.h, backgroundColor:C[p.dataset.c] };
+}
+
+// ── 등장 효과 (data-a). 효과마다 길이·이징이 다르다 ──
+function split(s, el, type) {
+  const sp = SplitText.create(el, type === "chars" ? { type } : { type, mask:"lines" });
+  if (!splits.has(s)) splits.set(s, []);
+  splits.get(s).push(sp); return sp;
+}
+const FX = {
+  up:   (el, d) => gsap.from(el, { autoAlpha:0, y:34, duration:.75, ease:"power3.out", delay:d }),
+  l:    (el, d) => gsap.from(el, { autoAlpha:0, x:-90, duration:.95, ease:"expo.out", delay:d }),
+  mask: (el, d, s) => gsap.from(split(s, el, "lines").lines, { yPercent:112, duration:1.0, ease:"expo.out", delay:d, stagger:uneq(.1) }),
+  sub:  (el, d, s) => gsap.from(split(s, el, "lines").lines, { yPercent:105, duration:1.15, ease:"power2.out", delay:d, stagger:uneq(.16) }),
+  road: (el, d, s) => gsap.from(split(s, el.querySelector(".rw"), "chars").chars, { clipPath:"inset(0% 0% 100% 0%)", duration:1.05, ease:"power3.inOut", delay:d, stagger:uneq(.13) }),
+  line: (el, d) => gsap.from(el, { scaleX:0, transformOrigin:"0 50%", duration:1.1, ease:"expo.inOut", delay:d }),
+  wipe: (el, d) => gsap.from(el, { clipPath:"inset(0% 100% 0% 0%)", duration:1.2, ease:"expo.inOut", delay:d }),
+  strike: (el, d) => gsap.from(el, { scaleX:0, transformOrigin:"0 50%", duration:.55, ease:"power3.inOut", delay:d }),
+  zoom: (el, d) => gsap.timeline({ delay:d }).from(el, { autoAlpha:0, duration:.9, ease:"power2.out" }, 0).fromTo(el, { scale:1 }, { scale:1.07, duration:9, ease:"sine.out" }, 0),
+  rows: (el, d) => gsap.timeline({ delay:d }).add([...el.rows].map((r, i) => gsap.from(r.cells, { autoAlpha:0, y:16, duration:.6 + (i % 3) * .08, ease:"power3.out", delay:uneq(.075)(i) })), 0),
+  bars: (el, d) => gsap.from(el.querySelectorAll("b > i:not(.lp)"), { scaleX:0, transformOrigin:"0 50%", duration:i => 1.0 + (i % 2) * .25, ease:"expo.out", delay:i => d + uneq(.11)(i) }),
+  cnt:  (el, d) => { const to = +el.dataset.to, dec = +(el.dataset.dec || 0), o = { v:0 };
+          const f = () => el.textContent = dec ? o.v.toFixed(dec) : Math.round(o.v).toLocaleString("en-US");
+          f(); return gsap.to(o, { v:to, duration:1.4, ease:"power3.out", delay:d, onUpdate:f }); },
+};
+function enter(s, base = 0) {
+  s.querySelectorAll("[data-a]").forEach(el => {
+    const d = base + (+el.dataset.d || 0);
+    el.dataset.a.split(" ").forEach(k => keep(FX[k](el, d, s)));
+  });
+  s.querySelectorAll(".hlb").forEach(b => keep(gsap.from(b, { scaleX:0, transformOrigin:"0 50%", duration:.7, ease:"power3.inOut", delay:base + (+b.dataset.d || 1) })));
+  s.querySelectorAll("video").forEach(v => {
+    v.currentTime = 0;
+    if (v.dataset.auto !== undefined) v.play().catch(() => {});
+    else if (v.dataset.play) keep(gsap.delayedCall(base + +v.dataset.play, () => S[cur] === s && v.play().catch(() => {})));
+  });
+}
+function exitTl(s) {
+  s.querySelectorAll("video").forEach(v => v.pause());
+  const els = [...s.querySelectorAll("[data-a]")].filter(el => !el.parentElement.closest("[data-a]"));
+  return gsap.to(els, { autoAlpha:0, y:"-=12", duration:i => .3 + (i % 3) * .05, ease:"power2.in", stagger:uneq(.022) });
+}
+function reset(s) {
+  (splits.get(s) || []).forEach(sp => sp.revert()); splits.delete(s);
+  gsap.set(s.querySelectorAll("[data-a], .hlb, .bars i"), { clearProps:"opacity,visibility,transform,translate,rotate,scale,clipPath" });   // 손으로 쓴 인라인 배치 스타일은 남긴다
+}
+function swap(a, b) {
+  if (a) { a.classList.remove("on"); reset(a); }
+  b.classList.add("on"); cur = S.indexOf(b);
+  history.replaceState(null, "", "#" + (cur + 1));
+}
+function finish() { while (running.length) { const r = running; running = []; r.forEach(t => t.progress(1)); } }
+
+// ── 장면 전환: 나가는 요소가 먼저 사라지고, 램프가 움직이고, 들어오는 요소가 나타난다 ──
+function go(n) {
+  n = Math.max(0, Math.min(S.length - 1, n));
+  if (n === cur) return;
+  finish();
+  const a = S[cur], b = S[n];
+  let tgt;
+  const cut = base => () => { swap(a, b); tgt = spot(b); enter(b, base); };
+  const toTgt = { left:() => tgt.left, top:() => tgt.top, width:() => tgt.width, height:() => tgt.height };
+  const toCover = { left:() => coverFrom().left, top:() => coverFrom().top, width:() => coverFrom().width, height:() => coverFrom().height };
+  const tl = keep(gsap.timeline());
+  tl.add(exitTl(a));
+  if (b.dataset.cover) {                                   // 막 표지: 램프가 커져 배경이 된다
+    tl.to(lamp, { ...toCover, backgroundColor:C[b.dataset.cover], duration:.95, ease:"expo.inOut" }, "-=.05");
+    tl.call(cut(0));
+  } else if (a.dataset.cover || bgKey(a) === bgKey(b)) {   // 표지에서 나오거나 같은 배경: 램프가 다음 자리로 줄어들거나 날아간다
+    const fromCover = !!a.dataset.cover;
+    tl.call(cut(fromCover ? .5 : .35));
+    tl.to(lamp, { ...toTgt, backgroundColor:() => tgt.backgroundColor, duration:fromCover ? 1.05 : .85, ease:fromCover ? "expo.inOut" : "lamp" });
+  } else {                                                 // 배경이 바뀜: 새 배경색으로 덮은 뒤 다음 자리로 줄어든다
+    tl.to(lamp, { ...toCover, backgroundColor:C[bgKey(b)], duration:.8, ease:"expo.inOut" }, "-=.05");
+    tl.call(cut(.4));
+    tl.to(lamp, { ...toTgt, duration:.9, ease:"expo.inOut" });
+    tl.to(lamp, { backgroundColor:() => tgt.backgroundColor, duration:.35, ease:"power1.inOut" }, "-=.4");
+  }
+}
+// 즉시 표시(처음 열 때·주소 이동·스크린샷). instant=true면 등장까지 끝난 상태로
+function show(n, instant) {
+  finish();
+  n = Math.max(0, Math.min(S.length - 1, n));
+  const a = S[cur], b = S[n];
+  if (a && a !== b) a.querySelectorAll("video").forEach(v => v.pause());
+  if (a !== b) swap(a, b); else reset(b);
+  gsap.set(lamp, spot(b));
+  enter(b);
+  if (instant) finish();
+}
+window.show = show;
+// 전환 도중 키를 눌러도 한 장씩: 진행 중인 전환을 먼저 끝내 cur를 확정한 뒤 계산한다
+function step(d) { finish(); go(cur + d); }
+
+addEventListener("keydown", e => {
+  if (["ArrowRight", "ArrowDown", "PageDown", " "].includes(e.key)) { e.preventDefault(); step(1); }
+  else if (["ArrowLeft", "ArrowUp", "PageUp"].includes(e.key)) { e.preventDefault(); step(-1); }
+  else if (e.key === "Home") go(0); else if (e.key === "End") go(S.length - 1);
+  else if (e.key === "f") document.documentElement.requestFullscreen?.();
+  else if (e.key === "r") S[cur].querySelectorAll("video:not([data-auto])").forEach(v => { v.currentTime = 0; v.play(); });
+});
+addEventListener("click", e => {
+  const g = e.target.closest("[data-go]"); if (g) return go(+g.dataset.go - 1);
+  if (e.target.tagName === "VIDEO" && e.target.dataset.auto === undefined) { const v = e.target; v.paused ? v.play() : v.pause(); return; }
+  step(e.clientX > innerWidth / 2 ? 1 : -1);
+});
+addEventListener("resize", fit);
+addEventListener("hashchange", () => { const n = (parseInt(location.hash.slice(1)) || 1) - 1; if (n !== cur) show(n); });
+fit();
+document.fonts.ready.then(() => show((parseInt(location.hash.slice(1)) || 1) - 1));
+</script>
+</body>
+</html>

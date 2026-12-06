@@ -1,0 +1,212 @@
+[
+ {
+  "file": "Korean_Sign_-_Maximum_Speed_Limit_40kph_1.jpg",
+  "q": "이 표지판의 의미는 무엇인가요?",
+  "gt": "최고속도 제한 40km/h",
+  "keys": [
+   "40"
+  ],
+  "type": "sign",
+  "pred": "이 표지판은 '40'이라는 숫자가 표시되어 있어, 이는 주행 속도 제한을 나타내는 것 같습니다. 주로 도로 위에서 주행할 때의 최대 속도를 제한하는 것처럼 보입니다.",
+  "auto_correct": true,
+  "sec": 2.13
+ },
+ {
+  "file": "Korean_Sign_-_Maximum_Speed_Limit_60kph_1.jpg",
+  "q": "이 도로에서 최대 몇 km/h까지 달릴 수 있나요?",
+  "gt": "60km/h",
+  "keys": [
+   "60"
+  ],
+  "type": "sign",
+  "pred": "이 도로에서 최대 60 km/h까지 달릴 수 있습니다.",
+  "auto_correct": true,
+  "sec": 0.98
+ },
+ {
+  "file": "Korean_Sign_-_One_Way_1.jpg",
+  "q": "이 표지판이 의미하는 교통 규칙은?",
+  "gt": "일방통행(직진 방향)",
+  "keys": [
+   "일방통행"
+  ],
+  "type": "sign",
+  "pred": "이 표지판은 '일방통행'을 의미합니다.",
+  "auto_correct": true,
+  "sec": 0.9
+ },
+ {
+  "file": "Korean_Sign_-_One_Way_2.jpg",
+  "q": "표지판에 적힌 한글과 의미를 알려주세요.",
+  "gt": "일방통행, 오른쪽 방향",
+  "keys": [
+   "일방통행"
+  ],
+  "type": "ocr",
+  "pred": "표지판에 적힌 한글은 \"일방통행\"입니다. 이 표지판은 한쪽 방향으로만 차량이 통과할 수 있는 도로를 나타내는 것입니다.",
+  "auto_correct": true,
+  "sec": 1.57
+ },
+ {
+  "file": "Korean_Sign_-_One_Way_and_No_Left_Turn_1.jpg",
+  "q": "이 도로에서 좌회전할 수 있나요?",
+  "gt": "불가. 좌회전 금지 표지",
+  "keys": [
+   "금지",
+   "불가",
+   "할 수 없",
+   "안 됩"
+  ],
+  "type": "judge",
+  "pred": "아니요, 좌회전은 불가능합니다.",
+  "auto_correct": true,
+  "sec": 0.87
+ },
+ {
+  "file": "ROK_Traffic_Sign-Pedestrians_and_Bicycles_only__Motorcycles_and_Mopeds_Prohibite.jpg",
+  "q": "오토바이로 이 길에 들어가도 되나요?",
+  "gt": "안 됨. 보행자·자전거 전용, 이륜자동차 통행금지",
+  "keys": [
+   "금지",
+   "안 됩",
+   "불가",
+   "할 수 없"
+  ],
+  "type": "judge",
+  "pred": "아니요, 오토바이로 이 길에 들어가서는 안 됩니다.",
+  "auto_correct": true,
+  "sec": 1.08
+ },
+ {
+  "file": "Korea_-_Motorway_Sign_and_No_Motorcycle_Sign.jpg",
+  "q": "이 표지판들은 각각 무엇을 의미하나요?",
+  "gt": "자동차전용도로 + 이륜자동차 통행금지",
+  "keys": [
+   "자동차전용",
+   "이륜",
+   "오토바이"
+  ],
+  "type": "sign",
+  "pred": "이 표지판들은 다음과 같은 의미를 가지고 있습니다:\n\n1. 상단의 표지판: '입니다' - 이 표지판은 주변 도로에 있는 주차장이나 주차 제한을 나타내는 것 같습니다.\n\n2. 하단의 표지판: 'pressway' - 이 표지판은 주차를 금지하거나 주차할 수 없는 곳을 나타내는 것 같습니다.\n\n3. 하단의 표지판: 'no motorcycles' - 이 표지판은 오토바이를 금지하거나 오토바이를 주차할 수 없는 곳을 나타내는 것 같습니다.\n\n이 표지판들은 주차를 금",
+  "auto_correct": true,
+  "sec": 3.49
+ },
+ {
+  "file": "20241023_46번국도_영등포역_부근.jpg",
+  "q": "일반 승용차가 파란 선 안쪽 차로로 주행해도 되나요? 노면 글씨를 근거로 답하세요.",
+  "gt": "안 됨. 중앙차로 버스전용 24시간",
+  "keys": [
+   "버스전용",
+   "24시간"
+  ],
+  "type": "judge",
+  "pred": "!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!",
+  "auto_correct": false,
+  "sec": 3.47
+ },
+ {
+  "file": "20241023_46번국도_영등포역_부근.jpg",
+  "q": "노면에 적힌 제한속도는?",
+  "gt": "50km/h",
+  "keys": [
+   "50"
+  ],
+  "type": "ocr",
+  "pred": "!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!",
+  "auto_correct": false,
+  "sec": 3.67
+ },
+ {
+  "file": "2018_Olympics_Lane.jpg",
+  "q": "이 표지판의 내용을 한국어로 설명하고, 해당 기간을 알려주세요.",
+  "gt": "올림픽전용차로(1차로), 기간 2.1~2.28",
+  "keys": [
+   "올림픽",
+   "2.28"
+  ],
+  "type": "ocr",
+  "pred": "이 표지판은 '올림픽전용차로'를 나타내며, 1차로로 지정되어 있습니다. 표지판의 내용은 다음과 같습니다:\n\n- 올림픽전용차로\n- 1차로\n- Olympic Lane\n- 1st Lane\n\n기간은 2.1 ~ 2.28입니다.",
+  "auto_correct": true,
+  "sec": 2.16
+ },
+ {
+  "file": "Bus_signals_Korea_green.jpg",
+  "q": "이 신호등은 누구를 위한 것인가요?",
+  "gt": "버스전용 신호등",
+  "keys": [
+   "버스"
+  ],
+  "type": "sign",
+  "pred": "이 신호등은 버스를 위한 것입니다.",
+  "auto_correct": true,
+  "sec": 0.82
+ },
+ {
+  "file": "Ansan_024.jpg",
+  "q": "보행자 신호가 몇 초 남았나요?",
+  "gt": "3초 (녹색 보행신호)",
+  "keys": [
+   "3"
+  ],
+  "type": "ocr",
+  "pred": "보행자 신호가 3초 남았습니다.",
+  "auto_correct": true,
+  "sec": 0.86
+ },
+ {
+  "file": "Ansan_022.jpg",
+  "q": "지금 보행자가 횡단보도를 건너도 되나요?",
+  "gt": "안 됨. 적색 보행신호",
+  "keys": [
+   "안 됩",
+   "안됩",
+   "불가",
+   "빨간",
+   "적색",
+   "멈"
+  ],
+  "type": "judge",
+  "pred": "네, 지금 보행자가 횡단보도를 건너도 되는지 확인해 보겠습니다.",
+  "auto_correct": false,
+  "sec": 1.04
+ },
+ {
+  "file": "100kph_Spd_Lmt_Enforcement_Camera_in_Seoul-Yangyang_Expwy_SChuncheon_IC_Exit_Yan.jpg",
+  "q": "이 고속도로의 제한속도는 얼마인가요?",
+  "gt": "100km/h (과속 단속카메라)",
+  "keys": [
+   "100"
+  ],
+  "type": "sign",
+  "pred": "이 고속도로의 제한속도는 100km/h입니다.",
+  "auto_correct": true,
+  "sec": 0.98
+ },
+ {
+  "file": "110kph_Average_Spd_Lmt_Enforcement_End_Sign_in_Seohaean_Expwy_WPyeongtaek_IC-Son.jpg",
+  "q": "노란 표지판은 무엇을 알려주나요?",
+  "gt": "110km/h 구간단속 끝",
+  "keys": [
+   "구간",
+   "끝",
+   "종료"
+  ],
+  "type": "ocr",
+  "pred": "노란 표지판은 '110'이라는 숫자가 표시되어 있습니다.",
+  "auto_correct": false,
+  "sec": 1.02
+ },
+ {
+  "file": "Bus_Lane_Yeongdeungpo_Station_1.jpg",
+  "q": "이 사진에서 버스전용차로는 어디인가요? 승용차가 들어가도 되나요?",
+  "gt": "파란 선으로 표시된 버스전용차로, 승용차 진입 불가",
+  "keys": [
+   "파란",
+   "버스전용"
+  ],
+  "type": "judge",
+  "pred": "이 사진에서 버스전용차로는 도로의 왼쪽에 위치하고 있습니다. 승용차가 들어가도 좋습니다.",
+  "auto_correct": true,
+  "sec": 1.37
+ }
+]

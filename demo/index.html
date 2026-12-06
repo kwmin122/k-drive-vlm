@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>K-Drive VLM · Live</title>
+<!-- 라이브 데모: demo/server.py(:8765, MLX 추론) + demo/cv_server.py(:8766, YOLO→CNN)가 떠 있어야 한다.
+     ?s=장면키&auto=1 이면 해당 장면을 자동 실행하고 끝나면 document.title='DONE' (녹화용). -->
+<style>
+  /* 「정지선」 아이덴티티: 발표자료(docs/presentation)와 같은 색·글꼴. 글로우·바운스 없음 */
+  @font-face { font-family:KDSans; src:url(/fonts/Pretendard-Light.woff) format("woff"); font-weight:300; }
+  @font-face { font-family:KDSans; src:url(/fonts/Pretendard-Regular.woff) format("woff"); font-weight:400; }
+  @font-face { font-family:KDSans; src:url(/fonts/Pretendard-SemiBold.woff) format("woff"); font-weight:600; }
+  @font-face { font-family:KDSans; src:url(/fonts/Pretendard-Black.woff) format("woff"); font-weight:900; }
+  @font-face { font-family:KDSerif; src:url(/fonts/NanumMyeongjo.woff) format("woff"); font-weight:400; }
+  @font-face { font-family:KDSerif; src:url(/fonts/NanumMyeongjo-ExtraBold.woff) format("woff"); font-weight:800; }
+  :root { --as:#101113; --as2:#17181b; --pa:#EEECE5; --mute:#8a877f; --line:#2a2b2f; --or:#FFB21A; --bl:#1E3BD6; --ok:#1DB36B; --ng:#E8443A;
+    --ex:cubic-bezier(.16,1,.3,1); }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  html,body { width:1600px; height:900px; overflow:hidden; background:var(--as); color:var(--pa);
+    font-family:KDSans,"Apple SD Gothic Neo",sans-serif; letter-spacing:-0.01em; }
+  header { height:76px; padding:0 48px; display:flex; align-items:center; justify-content:space-between; }
+  .brand { font-weight:300; font-size:26px; letter-spacing:-0.03em; }
+  .brand::after { content:""; display:inline-block; width:8px; height:8px; border-radius:50%; background:var(--or); margin-left:3px; }
+  .meta { display:flex; gap:18px; align-items:center; color:var(--mute); font-size:15px; }
+  .live { color:var(--or); font-weight:600; font-size:14px; letter-spacing:.16em; display:flex; gap:9px; align-items:center; }
+  .live i { width:9px; height:9px; border-radius:50%; background:var(--ng); animation:blink 1.4s steps(1) infinite; }
+  @keyframes blink { 50% { opacity:.2 } }
+  nav { padding:0 48px; display:flex; gap:26px; height:44px; align-items:center; border-bottom:1px solid var(--line); }
+  nav button { font:inherit; font-size:15px; border:0; background:none; color:var(--mute); padding:12px 0; cursor:pointer; position:relative; transition:color .4s var(--ex); }
+  nav button::after { content:""; position:absolute; left:0; right:0; bottom:-1px; height:3px; background:var(--or); transform:scaleX(0); transform-origin:left; transition:transform .6s var(--ex); }
+  nav button.on { color:var(--pa); }
+  nav button.on::after { transform:none; }
+  nav .lbl { color:var(--or); font-size:13px; letter-spacing:.16em; font-weight:600; }
+  main { position:absolute; top:136px; left:48px; right:48px; bottom:44px; display:grid; grid-template-columns:780px 1fr; gap:44px; }
+  .left { padding-top:16px; display:flex; flex-direction:column; gap:16px; }
+  .imgw { position:relative; overflow:hidden; background:var(--as2); aspect-ratio:16/9; clip-path:inset(0 100% 0 0); transition:clip-path 1s var(--ex); }
+  .imgw.in { clip-path:inset(0 0 0 0); }
+  .imgw img { width:100%; height:100%; object-fit:cover; display:block; transform:scale(1.06); transition:transform 1.8s var(--ex); }
+  .imgw.in img { transform:none; }
+  .box { position:absolute; border:2px solid rgba(238,236,229,.8); opacity:0; transition:opacity .4s; }
+  .box.in { opacity:1; }
+  .box.pick { border:3px solid var(--or); }
+  .box .tag { position:absolute; left:-3px; top:-27px; background:var(--or); color:var(--as); font-size:13px; font-weight:600; padding:4px 8px; white-space:nowrap; }
+  .q { font-family:KDSerif; font-weight:800; font-size:36px; line-height:1.35; letter-spacing:-0.02em; min-height:98px; }
+  .q span { display:inline-block; opacity:0; transform:translateY(18px); animation:up .7s var(--ex) forwards; }
+  @keyframes up { to { opacity:1; transform:none } }
+  .gt { display:flex; gap:14px; align-items:baseline; font-size:18px; color:var(--mute); opacity:0; transform:translateY(10px); transition:opacity .6s, transform .8s var(--ex); }
+  .gt.in { opacity:1; transform:none; }
+  .gt > span:first-child { color:var(--or); font-size:13px; letter-spacing:.16em; font-weight:600; }
+  .gt b { color:var(--pa); font-size:18px; font-weight:600; white-space:nowrap; border-bottom:2px solid var(--or); padding-bottom:2px; }
+  .right { display:flex; flex-direction:column; }
+  .m { flex:1; padding:16px 0 14px 22px; display:flex; flex-direction:column; gap:8px; position:relative; min-height:0; overflow:hidden;
+    border-top:1px solid var(--line); transition:opacity .5s; }
+  .m::before { content:""; position:absolute; left:0; top:-1px; bottom:0; width:3px; background:var(--or); transform:scaleY(0); transform-origin:top; transition:transform .7s var(--ex); }
+  .m.act::before { transform:none; }
+  .m.idle { opacity:.35; }
+  .mh { display:flex; justify-content:space-between; align-items:baseline; }
+  .mh b { font-size:20px; font-weight:600; }
+  .mh small { color:var(--mute); font-size:15px; margin-left:10px; font-weight:400; }
+  .st { color:var(--mute); font-size:14px; font-variant-numeric:tabular-nums; }
+  .out { font-family:KDSerif; font-size:20px; line-height:1.5; padding-right:92px; min-height:30px; overflow:hidden; color:#d9d6cd; }
+  .tot { margin-top:auto; display:flex; align-items:baseline; gap:18px; opacity:0; transform:translateY(16px); transition:opacity .6s, transform .9s var(--ex); }
+  .tot.in { opacity:1; transform:none; }
+  .tot b { font-size:60px; font-weight:300; color:var(--or); letter-spacing:-0.04em; font-variant-numeric:tabular-nums; }
+  .tot span { font-size:19px; color:var(--mute); }
+  .act .out::after { content:""; display:inline-block; width:3px; height:22px; background:var(--or); margin-left:3px; vertical-align:-3px; animation:blink .9s steps(1) infinite; }
+  /* O/X: 신호등 램프처럼 원이 켜진다 */
+  .stamp { position:absolute; right:12px; top:50%; width:64px; height:64px; margin-top:-24px; border-radius:50%; display:grid; place-items:center; font-size:30px; font-weight:900; color:var(--as);
+    transform:scale(0); transition:transform .55s var(--ex); }
+  .stamp.in { transform:scale(1); }
+  .stamp.o { background:var(--ok); } .stamp.x { background:var(--ng); }
+  .crop { display:flex; gap:18px; align-items:center; }
+  .crop img { height:64px; image-rendering:pixelated; outline:1px solid var(--line); opacity:0; transition:opacity .4s; }
+  .crop img.in { opacity:1; }
+  .bar { flex:1; position:relative; height:6px; background:var(--line); }
+  .bar i { position:absolute; left:0; top:0; bottom:0; width:0; background:var(--or); transition:width 1.1s var(--ex); }
+  .bar u { position:absolute; top:-10px; bottom:-10px; width:2px; background:var(--pa); }
+  .bar u::after { content:"임계 0.75"; position:absolute; top:-22px; left:-26px; font-size:12px; text-decoration:none; color:var(--mute); white-space:nowrap; }
+  .pv { font-size:30px; font-weight:300; font-variant-numeric:tabular-nums; width:80px; text-align:right; color:var(--or); }
+  .row2 { display:flex; flex-direction:column; gap:6px; font-size:20px; }
+  .row2 div { display:flex; gap:12px; align-items:center; opacity:0; transform:translateX(-12px); transition:opacity .5s, transform .8s var(--ex); }
+  .row2 div.in { opacity:1; transform:none; }
+  .row2 em { font-style:normal; font-weight:900; width:30px; height:30px; border-radius:50%; display:grid; place-items:center; font-size:15px; color:var(--as); }
+  .row2 em.o { background:var(--ok); } .row2 em.x { background:var(--ng); }
+  .foot { position:absolute; left:48px; bottom:12px; font-size:13px; color:#5f5d57; }
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">K-Drive VLM</div>
+  <div class="meta"><span>Qwen2.5-VL-3B 4bit · MLX · temperature 0 · 실시간 추론</span><span class="live"><i></i>LIVE</span></div>
+</header>
+<nav id="nav"><span class="lbl">SCENE</span></nav>
+<main id="main"></main>
+<div class="foot">이미지 출처: 한국지능정보사회진흥원(NIA) AI Hub 「신호등-도로표지판 인지 영상(수도권)」 test 분할 · 답변은 화면에서 지금 생성된 것</div>
+<script>
+const API = "http://127.0.0.1:8765", CV = "http://127.0.0.1:8766";
+const SCENES = {
+  red_left:   { name:"적색 좌회전", type:"cmp", i:21 },
+  red_right:  { name:"적색 우회전", type:"cmp", i:20 },
+  speed110:   { name:"과속 110", type:"cmp", i:4 },
+  arrow:      { name:"좌회전 화살표", type:"cmp", i:132 },
+  height:     { name:"높이 4.3m", type:"cmp", i:574 },
+  hyb_noarrow:{ name:"하이브리드 · 화살표 없음", type:"hyb", i:1, ls:288 },
+  hyb_arrow:  { name:"하이브리드 · 화살표 있음", type:"hyb", i:589, ls:612 },
+  hyb_limit:  { name:"하이브리드 · 한계", type:"hyb", i:464, ls:580 },
+};
+const MODELS = [["base","Base","zero-shot"],["v1","LoRA v1","샘플 1,027문항"],["v2","LoRA v2","3,168문항 균형"],["v3","LoRA v3","+ 비전 LoRA"]];
+const $ = s => document.querySelector(s), sleep = ms => new Promise(r => setTimeout(r, ms));
+const prm = new URLSearchParams(location.search);
+let running = false;
+
+for (const [k, s] of Object.entries(SCENES)) {
+  const b = document.createElement("button"); b.textContent = s.name; b.dataset.k = k;
+  b.onclick = () => run(k); $("#nav").append(b);
+}
+
+function words(el, text) {
+  el.innerHTML = ""; text.split(" ").forEach((w, n) => {
+    const s = document.createElement("span"); s.textContent = w + " "; s.style.animationDelay = (n * 64 + (n % 3) * 22 + (n % 2) * 9) + "ms"; el.append(s);
+  });
+}
+
+async function stream(i, m, outEl, stEl) {  // SSE(fetch 스트림): 토큰이 오는 대로 화면에 붙인다
+  const res = await fetch(`${API}/gen?i=${i}&m=${m}`), rd = res.body.getReader(), dec = new TextDecoder();
+  let buf = "", text = "", done = null, t0 = 0, n = 0;
+  outEl.textContent = "";
+  while (true) {
+    const { value, done: end } = await rd.read(); if (end) break;
+    buf += dec.decode(value, { stream:true });
+    let k; while ((k = buf.indexOf("\n\n")) >= 0) {
+      const d = JSON.parse(buf.slice(6, k)); buf = buf.slice(k + 2);
+      if (d.t === "load") stEl.textContent = "모델 불러오는 중…";
+      if (d.t === "loaded") { stEl.textContent = d.sec ? `로드 ${d.sec.toFixed(1)}s · 생성 중` : "생성 중"; t0 = performance.now(); }
+      if (d.t === "tok") { text += d.text; n++; outEl.textContent = text.trimStart();
+        stEl.textContent = `${n} tok · ${((performance.now() - t0) / 1000).toFixed(1)}s`; }
+      if (d.t === "done") done = d;
+    }
+  }
+  stEl.textContent = `${done.ntok} tok · ${done.sec.toFixed(1)}s`;
+  return done;
+}
+
+function stamp(el, ok) { el.className = "stamp " + (ok ? "o" : "x"); el.textContent = ok ? "O" : "X"; requestAnimationFrame(() => el.classList.add("in")); }
+
+function leftCard(i, q) {
+  return `<section class="card left"><div class="imgw" id="imgw"><img id="img" src="${API}/img?i=${i}"></div>
+    <div class="q" id="q"></div><div class="gt" id="gt"><span>정답</span><b>${q.key}</b><span id="gtt">${q.gt}</span></div><div class="tot" id="tot"></div></section>`;
+}
+
+async function cmp(sc) {
+  const q = await (await fetch(`${API}/q?i=${sc.i}`)).json();
+  $("#main").innerHTML = leftCard(sc.i, q) + `<section class="right">${MODELS.map(([k, n, d]) =>
+    `<div class="card m idle" id="m_${k}"><div class="mh"><div><b>${n}</b><small>${d}</small></div><span class="st">대기</span></div>
+     <div class="out"></div><div class="stamp"></div></div>`).join("")}</section>`;
+  await imgIn(); words($("#q"), q.q); await sleep(900); $("#gt").classList.add("in"); await sleep(500);
+  let score = 0;
+  for (const [k] of MODELS) {
+    const c = $("#m_" + k); c.classList.remove("idle"); c.classList.add("act");
+    const d = await stream(sc.i, k, c.querySelector(".out"), c.querySelector(".st"));
+    c.classList.remove("act"); stamp(c.querySelector(".stamp"), d.ok); score += d.ok; await sleep(450);
+  }
+  $("#tot").innerHTML = `<b>${score} / ${MODELS.length}</b><span>같은 사진·같은 질문, 모델만 바꿔 실제 생성</span>`; $("#tot").classList.add("in");
+}
+
+function imgIn() { return new Promise(r => { const im = $("#img"); const go = () => { $("#imgw").classList.add("in"); setTimeout(r, 700); };
+  im.complete ? go() : (im.onload = go); }); }
+
+const COLOR = { "녹색":/녹색|초록|파란|청색/, "적색":/적색|빨간/, "황색":/황색|노란/ };
+function firstColor(t) { let best = null, at = 1e9; for (const [c, re] of Object.entries(COLOR)) { const m = t.search(re); if (m >= 0 && m < at) { at = m; best = c; } } return best; }
+
+async function hyb(sc) {
+  const q = await (await fetch(`${API}/q?i=${sc.i}`)).json(), ql = await (await fetch(`${API}/q?i=${sc.ls}`)).json();
+  $("#main").innerHTML = leftCard(sc.i, q) + `<section class="right">
+    <div class="card m idle" id="s0"><div class="mh"><div><b>VLM 단독</b><small>LoRA v3 · 좌회전 질문</small></div><span class="st">대기</span></div><div class="out"></div><div class="stamp"></div></div>
+    <div class="card m idle" id="s1"><div class="mh"><div><b>① 신호등 검출</b><small>YOLO11s 파인튜닝 · 원본 1280×720</small></div><span class="st">대기</span></div><div class="out"></div></div>
+    <div class="card m idle" id="s2"><div class="mh"><div><b>② 크롭 → 화살표 CNN</b><small>32×96 입력</small></div><span class="st">대기</span></div>
+      <div class="crop"><img id="crop"><div class="bar"><i id="pb"></i><u style="left:75%"></u></div><div class="pv" id="pv">–</div></div></div>
+    <div class="card m idle" id="s3"><div class="mh"><div><b>③ VLM 신호 색</b><small>LoRA v3 · "${ql.q}"</small></div><span class="st">대기</span></div><div class="out"></div></div>
+    <div class="card m idle" id="s4"><div class="mh"><div><b>하이브리드 최종</b><small>색은 VLM, 화살표는 CNN</small></div></div>
+      <div class="row2"><div id="r1"></div><div id="r2"></div></div></div></section>`;
+  await imgIn(); words($("#q"), q.q); await sleep(900); $("#gt").classList.add("in"); await sleep(500);
+  const on = id => { const c = $(id); c.classList.remove("idle"); c.classList.add("act"); return c; }, off = c => c.classList.remove("act");
+  // 0. VLM 단독 답
+  let c = on("#s0"); const d0 = await stream(sc.i, "v3", c.querySelector(".out"), c.querySelector(".st"));
+  off(c); stamp(c.querySelector(".stamp"), d0.ok); await sleep(900);
+  // 1. YOLO
+  c = on("#s1"); c.querySelector(".st").textContent = "검출 중…";
+  const det = await (await fetch(`${CV}/detect?i=${sc.i}`)).json();
+  for (const b of det.boxes) {
+    const pick = det.chosen && b[0] === det.chosen[0], el = document.createElement("div");
+    el.className = "box" + (pick ? " pick" : "");
+    Object.assign(el.style, { left:b[0] / det.W * 100 + "%", top:b[1] / det.H * 100 + "%", width:(b[2] - b[0]) / det.W * 100 + "%", height:(b[3] - b[1]) / det.H * 100 + "%" });
+    if (pick) el.innerHTML = `<span class="tag" style="${b[1] / det.H < 0.06 ? "top:auto;bottom:-28px" : ""}">차량 신호등 ${b[4].toFixed(2)}</span>`;
+    $("#imgw").append(el); await sleep(250); el.classList.add("in");
+  }
+  c.querySelector(".st").textContent = `${det.yolo_sec.toFixed(2)}s`;
+  c.querySelector(".out").textContent = `박스 ${det.boxes.length}개 → 가로형 중 가장 넓은 박스 선택`;
+  await sleep(1000); off(c);
+  // 2. CNN
+  c = on("#s2"); $("#crop").src = det.crop; $("#crop").classList.add("in"); await sleep(500);
+  $("#pb").style.width = (det.prob * 100) + "%";
+  const t1 = performance.now(); (function tick() { const k = Math.min(1, (performance.now() - t1) / 1100);
+    $("#pv").textContent = (det.prob * (1 - Math.pow(1 - k, 3))).toFixed(2); if (k < 1) requestAnimationFrame(tick); })();
+  await sleep(1300); c.querySelector(".st").textContent = det.arrow ? "화살표 있음" : "화살표 없음"; off(c); await sleep(500);
+  // 3. VLM 색
+  c = on("#s3"); const d3 = await stream(sc.ls, "v3", c.querySelector(".out"), c.querySelector(".st")); off(c);
+  const col = firstColor(d3.text); await sleep(500);
+  // 4. 최종 (scripts/hybrid_eval.py와 같은 규칙)
+  c = on("#s4");
+  const lsText = col ? (det.arrow ? `${col}과 좌회전 화살표 신호입니다.` : `${col} 신호입니다.`) : d3.text;
+  const tlText = det.arrow ? "가능합니다." : "불가합니다.";
+  const ok1 = (await (await fetch(`${API}/score?i=${sc.ls}&text=${encodeURIComponent(lsText)}`)).json()).ok;
+  const ok2 = (await (await fetch(`${API}/score?i=${sc.i}&text=${encodeURIComponent(tlText)}`)).json()).ok;
+  $("#r1").innerHTML = `<em class="${ok1 ? "o" : "x"}">${ok1 ? "O" : "X"}</em><span>신호: ${lsText}</span><span class="st">정답 ${ql.key}</span>`;
+  $("#r2").innerHTML = `<em class="${ok2 ? "o" : "x"}">${ok2 ? "O" : "X"}</em><span>좌회전: ${tlText}</span><span class="st">정답 ${q.key}</span>`;
+  $("#r1").classList.add("in"); await sleep(600); $("#r2").classList.add("in"); off(c);
+}
+
+async function run(k) {
+  if (running) return; running = true;
+  document.querySelectorAll("nav button").forEach(b => b.classList.toggle("on", b.dataset.k === k));
+  const sc = SCENES[k]; try { await (sc.type === "cmp" ? cmp(sc) : hyb(sc)); } catch (e) { console.error(e); document.title = "ERROR " + e; }
+  running = false;
+  if (prm.get("auto")) { await sleep(2800); document.title = "DONE"; }
+}
+run(prm.get("s") || "red_left");
+</script>
+</body>
+</html>
