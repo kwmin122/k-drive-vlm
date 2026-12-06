@@ -2,378 +2,577 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<title>K-Drive VLM — 신호등과 표지판을 보고 판단하는 AI</title>
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>K-Drive — 민경욱</title>
 <style>
 @font-face{font-family:P;src:url(fonts/Pretendard-Regular.woff) format("woff");font-weight:400}
 @font-face{font-family:P;src:url(fonts/Pretendard-SemiBold.woff) format("woff");font-weight:600}
 @font-face{font-family:P;src:url(fonts/Pretendard-Black.woff) format("woff");font-weight:900}
-:root{--ink:#0F2A4A;--sub:#4B5D73;--sky:#0EA5E9;--skyd:#0369A1;--sky2:#E0F2FE;--sky3:#F0F9FF;--line:#BAE6FD;--ok:#15803D;--okb:#DCFCE7;--ng:#DC2626;--ngb:#FEE2E2}
+/* 색: 남색(글자) + 하늘색(강조). 빨강은 틀린 답과 핵심 실패에만. */
+:root{--ink:#0F2A4A;--sky:#0EA5E9;--skyd:#0284C7;--gray:#64748B;--mute:#94A3B8;--hair:#DCE6F0;--pale:#E6F4FC;--off:#CFDCEA;--red:#DC2626}
 *{box-sizing:border-box}
 html,body{margin:0;height:100%;background:#fff;overflow:hidden;font-family:P,-apple-system,sans-serif;color:var(--ink);word-break:keep-all}
-#stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;background:#fff}
-.slide{position:absolute;inset:0;padding:72px 110px 96px;opacity:0;visibility:hidden;transition:opacity .35s;display:flex;flex-direction:column}
-.slide.on{opacity:1;visibility:visible}
-.foot{position:absolute;left:110px;right:110px;bottom:34px;display:flex;justify-content:space-between;font-size:22px;color:#94A3B8}
-.foot .src{color:#94A3B8}
-.chip{display:inline-block;align-self:flex-start;background:var(--sky2);color:var(--skyd);font-weight:600;font-size:26px;padding:8px 22px;border-radius:999px;margin-bottom:18px}
-h1{font-weight:900;font-size:62px;line-height:1.25;margin:0 0 36px;letter-spacing:-1px}
-h2{font-weight:600;font-size:34px;margin:0 0 14px}
 p{margin:0}
-.big{font-size:34px;line-height:1.55}
-.mid{font-size:30px;line-height:1.5}
-.sm{font-size:24px;line-height:1.5;color:var(--sub)}
-.b{font-weight:600}
-.sky{color:var(--skyd)}
-.ok{color:var(--ok)} .ng{color:var(--ng)}
-.card{background:var(--sky3);border:3px solid var(--line);border-radius:28px;padding:34px 38px}
-.card.w{background:#fff}
-.row{display:flex;gap:36px}
-.col{display:flex;flex-direction:column;gap:24px}
-.f1{flex:1} .f2{flex:2}
-img.ph{display:block;width:100%;border-radius:22px;border:3px solid var(--line)}
-.lbl{display:inline-block;font-size:24px;font-weight:600;padding:5px 16px;border-radius:12px;background:var(--sky);color:#fff;margin-bottom:14px}
-.lbl.g{background:#64748B}.lbl.ok{background:var(--ok)}.lbl.ng{background:var(--ng)}
-.ar{flex:none;width:64px;height:40px;align-self:center;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 40'%3E%3Cpath d='M4 20H52M38 6l16 14-16 14' fill='none' stroke='%230EA5E9' stroke-width='7' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat}
-.ar.dn{transform:rotate(90deg)}
-/* 신호등 아이콘 (한국 가로형: 적·황·좌회전 화살표·녹) */
-.tl{display:inline-flex;gap:7px;background:#1E293B;padding:9px 12px;border-radius:14px;vertical-align:middle}
-.tl i{width:30px;height:30px;border-radius:50%;background:#3B4A5E;display:flex;align-items:center;justify-content:center;font-style:normal;font-size:22px;font-weight:900;color:#3B4A5E}
-.tl i.r{background:#EF4444}.tl i.y{background:#FACC15}.tl i.g{background:#22C55E}
-.tl i.a{color:#22C55E;background:#3B4A5E}.tl i.a.on{background:#22C55E;color:#fff}
-.sign{display:inline-flex;align-items:center;justify-content:center;width:62px;height:62px;border-radius:50%;border:8px solid #DC2626;background:#fff;font-weight:900;font-size:24px;color:#111;vertical-align:middle}
-/* 규칙 표 */
-table.rule{border-collapse:separate;border-spacing:0 12px;width:100%;font-size:29px}
-table.rule th{font-size:24px;color:var(--sub);font-weight:600;text-align:left;padding:0 24px}
-table.rule td{background:var(--sky3);padding:14px 24px;border-top:3px solid var(--line);border-bottom:3px solid var(--line)}
-table.rule td:first-child{border-left:3px solid var(--line);border-radius:18px 0 0 18px;width:600px;white-space:nowrap}
-table.rule td:last-child{border-right:3px solid var(--line);border-radius:0 18px 18px 0}
-table.rule .ico{display:inline-block;width:215px;vertical-align:middle}
-/* 버전 단계 표시 */
-.steps{display:flex;align-items:center;gap:14px;margin-bottom:26px}
-.steps span{font-size:26px;font-weight:600;padding:8px 24px;border-radius:999px;background:#F1F5F9;color:#94A3B8}
-.steps span.done{background:var(--sky2);color:var(--skyd)}
-.steps span.now{background:var(--sky);color:#fff}
-.steps .ar{width:40px;height:26px}
-.vgrid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:30px}
-.vgrid .mid{font-size:34px}
-.vgrid .card{display:flex;flex-direction:column}
-.vgrid .card.res{background:#fff}
-.vgrid .card.prob{background:#FFF7F7;border-color:#FECACA}
-.num{font-weight:900;font-size:96px;line-height:1;letter-spacing:-2px}
-.num small{font-size:44px}
-.next{margin-top:auto;font-size:27px;font-weight:600;color:var(--skyd);background:var(--sky2);border-radius:16px;padding:14px 20px}
-/* 모델 그림 */
-.flow{display:flex;align-items:stretch;gap:18px}
-.box{border:3px solid var(--line);background:var(--sky3);border-radius:24px;padding:24px 26px;text-align:center;display:flex;flex-direction:column;justify-content:center}
-.box .t{font-size:34px;font-weight:900}
-.box .d{font-size:24px;color:var(--sub);margin-top:8px;line-height:1.4}
-.box.hl{border-color:var(--sky);background:#fff;box-shadow:0 0 0 6px var(--sky2)}
-.tag{display:inline-block;font-size:22px;font-weight:600;border-radius:10px;padding:4px 12px;margin-top:12px}
-.tag.v12{background:#FEF3C7;color:#92400E}.tag.v3{background:#DCFCE7;color:#166534}
+#stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;overflow:hidden;background:#fff}
+.slide{position:absolute;inset:0;display:none;overflow:hidden}
+.slide.on{display:block}
+.cam{position:absolute;inset:0;transform-origin:50% 50%}
+.cam>*{position:absolute}
+
+/* 글자 */
+.k{font-size:30px;font-weight:600;color:var(--skyd);letter-spacing:.01em}
+.h{font-size:92px;font-weight:900;line-height:1.12;letter-spacing:-.025em}
+.sky{color:var(--sky)} .red{color:var(--red)} .gray{color:var(--gray)} .ink{color:var(--ink)}
+.lb{font-size:26px;font-weight:600;color:var(--gray)}
+.line{font-size:34px;line-height:1.5;color:var(--gray)}
+.line b{color:var(--ink);font-weight:900}
+.src{font-size:19px;color:var(--mute)}
+.wm{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.06em;margin-bottom:-.06em}
+.wi{display:inline-block}
+
+/* 사진: 16:9 상자, 링은 % 좌표 */
+.ph{overflow:hidden;background:#0b1a2b}
+.ph img,.ph video{width:100%;height:100%;object-fit:cover;display:block}
+.ring{position:absolute;overflow:visible;pointer-events:none}
+.ring circle{fill:none;stroke:var(--sky);stroke-width:5}
+.zoom{image-rendering:pixelated;display:block}
+
+/* 버전 머리말 */
+.ver{display:flex;align-items:flex-end;gap:34px}
+.ver .n{font-size:168px;font-weight:900;line-height:.8;color:var(--sky);letter-spacing:-.04em}
+.ver .t{font-size:60px;font-weight:900;line-height:1}
+.ver .d{font-size:30px;color:var(--gray);margin-top:14px}
+
+/* 질문과 답 */
+.qa .q{font-size:40px;font-weight:900;line-height:1.35;margin-top:8px}
+.ans{margin-top:40px}
+.ans .tx{font-size:34px;line-height:1.45;margin-top:8px}
+.ans.old .tx{color:#7C8DA2}
+.ans.new .tx{font-size:38px;font-weight:900;color:var(--ink)}
+.ans.new .lb{color:var(--skyd)}
+.st{background:linear-gradient(var(--red),var(--red)) 0 58%/100% 3px no-repeat}
+.ic{width:42px;height:42px;vertical-align:-8px;margin-left:12px;display:inline-block}
+.ic.x{color:var(--red)} .ic.o{color:var(--sky)}
+.ic path{fill:none;stroke:currentColor;stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round}
+.note{font-size:20px;color:var(--mute);margin-top:26px}
+
+/* 아래 띠: 결과 + 남은 문제 */
+.band{display:flex;align-items:baseline;gap:60px;border-top:2px solid var(--ink);padding-top:26px}
+.band .big{font-size:64px;font-weight:900;line-height:1;white-space:nowrap}
+.band .big small{font-size:.55em}
+.band .rest{font-size:32px;line-height:1.45;color:var(--gray)}
+.band .rest b{color:var(--ink)}
+
+/* 숫자 장 */
+.giant{font-weight:900;line-height:.86;letter-spacing:-.05em;white-space:nowrap}
+.giant small{font-size:.42em;letter-spacing:0}
+
+/* 화살표 */
+.arw{width:64px;height:28px;color:var(--mute);overflow:visible}
+.arw path{fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+
+/* 눈: 32층 막대 */
+.eye{display:flex;gap:6px;align-items:flex-end}
+.eye i{display:block;width:12px;height:84px;border-radius:3px;background:var(--off)}
+.eye.lit i:nth-child(n+25){background:var(--sky)}
+.eye.sm i{width:10px;height:64px;gap:5px}
+
+/* 규칙 굴림 */
+.roll .win{height:150px;overflow:hidden;border-top:2px solid var(--ink);border-bottom:1px solid var(--hair)}
+.roll .row{height:150px;display:grid;grid-template-columns:720px 470px 110px 1fr;align-items:center}
+.roll .lab{font-size:64px;font-weight:900;letter-spacing:-.02em}
+.roll .qq{font-size:38px;color:var(--gray)}
+.roll .ans2{font-size:64px;font-weight:900}
+.roll .hd{display:grid;grid-template-columns:720px 470px 110px 1fr;margin-bottom:14px}
+
 /* 막대 그래프 */
-.bars{display:flex;flex-direction:column;gap:26px}
-.bar{display:flex;align-items:center;gap:20px;font-size:32px}
-.bar .k{width:230px;text-align:right;font-weight:600}
-.bar .tr{flex:1;height:64px;background:#F1F5F9;border-radius:12px;position:relative}
-.bar .fl{position:absolute;left:0;top:0;bottom:0;border-radius:12px;background:var(--line)}
-.bar .fl.hi{background:var(--sky)}
-.bar .v{width:110px;font-weight:900;font-size:34px}
-/* 영상 */
-.vidwrap{flex:1;display:flex;gap:36px;min-height:0}
-.vidwrap video,.vidwrap img.poster{height:100%;max-height:720px;aspect-ratio:16/9;border-radius:22px;border:3px solid var(--line);background:#000;object-fit:contain}
-.cap{display:flex;flex-direction:column;gap:22px;justify-content:center}
-.ans{border-radius:18px;padding:18px 22px;font-size:27px;line-height:1.45}
-.ans.ng{background:var(--ngb)} .ans.ok{background:var(--okb)}
-.ans .who{font-weight:600;font-size:22px;display:block;margin-bottom:4px}
-a{color:var(--skyd);text-decoration:none;border-bottom:2px solid var(--line)}
-/* 표지 */
-.slide>h1+*{margin-top:auto}
-.slide::after{content:"";margin-top:auto}
-.cover{justify-content:center}
-.cover>h1+*{margin-top:0}
-.cover::after{display:none}
-.cover h1{font-size:76px;margin-bottom:14px}
-.cover .subt{font-size:34px;color:var(--sub);margin-bottom:50px}
-.four{display:grid;grid-template-columns:repeat(4,1fr);gap:28px}
-.four .card{display:flex;flex-direction:column}
-.four .mid{font-size:36px}
-.four .k{font-size:32px;font-weight:900;color:var(--skyd);margin-bottom:16px}
-/* 인쇄(PDF) */
+.chart h3{font-size:32px;font-weight:600;margin:0 0 10px}
+.bar{display:grid;grid-template-columns:150px 1fr 150px;align-items:center;gap:24px;height:96px}
+.bar .nm{font-size:30px;color:var(--gray);text-align:right}
+.bar .tr{height:54px;background:var(--pale);position:relative}
+.bar .fl{position:absolute;left:0;top:0;bottom:0;background:#9AD7F4}
+.bar.hi .fl{background:var(--sky)}
+.bar .v{font-size:42px;font-weight:900}
+.bar.hi .v{color:var(--sky)}
+
+/* 문제와 해결 목록 */
+.fix>div{padding:28px 0;border-top:1px solid var(--hair)}
+.fix>div:first-child{border-top:2px solid var(--ink)}
+.fix .p{font-size:40px;font-weight:900}
+.fix .s{font-size:32px;color:var(--skyd);margin-top:8px;display:flex;align-items:center;gap:14px}
+.fix .s .arw{width:44px;color:var(--sky)}
+
+/* 목차 */
+.toc>div{display:grid;grid-template-columns:130px 640px 1fr;align-items:baseline;padding:30px 0;border-top:1px solid var(--hair)}
+.toc>div:first-child{border-top:2px solid var(--ink)}
+.toc span{font-size:40px;font-weight:900;color:var(--sky)}
+.toc b{font-size:52px;font-weight:900}
+.toc em{font-style:normal;font-size:32px;color:var(--gray)}
+
+a{color:inherit;text-decoration:none}
+
+/* 장면 전환: 나가는 장이 먼저 사라지고, 같은 요소는 다음 장으로 이어진다 */
+::view-transition-old(root){animation:kdOut .34s cubic-bezier(.55,0,.8,.2) both}
+::view-transition-new(root){animation:kdHold .34s steps(1,end) both}
+::view-transition-group(*){animation-duration:.95s;animation-timing-function:cubic-bezier(.65,0,.2,1)}
+::view-transition-old(*),::view-transition-new(*){height:100%;object-fit:cover;overflow:clip}
+@keyframes kdOut{to{opacity:0;transform:translateY(-22px)}}
+@keyframes kdHold{from{opacity:0}to{opacity:1}}
+
+/* 인쇄(PDF): 모든 요소를 마지막 상태로 */
 html.print,html.print body{overflow:visible;height:auto}
-html.print #stage{position:static;transform:none!important;height:auto}
-html.print .slide{position:relative;opacity:1;visibility:visible;width:1920px;height:1080px;break-after:page;transition:none}
+html.print #stage{position:static;transform:none!important;height:auto;overflow:visible}
+html.print .slide{display:block;position:relative;width:1920px;height:1080px;break-after:page}
+html.print .roll .win{height:auto}
+html.print .roll .row{height:88px}
+html.print .roll .lab,html.print .roll .ans2{font-size:46px}
+html.print .roll .qq{font-size:32px}
+html.print .roll .row.dup{display:none}
+html.print .rollfoot{top:872px!important}
 @page{size:1920px 1080px;margin:0}
 </style>
 </head>
 <body>
 <div id="stage">
 
-<!-- 1. 표지: 한눈에 보기 -->
-<section class="slide cover">
-  <span class="chip">시각지능 기말 프로젝트 · K-Drive VLM</span>
-  <h1>신호등과 표지판을 보고<br>“지금 가도 되나요?”에 답하는 AI</h1>
-  <p class="subt">도로 사진을 보여 주고 질문하면, 한국 교통 규칙에 맞게 <b class="sky">가능/불가</b>와 이유를 말합니다.</p>
-  <div class="four">
-    <div class="card"><div class="k">① 주제</div><p class="mid">도로 사진 속 신호와 표지판을 보고, 한국 교통 규칙대로 판단하는 AI</p></div>
-    <div class="card"><div class="k">② 해결하려는 문제</div><p class="mid">기존 AI는 노란불·빨간불 사진을 보고도 “지나가도 된다”고 답했습니다</p></div>
-    <div class="card"><div class="k">③ 한 일</div><p class="mid">공개 도로 사진으로 질문과 정답 4,461개를 만들어 공개 AI 모델을 추가로 학습했습니다</p></div>
-    <div class="card w"><div class="k">④ 결과</div><p class="mid">시험 715문제 정답률</p><p class="num" style="margin:14px 0 10px">46<small>%</small> → <span class="sky">78<small>%</small></span></p><p class="sm">v1 → v2 → v3 → 화살표 판별기, 네 번에 걸쳐 고쳤습니다</p></div>
+<!-- 1. 표지 -->
+<section class="slide">
+ <div class="cam">
+  <p class="k" style="left:120px;top:150px" data-a="up" data-t=".1">시각지능 기말 프로젝트 · 민경욱</p>
+  <p class="giant" style="left:112px;top:250px;font-size:170px" data-a="words" data-t=".25" data-d="1.1">K-<span class="sky">Drive</span></p>
+  <p style="left:120px;top:470px;width:720px;font-size:42px;line-height:1.45;color:var(--gray)" data-a="up" data-t="1.0">한국 신호등·표지판을 보고<br><b class="ink">주행 가능 여부</b>를 판단하는 VLM</p>
+  <div class="ph" data-vt="ph1" style="left:860px;top:0;width:1060px;height:596px" data-a="wipe" data-t=".05">
+   <img src="img/demo_v1.jpg" alt="빨간불이 켜진 교차로">
+   <svg class="ring" style="left:83.1%;top:43.2%" width="1" height="1"><circle cx="0" cy="0" r="46" data-a="draw" data-t="1.5"/></svg>
   </div>
+  <div class="qa" style="left:940px;top:650px;width:880px">
+   <p class="lb" data-a="up" data-t="1.9">질문</p>
+   <p class="q" data-a="words" data-t="2.0">앞쪽 신호등에 무슨 불이 켜져 있나요?</p>
+   <div class="ans old" data-a="up" data-t="3.0"><p class="lb">기존 AI의 답</p><p class="tx" style="font-size:40px;font-weight:900;color:var(--ink)">“녹색 불이 켜져 있습니다.”<svg class="ic x" viewBox="0 0 24 24" data-a="pop" data-t="3.7"><path d="M6 6l12 12M18 6L6 18"/></svg></p></div>
+  </div>
+  <p class="src" style="left:940px;top:1020px" data-a="fade" data-t="2.4">시험 문제 사진 · 기존 AI 답은 평가 때 저장된 실제 출력 · 사진: 한국지능정보사회진흥원(NIA) AI Hub</p>
+  <p style="left:120px;top:800px;font-size:34px;line-height:1.5;color:var(--gray);width:640px" data-a="up" data-t="4.2">신호는 빨간불인데,<br>기존 AI는 <b class="red">녹색</b>이라고 답했습니다.</p>
+ </div>
+</section>
+
+<!-- 목차 -->
+<section class="slide">
+ <div class="cam">
+  <p class="k" style="left:120px;top:110px" data-a="up">목차</p>
+  <div class="toc" style="left:120px;top:230px;width:1680px">
+   <div data-a="up" data-t=".2"><span>01</span><b>문제</b><em>기존 모델은 신호를 얼마나 맞히나</em></div>
+   <div data-a="up" data-t=".32"><span>02</span><b>데이터</b><em>질문·정답 4,461개를 만든 방법</em></div>
+   <div data-a="up" data-t=".44"><span>03</span><b>모델</b><em>Qwen2.5-VL 3B와 LoRA</em></div>
+   <div data-a="up" data-t=".56"><span>04</span><b>학습 v1 → v2 → v3</b><em>버전마다 무엇을 바꿨고 왜 바꿨나</em></div>
+   <div data-a="up" data-t=".68"><span>05</span><b>결과 · 시연</b><em>정답률 비교와 실제 실행 화면</em></div>
+   <div data-a="up" data-t=".8"><span>06</span><b>문제와 해결 · 활용</b><em>막혔던 점, 한계, 공개 자료</em></div>
+  </div>
+ </div>
 </section>
 
 <!-- 2. 문제 -->
 <section class="slide">
-  <span class="chip">왜 이 주제인가</span>
-  <h1>기존 AI는 신호를 보고도 규칙대로 답하지 못했습니다</h1>
-  <div class="row f1">
-    <div class="f1"><img class="ph" src="img/ex_yellow.jpg" alt="노란불 교차로 사진"><p class="sm" style="margin-top:10px">시험 문제 사진. 노란불이 켜져 있습니다.</p></div>
-    <div class="col f1">
-      <div class="ans" style="background:#F1F5F9"><span class="who">질문</span>지금 정지선을 지나 직진해도 되나요?</div>
-      <div class="ans ng"><span class="who ng">기존 AI의 답 ✗</span>“정지선을 지나 직진할 수 있습니다. 주변 차량들이 정지선을 지나 직진하는 것을 볼 수 있습니다.”</div>
-      <div class="ans ok"><span class="who ok">교통 규칙에 따른 정답 ✓</span><b>불가</b> — 노란불이면 정지선 앞에 멈춰야 합니다.</div>
-      <div class="card w" style="padding:22px 28px"><p class="mid">기존 AI 정답률 <b class="ng" style="font-size:40px">46%</b> (시험 715문제)<br>좌회전이 안 되는 40문제는 <b class="ng">하나도</b> 못 맞혔습니다.</p></div>
-    </div>
+ <div class="cam">
+  <div class="ph" data-vt="ph1" style="left:0;top:0;width:640px;height:1080px" data-a="wipe">
+   <img src="img/demo_v1.jpg" alt="" style="object-position:80% 50%">
   </div>
-  <div class="foot"><span class="src">사진: 한국지능정보사회진흥원(NIA) AI Hub · AI 답은 실제로 저장된 출력</span><span class="pg"></span></div>
+  <p class="k" style="left:780px;top:150px" data-a="up" data-t=".1">문제</p>
+  <p style="left:780px;top:230px;font-size:44px;font-weight:600" data-a="up" data-t=".25">기존 AI 정답률</p>
+  <p class="giant" style="left:766px;top:320px;font-size:380px" data-a="up" data-t=".35"><span data-a="count" data-to="46" data-t=".35" data-d="1.6">46</span><small>%</small></p>
+  <p class="src" style="left:780px;top:690px;font-size:28px" data-a="fade" data-t="1.4">시험 715문제 · 학습에 쓰지 않은 사진</p>
+  <div class="band" style="left:780px;top:800px;width:1020px" data-a="up" data-t="2.1">
+   <p class="rest" style="font-size:40px;color:var(--ink)">좌회전이 안 되는 40문제 중 맞힌 것 <b class="red" style="font-size:64px;color:var(--red)"><span data-a="count" data-to="0" data-t="2.3">0</span>개</b></p>
+  </div>
+ </div>
 </section>
 
 <!-- 3. 데이터 -->
 <section class="slide">
-  <span class="chip">데이터</span>
-  <h1>사진은 공개 데이터에서 가져오고, 질문과 정답은 직접 만들었습니다</h1>
-  <div class="row f1">
-    <div class="card f1">
-      <img class="ph" src="img/aihub_sample.jpg" alt="AI Hub 블랙박스 사진" style="margin-bottom:20px">
-      <h2>AI Hub 신호등·도로표지판 영상</h2>
-      <p class="mid">차에서 찍은 수도권 도로 사진. “빨간불 켜짐”, “제한속도 50” 같은 <b>라벨</b>이 붙어 있습니다.</p>
-    </div>
-    <div class="card f1">
-      <img class="ph" src="img/mapi_sample.jpg" alt="Mapillary 서울 거리 사진" style="margin-bottom:20px">
-      <h2>Mapillary 서울 거리 사진 264장</h2>
-      <p class="mid">주차금지, 좌회전 금지 같은 <b>표지판</b> 사진. 누구나 쓸 수 있는 공개 사진입니다.</p>
-    </div>
-    <div class="col f1">
-      <div class="card w"><p class="mid">하지만 <b>“지금 가도 되나요?”</b> 같은 질문과 정답이 붙은 데이터는 없었습니다.</p></div>
-      <div class="card"><p class="mid">그래서 라벨에 교통 규칙을 적용해 <b class="sky">질문·정답 4,461개</b>를 만들었습니다.</p><p class="sm" style="margin-top:12px">학습 3,168 · 검증 578 · 시험 715</p></div>
-      <div class="card w"><p class="sm">신호등이 잘리거나 색이 안 보이는 사진은 뺐고, 거의 똑같은 연속 사진은 걸렀습니다. 시험 문제는 학습에 쓰지 않은 주행 구간에서만 뽑았습니다.</p></div>
-    </div>
+ <div class="cam">
+  <p class="k" style="left:120px;top:110px" data-a="up">데이터</p>
+  <p class="h" style="left:120px;top:160px" data-a="words" data-t=".1">질문과 정답은 <span class="sky">직접</span> 만들었다</p>
+  <div class="strip" style="left:120px;top:350px;height:300px;display:flex;gap:22px" data-a="drift">
+   <div class="ph" style="position:relative;width:533px;height:300px;flex:none" data-a="slide" data-t=".5"><img src="img/aihub_sample.jpg" alt=""></div>
+   <div class="ph" style="position:relative;width:533px;height:300px;flex:none" data-a="slide" data-t=".62"><img src="img/mapi_sample.jpg" alt=""></div>
+   <div class="ph" style="position:relative;width:533px;height:300px;flex:none" data-a="slide" data-t=".71"><img src="img/ex_yellow.jpg" alt=""></div>
+   <div class="ph" style="position:relative;width:533px;height:300px;flex:none" data-a="slide" data-t=".86"><img src="film/height.jpg" alt=""></div>
+   <div class="ph" style="position:relative;width:533px;height:300px;flex:none" data-a="slide" data-t=".93"><img src="film/limit.jpg" alt=""></div>
   </div>
-  <div class="foot"><span class="src">출처: 한국지능정보사회진흥원(NIA) AI Hub · Mapillary (CC BY-SA)</span><span class="pg"></span></div>
+  <p class="line" style="left:120px;top:680px" data-a="up" data-t="1.4">사진과 라벨(“빨간불”, “제한속도 50”)은 <b>공개 데이터</b>에 있지만, 질문과 정답은 없었습니다.</p>
+  <p class="giant sky" style="left:108px;top:790px;font-size:200px" data-a="up" data-t="1.9"><span data-a="count" data-to="4461" data-t="1.9" data-d="1.8">4,461</span></p>
+  <div style="left:720px;top:812px" data-a="up" data-t="2.4">
+   <p style="font-size:52px;font-weight:900">질문 · 정답 쌍</p>
+   <p class="line" style="font-size:30px;margin-top:10px">학습 3,168 · 검증 578 · 시험 715 · 흐리거나 겹치는 사진은 걸러 냄</p>
+  </div>
+  <p class="src" style="left:120px;top:1030px" data-a="fade" data-t="2.8">출처: 한국지능정보사회진흥원(NIA) AI Hub 신호등·도로표지판 영상 · Mapillary 서울 거리 사진 264장 (CC BY-SA)</p>
+ </div>
 </section>
 
 <!-- 4. 규칙 -->
 <section class="slide">
-  <span class="chip">규칙</span>
-  <h1>사진의 라벨에 교통 규칙을 적용해 정답을 정했습니다</h1>
-  <table class="rule">
-    <tr><th>사진 속 상황</th><th>질문</th><th>정답</th></tr>
-    <tr><td><span class="ico"><span class="tl"><i class="r"></i><i></i><i class="a">←</i><i></i></span></span>빨간불</td><td>지금 직진해도 되나요?</td><td><b class="ng">불가</b> — 정지선 앞에서 멈춤</td></tr>
-    <tr><td><span class="ico"><span class="tl"><i></i><i></i><i class="a on">←</i><i class="g"></i></span></span>초록불 + 좌회전 화살표</td><td>지금 좌회전해도 되나요?*</td><td><b class="ok">가능</b> — 화살표 신호가 켜짐</td></tr>
-    <tr><td><span class="ico"><span class="tl"><i></i><i></i><i class="a">←</i><i class="g"></i></span></span>초록불, 화살표 없음</td><td>지금 좌회전해도 되나요?*</td><td><b class="ng">불가</b> — 화살표 신호가 없음</td></tr>
-    <tr><td><span class="ico"><span class="tl"><i class="r"></i><i></i><i class="a">←</i><i></i></span></span>빨간불</td><td>우회전하려면 어떻게 하나요?</td><td><b class="sky">일시정지</b> 후 보행자가 없으면 가능</td></tr>
-    <tr><td><span class="ico"><span class="sign">60</span></span>제한속도 60</td><td>시속 70km인데 줄여야 하나요?</td><td><b class="ng">예</b> — 10km/h 초과</td></tr>
-    <tr><td><span class="ico"><span class="sign" style="font-size:20px">3.5m</span></span>높이제한 3.5m</td><td>높이 3.9m 화물차가 지나가도 되나요?</td><td><b class="ng">불가</b> — 제한보다 높음</td></tr>
-  </table>
-  <p class="mid" style="margin-top:20px">정답은 항상 <b>“판정 + 이유”</b> 한 문장입니다. 예) <span class="sky">불가합니다. 차량 신호가 적색이므로 정지선 앞에서 정지해야 합니다.</span></p>
-  <div class="foot"><span>* 비보호 표지가 없는 교차로라고 질문에 적었습니다 · 숫자는 예시</span><span class="pg"></span></div>
+ <div class="cam">
+  <p class="k" style="left:120px;top:110px" data-a="up">규칙</p>
+  <p class="h" style="left:120px;top:160px" data-a="words" data-t=".1">라벨 + 규칙 = <span class="sky">정답</span></p>
+  <div class="roll" style="left:120px;top:380px;width:1680px" data-a="roll" data-t="2.2">
+   <div class="hd lb" data-a="up" data-t=".7"><span>사진 속 라벨</span><span>질문</span><span></span><span>정답</span></div>
+   <div class="win" data-a="up" data-t=".9"><div class="rows">
+    <div class="row"><span class="lab">빨간불</span><span class="qq">직진해도 되나요?</span><svg class="arw" viewBox="0 0 64 28"><path d="M2 14h56M48 5l10 9-10 9"/></svg><span class="ans2">불가</span></div>
+    <div class="row"><span class="lab">초록불 + 좌회전 화살표</span><span class="qq">좌회전할 수 있나요?</span><svg class="arw" viewBox="0 0 64 28"><path d="M2 14h56M48 5l10 9-10 9"/></svg><span class="ans2 sky">가능</span></div>
+    <div class="row"><span class="lab">초록불, 화살표 없음</span><span class="qq">좌회전할 수 있나요?</span><svg class="arw" viewBox="0 0 64 28"><path d="M2 14h56M48 5l10 9-10 9"/></svg><span class="ans2">불가</span></div>
+    <div class="row"><span class="lab">제한속도 60</span><span class="qq">시속 70km면?</span><svg class="arw" viewBox="0 0 64 28"><path d="M2 14h56M48 5l10 9-10 9"/></svg><span class="ans2">줄여야 함</span></div>
+    <div class="row"><span class="lab">높이제한 3.5m</span><span class="qq">높이 3.9m 화물차는?</span><svg class="arw" viewBox="0 0 64 28"><path d="M2 14h56M48 5l10 9-10 9"/></svg><span class="ans2">불가</span></div>
+   </div></div>
+  </div>
+  <div class="rollfoot" style="left:120px;top:690px">
+   <p class="lb" data-a="up" data-t="1.3">답은 항상 판정 + 이유, 한 문장</p>
+   <p style="font-size:44px;font-weight:900;line-height:1.4;margin-top:14px;width:1600px" data-a="words" data-t="1.45"><span class="sky">불가합니다.</span> 차량 신호가 적색이므로 정지선 앞에서 정지해야 합니다.</p>
+   <p class="src" style="margin-top:40px;font-size:22px" data-a="fade" data-t="2">좌회전 질문에는 “비보호 표지가 없는 교차로입니다”라고 적었습니다 · 숫자는 예시</p>
+  </div>
+ </div>
 </section>
 
 <!-- 5. 모델 -->
 <section class="slide">
-  <span class="chip">모델</span>
-  <h1>노트북으로 학습할 수 있는 작은 공개 모델을 골랐습니다</h1>
-  <p class="big" style="margin-bottom:30px"><b>Qwen2.5-VL 3B</b> — 사진과 질문을 같이 받아 글로 답하는 공개 AI 모델입니다. 맥북 한 대로 학습해야 해서, 압축(4bit)해 2.9GB로 줄인 모델을 썼습니다.</p>
-  <div class="flow" style="margin-bottom:34px">
-    <div class="box" style="width:250px"><div class="t">사진 + 질문</div><div class="d">“지금 좌회전해도<br>되나요?”</div></div>
-    <i class="ar"></i>
-    <div class="box hl f1"><div class="t">눈 · 이미지 인코더</div><div class="d">사진을 작은 조각으로 나눠 읽습니다</div><div><span class="tag v3">v3에서 뒤쪽 8층 학습</span></div></div>
-    <i class="ar"></i>
-    <div class="box hl f1"><div class="t">머리 · 언어 모델</div><div class="d">본 것과 질문을 합쳐 답을 씁니다</div><div><span class="tag v12">v1부터 학습</span> <span class="tag v3">v3도 학습</span></div></div>
-    <i class="ar"></i>
-    <div class="box" style="width:330px"><div class="t">답</div><div class="d">“불가합니다. 좌회전 화살표가 없어…”</div></div>
+ <div class="cam">
+  <p class="k" style="left:120px;top:110px" data-a="up">모델</p>
+  <p class="h" style="left:120px;top:160px" data-a="words" data-t=".1">처음에는 <span class="sky">언어 모델</span>만 학습</p>
+  <div class="ph" style="left:120px;top:420px;width:320px;height:180px" data-a="wipe" data-t=".6"><img src="img/model_in.jpg" alt=""></div>
+  <p class="lb" style="left:120px;top:620px" data-a="fade" data-t=".9">사진 + 질문</p>
+  <svg class="arw" style="left:470px;top:496px" viewBox="0 0 64 28" data-a="grow" data-t="1.0"><path d="M2 14h56M48 5l10 9-10 9"/></svg>
+  <p style="left:570px;top:370px;font-size:72px;font-weight:900;line-height:1" data-a="up" data-t="1.1">비전 인코더</p>
+  <p class="lb" style="left:570px;top:462px" data-a="fade" data-t="1.3">사진을 읽는 부분</p>
+  <div class="eye" style="left:570px;top:520px" data-a="bars" data-t="1.3"></div>
+  <p class="lb" style="left:570px;top:620px" data-a="fade" data-t="1.7">32층 · v1·v2에서는 고정</p>
+  <svg class="arw" style="left:1140px;top:496px" viewBox="0 0 64 28" data-a="grow" data-t="1.8"><path d="M2 14h56M48 5l10 9-10 9"/></svg>
+  <p style="left:1240px;top:370px;font-size:72px;font-weight:900;line-height:1" class="sky" data-a="up" data-t="1.9">언어 모델</p>
+  <p class="lb" style="left:1240px;top:462px" data-a="fade" data-t="2.1">읽은 내용과 질문으로 답을 쓰는 부분</p>
+  <p style="left:1240px;top:530px;font-size:44px;font-weight:900" data-a="up" data-t="2.4"><span class="sky">+ LoRA</span></p>
+  <p class="lb" style="left:1240px;top:592px;width:560px;line-height:1.45" data-a="fade" data-t="2.6">원래 가중치는 그대로 두고,<br>새로 붙인 작은 행렬만 학습</p>
+  <div style="left:120px;top:760px;width:1680px;border-top:2px solid var(--ink);padding-top:28px" data-a="up" data-t="2.9">
+   <p class="line"><b>Qwen2.5-VL 3B</b> · 4bit로 줄여 2.9GB · 맥북 한 대로 학습</p>
+   <p class="line">학습 도구가 기본으로 비전 인코더를 고정해 두기 때문에 <b>v1·v2는 언어 모델만</b> 학습했습니다.</p>
+   <p class="line">채점은 답에서 <b>처음 나온 판정</b>(가능·불가 등)만 봅니다.</p>
   </div>
-  <div class="row">
-    <div class="card f1"><h2>어떻게 학습했나</h2><p class="mid">모델 전체를 다시 가르치면 메모리가 모자랍니다. 그래서 원래 모델은 그대로 두고, <b>작은 부품(LoRA)</b>을 붙여 그 부분만 학습했습니다. 전체의 <b class="sky">1%도 안 되는</b> 부분만 학습합니다.</p></div>
-    <div class="card f1 w"><h2>어떻게 채점했나</h2><p class="mid">답에서 <b>처음 나온 판정</b>(가능/불가 등)이 정답과 같을 때만 맞은 것으로 셌습니다. 말만 그럴듯한 답은 틀린 것으로 처리됩니다.</p></div>
-  </div>
-  <div class="foot"><span>Qwen2.5-VL-3B-Instruct (Alibaba) · MLX로 맥북에서 학습</span><span class="pg"></span></div>
+ </div>
 </section>
 
 <!-- 6. v1 -->
 <section class="slide">
-  <div class="steps"><span class="now">v1</span><i class="ar"></i><span>v2</span><i class="ar"></i><span>v3</span><i class="ar"></i><span>화살표 판별기</span></div>
-  <h1>v1 — 일단 학습해 보니 정답률이 크게 올랐습니다</h1>
-  <div class="vgrid">
-    <div class="card"><span class="lbl g">한 일</span><p class="mid">AI Hub 샘플 사진과 Mapillary 표지판으로 질문 <b>1,027개</b>를 만들어 학습했습니다.</p></div>
-    <div class="card res"><span class="lbl">결과 (시험 715문제)</span><p class="num">46 → <span class="sky">76<small>%</small></span></p><p class="mid" style="margin-top:22px">기존 AI가 “된다” 쪽으로 치우쳐 답하던 버릇이 줄고, 규칙대로 답하기 시작했습니다.</p></div>
-    <div class="card prob"><span class="lbl ng">남은 문제</span><p class="mid">학습 문제 중 빨간불 문제가 <b>21개</b>뿐이었습니다. 빨간불·제한속도 같은 상황을 충분히 보지 못했습니다.</p><p class="next">→ v2: 데이터를 더 모으자</p></div>
+ <div class="cam">
+  <div class="ver" style="left:120px;top:96px">
+   <p class="n" data-a="up">v1</p>
+   <div data-a="up" data-t=".2"><p class="t">첫 학습</p><p class="d">질문 1,027개 · 언어 모델만 학습</p></div>
   </div>
-  <div class="foot"><span>LoRA는 언어 모델(머리)에만 붙였습니다</span><span class="pg"></span></div>
+  <div class="ph" style="left:120px;top:300px;width:960px;height:540px" data-a="wipe" data-t=".3">
+   <img src="img/demo_v1.jpg" alt="빨간불이 켜진 교차로">
+   <svg class="ring" style="left:83.1%;top:43.2%" width="1" height="1"><circle cx="0" cy="0" r="40" data-a="draw" data-t="1.3"/></svg>
+  </div>
+  <div class="qa" style="left:1160px;top:300px;width:660px">
+   <p class="lb" data-a="up" data-t=".7">질문</p>
+   <p class="q" data-a="words" data-t=".8">앞쪽 신호등에 무슨 불이 켜져 있나요?</p>
+   <div class="ans old" data-a="up" data-t="1.7"><p class="lb">기존 AI</p><p class="tx"><span class="st" data-a="strike" data-t="2.5">“앞쪽 신호등에는 녹색 불이 켜져 있습니다.”</span><svg class="ic x" viewBox="0 0 24 24" data-a="pop" data-t="2.4"><path d="M6 6l12 12M18 6L6 18"/></svg></p></div>
+   <div class="ans new" data-a="up" data-t="3.1"><p class="lb">v1</p><p class="tx">“적색 신호입니다.”<svg class="ic o" viewBox="0 0 24 24" data-a="pop" data-t="3.7"><path d="M4.5 12.5l5 5L19.5 7"/></svg></p></div>
+   <p class="note" data-a="fade" data-t="3.9">평가 때 저장된 실제 답 · 사진: NIA AI Hub</p>
+  </div>
+  <div class="band" style="left:120px;top:900px;width:1680px" data-a="up" data-t="4.3">
+   <p class="big">정답률 46 → <span class="sky"><span data-a="count" data-to="76" data-t="4.4">76</span><small>%</small></span></p>
+   <p class="rest">남은 문제 — 빨간불 학습 문제가 <b>21개</b>뿐</p>
+  </div>
+ </div>
 </section>
 
 <!-- 7. v2 -->
 <section class="slide">
-  <div class="steps"><span class="done">v1</span><i class="ar"></i><span class="now">v2</span><i class="ar"></i><span>v3</span><i class="ar"></i><span>화살표 판별기</span></div>
-  <h1>v2 — 데이터를 세 배로 늘렸지만, 좌회전 화살표는 하나도 못 봤습니다</h1>
-  <div class="vgrid">
-    <div class="card"><span class="lbl g">한 일</span><p class="mid">AI Hub 데이터를 더 받아 학습 문제를 <b>3,168개</b>로 늘리고, 문제 종류별 개수를 맞췄습니다.</p></div>
-    <div class="card res"><span class="lbl">결과</span><p class="num">76 → <span class="sky">77<small>%</small></span></p><p class="mid" style="margin-top:22px">직진 판단은 81% → 90%로 좋아졌습니다.</p></div>
-    <div class="card prob"><span class="lbl ng">남은 문제</span><p class="mid">좌회전 화살표가 켜진 신호 <b>29문제 중 0개</b>. 화살표를 아예 못 봤습니다.</p>
-      <img src="img/arrow_yes.jpg" alt="화살표 켜진 신호등" style="width:100%;border-radius:12px;margin:14px 0 4px"><p class="sm">↑ 화살표가 켜진 신호등 (실제 크기는 폭 수십 픽셀)</p>
-      <p class="mid" style="margin-top:12px">신호등만 크게 잘라 물어봐도 0/25. 원인은 <b>머리만 학습하고 눈은 그대로</b>였기 때문이었습니다.</p>
-      <p class="next">→ v3: 눈도 학습시키자</p></div>
+ <div class="cam">
+  <div class="ver" style="left:120px;top:96px">
+   <p class="n" data-a="up">v2</p>
+   <div data-a="up" data-t=".2"><p class="t">데이터 3배</p><p class="d">질문 1,027 → 3,168개 · 종류별 개수를 맞춤</p></div>
   </div>
-  <div class="foot"><span class="src">사진: NIA AI Hub</span><span class="pg"></span></div>
+  <div class="qa" style="left:120px;top:300px;width:700px">
+   <p class="lb" data-a="up" data-t=".5">질문</p>
+   <p class="q" data-a="words" data-t=".6">이 신호에서 바로 직진해도 될까요?</p>
+   <div class="ans old" data-a="up" data-t="1.6"><p class="lb">v1</p><p class="tx"><span class="st" data-a="strike" data-t="2.4">“가능합니다. 차량 신호가 녹색이므로 주변을 살피며 직진할 수 있습니다.”</span><svg class="ic x" viewBox="0 0 24 24" data-a="pop" data-t="2.3"><path d="M6 6l12 12M18 6L6 18"/></svg></p></div>
+   <div class="ans new" data-a="up" data-t="3.0"><p class="lb">v2</p><p class="tx">“불가합니다. 차량 신호가 적색이므로 정지선 앞에서 정지해야 합니다.”<svg class="ic o" viewBox="0 0 24 24" data-a="pop" data-t="3.6"><path d="M4.5 12.5l5 5L19.5 7"/></svg></p></div>
+  </div>
+  <div class="ph" style="left:900px;top:300px;width:1020px;height:574px" data-a="wipe" data-t=".25">
+   <img src="img/demo_v2b.jpg" alt="횡단보도 앞, 빨간불">
+   <svg class="ring" style="left:59.9%;top:17.1%" width="1" height="1"><circle cx="0" cy="0" r="44" data-a="draw" data-t="1.2"/></svg>
+  </div>
+  <p class="src" style="left:900px;top:890px" data-a="fade" data-t="1.4">평가 때 저장된 실제 답 · 사진: NIA AI Hub</p>
+  <div class="band" style="left:120px;top:950px;width:1680px;padding-top:22px" data-a="up" data-t="4.2">
+   <p class="big" style="font-size:52px">직진 판단 81 → <span class="sky"><span data-a="count" data-to="90" data-t="4.3">90</span><small>%</small></span></p>
+   <p class="rest" style="font-size:36px">그런데 좌회전 화살표는 <b class="red" data-vt="zero" style="display:inline-block;color:var(--red)">0 / 29</b></p>
+  </div>
+ </div>
 </section>
 
-<!-- 8. v3 -->
+<!-- 8. 0 / 29 -->
 <section class="slide">
-  <div class="steps"><span class="done">v1</span><i class="ar"></i><span class="done">v2</span><i class="ar"></i><span class="now">v3</span><i class="ar"></i><span>화살표 판별기</span></div>
-  <h1>v3 — 화살표 문제를 더 넣고, 눈도 함께 학습했습니다</h1>
-  <div class="vgrid">
-    <div class="card"><span class="lbl g">한 일</span><p class="mid">화살표 문제 <b>412개</b>를 한 번 더 넣고, 눈(이미지 인코더)의 <b>뒤쪽 8층</b>에도 LoRA를 붙였습니다.</p>
-      <p style="margin-top:18px;font-size:26px;line-height:1.5;color:var(--sub)"><b style="color:var(--ink)">왜 8층만?</b> 눈 전체를 학습하는 설정은 메모리가 넘쳐 학습이 강제로 꺼졌습니다. 뒤쪽 8층만 학습하니 메모리 12GB 안에서 안정적으로 돌았습니다.</p></div>
-    <div class="card res"><span class="lbl">결과</span><p class="num">77 → <span class="sky">78<small>%</small></span></p><p class="mid" style="margin-top:22px">화살표 신호 문제는 <b>0개 → 10개</b> (29문제 중)로 처음 맞히기 시작했습니다.</p></div>
-    <div class="card prob"><span class="lbl ng">남은 문제</span><p class="mid">여전히 화살표 셋 중 둘은 놓쳤습니다. 좌회전은 화살표가 없어도 초록불이면 “가능”이라고 찍는 경우가 많았습니다 (21문제 중 17번).</p><p class="next">→ 화살표는 따로 보는 판별기에 맡기자</p></div>
+ <div class="cam">
+  <p class="giant red" data-vt="zero" style="left:110px;top:150px;font-size:300px" data-a="up">0 / 29</p>
+  <p style="left:120px;top:450px;font-size:44px;font-weight:900;line-height:1.35" data-a="up" data-t=".5">좌회전 화살표가 켜진 29문제,<br>v2는 하나도 못 맞혔습니다</p>
+  <p class="line" style="left:120px;top:610px" data-a="up" data-t="1.0">신호등만 잘라서 보여 줘도 <b class="red" style="color:var(--red)">0 / 25</b></p>
+  <div style="left:1080px;top:160px" data-a="wipe" data-t=".8">
+   <img class="zoom" src="img/v3_lamp.png" alt="좌회전 화살표가 켜진 신호등 확대" style="width:720px;height:351px">
   </div>
-  <div class="foot"><span>학습 약 2시간 45분 (맥북, 3,580회 반복)</span><span class="pg"></span></div>
+  <p class="lb" style="left:1080px;top:536px;width:720px" data-a="fade" data-t="1.4">실제 신호등 확대 · 원본 사진에서 폭 29픽셀<br>왼쪽 칸에 켜진 것이 좌회전 화살표</p>
+  <p class="src" style="left:1080px;top:620px" data-a="fade" data-t="1.6">사진: NIA AI Hub</p>
+  <div style="left:120px;top:760px;width:1680px;border-top:2px solid var(--ink);padding-top:34px;display:flex;align-items:center;gap:60px" data-a="up" data-t="1.8">
+   <div class="eye" data-vt="eye"></div>
+   <p style="font-size:44px;font-weight:900;line-height:1.35">원인: <span class="sky">비전 인코더</span>가 화살표 모양을 구분하지 못함<br><span style="font-size:34px;font-weight:600;color:var(--gray)">v1·v2에서는 이 부분을 한 번도 학습하지 않았습니다</span></p>
+  </div>
+ </div>
 </section>
 
-<!-- 9. 화살표 판별기 -->
+<!-- 9. v3 -->
 <section class="slide">
-  <div class="steps"><span class="done">v1</span><i class="ar"></i><span class="done">v2</span><i class="ar"></i><span class="done">v3</span><i class="ar"></i><span class="now">화살표 판별기</span></div>
-  <h1>마지막 — 작은 화살표는 전용 판별기가 보게 했습니다</h1>
-  <div class="flow" style="margin-bottom:30px">
-    <div class="box" style="width:220px"><div class="t">사진</div></div>
-    <i class="ar"></i>
-    <div class="box f1"><div class="t">① 신호등 찾기</div><div class="d">YOLO를 한국 신호등으로 추가 학습</div></div>
-    <i class="ar"></i>
-    <div class="box f1"><div class="t">② 신호등만 잘라내기</div><div class="d"><img src="film/lamp_arrow.png" alt="" style="height:60px;border-radius:8px;margin-top:6px"></div></div>
-    <i class="ar"></i>
-    <div class="box hl f1"><div class="t">③ 화살표 판별</div><div class="d">신호등 사진 2,499장으로 학습한 작은 CNN</div></div>
+ <div class="cam">
+  <div class="ver" style="left:120px;top:96px">
+   <p class="n" data-a="up">v3</p>
+   <div data-a="up" data-t=".2"><p class="t">비전 인코더도 학습</p><p class="d">화살표 문제 412개 추가</p></div>
   </div>
-  <p class="big" style="margin-bottom:30px">신호 색과 나머지 판단은 v3 모델이 하고, <b>화살표가 있는지만</b> 판별기의 답을 씁니다.</p>
-  <div class="row">
-    <div class="card w f1"><span class="lbl">좌회전 판단 (69문제)</span><p class="num" style="margin-top:8px">71 → <span class="sky">96<small>%</small></span></p><p class="sm" style="margin-top:14px">신호등 위치를 라벨로 알려 줬을 때</p></div>
-    <div class="card w f1"><span class="lbl">사진만 주고 위치도 직접 찾게 하면</span><p class="num" style="margin-top:8px">71 → <span class="sky">88<small>%</small></span></p><p class="sm" style="margin-top:14px">YOLO가 신호등을 찾는 실제 상황</p></div>
-    <div class="card w f1"><span class="lbl">화살표를 찾아낸 비율</span><p class="num" style="margin-top:8px"><span class="sky">82<small>%</small></span></p><p class="sm" style="margin-top:14px">판별기를 3번 학습한 평균 (v3 모델 혼자서는 38%)</p></div>
+  <div style="left:1160px;top:96px">
+   <div class="eye lit" data-vt="eye" data-a="lit" data-t=".5"></div>
+   <p class="lb" style="margin-top:16px;font-size:24px;line-height:1.45;width:660px" data-a="fade" data-t="1.4">비전 인코더 32층을 다 학습하면 메모리 부족으로 꺼짐<br>→ <b class="ink">뒤쪽 8층에만 LoRA</b> (메모리 최대 12GB)</p>
   </div>
-  <div class="foot"><span>화살표 판별기(CNN)는 VLM 없이 CPU에서 돕니다</span><span class="pg"></span></div>
+  <div class="ph" style="left:120px;top:330px;width:960px;height:540px" data-a="wipe" data-t=".4">
+   <img src="img/demo_v3.jpg" alt="좌회전 화살표가 켜진 교차로">
+   <svg class="ring" style="left:17%;top:35.3%" width="1" height="1"><circle cx="0" cy="0" r="34" data-a="draw" data-t="1.3"/></svg>
+  </div>
+  <div class="qa" style="left:1160px;top:330px;width:660px">
+   <p class="lb" data-a="up" data-t=".8">질문 · 비보호 표지가 없는 교차로</p>
+   <p class="q" data-a="words" data-t=".9">지금 좌회전할 수 있나요?</p>
+   <div class="ans old" data-a="up" data-t="1.7"><p class="lb">v2</p><p class="tx"><span class="st" data-a="strike" data-t="2.5">“불가합니다. 녹색 신호지만 좌회전 화살표가 없어 좌회전할 수 없습니다.”</span><svg class="ic x" viewBox="0 0 24 24" data-a="pop" data-t="2.4"><path d="M6 6l12 12M18 6L6 18"/></svg></p></div>
+   <div class="ans new" data-a="up" data-t="3.1"><p class="lb">v3</p><p class="tx">“가능합니다. 좌회전 화살표 신호가 켜져 있으므로 좌회전 차로에서 좌회전할 수 있습니다.”<svg class="ic o" viewBox="0 0 24 24" data-a="pop" data-t="3.7"><path d="M4.5 12.5l5 5L19.5 7"/></svg></p></div>
+  </div>
+  <p class="src" style="left:120px;top:885px" data-a="fade" data-t="1.5">평가 때 저장된 실제 답 · 사진: NIA AI Hub</p>
+  <div class="band" style="left:120px;top:950px;width:1680px;padding-top:22px" data-a="up" data-t="4.2">
+   <p class="big" style="font-size:52px">화살표 0 → <span class="sky"><span data-a="count" data-to="10" data-t="4.3">10</span></span> <small class="gray" style="font-size:30px">/ 29</small></p>
+   <p class="rest" style="font-size:32px">남은 문제 — 화살표가 없어도 “가능”이라고 답한 경우 <b>17 / 21</b></p>
+  </div>
+ </div>
 </section>
 
-<!-- 10. 결과 -->
+<!-- 10. 화살표 판별기 -->
 <section class="slide">
-  <span class="chip">결과</span>
-  <h1>정답률은 46%에서 78%로, 좌회전 판단은 96%까지 올랐습니다</h1>
-  <div class="row">
-    <div class="card w f1"><h2>전체 정답률 (시험 715문제)</h2>
-      <div class="bars" style="margin-top:26px">
-        <div class="bar"><span class="k">기존 AI</span><span class="tr"><span class="fl" style="width:46.4%"></span></span><span class="v">46.4%</span></div>
-        <div class="bar"><span class="k">v1</span><span class="tr"><span class="fl" style="width:76.2%"></span></span><span class="v">76.2%</span></div>
-        <div class="bar"><span class="k">v2</span><span class="tr"><span class="fl" style="width:76.9%"></span></span><span class="v">76.9%</span></div>
-        <div class="bar"><span class="k">v3</span><span class="tr"><span class="fl hi" style="width:78.2%"></span></span><span class="v sky">78.2%</span></div>
-      </div>
-      <p class="sm" style="margin-top:26px">학습에 쓴 주행 장면과 겹치지 않는 565문제만 보면 44.2% → 82.1%</p>
-    </div>
-    <div class="card w f1"><h2>좌회전 판단 (69문제)</h2>
-      <div class="bars" style="margin-top:26px">
-        <div class="bar"><span class="k">기존 AI</span><span class="tr"><span class="fl" style="width:38%"></span></span><span class="v">38%</span></div>
-        <div class="bar"><span class="k">v2</span><span class="tr"><span class="fl" style="width:58%"></span></span><span class="v">58%</span></div>
-        <div class="bar"><span class="k">v3</span><span class="tr"><span class="fl" style="width:71%"></span></span><span class="v">71%</span></div>
-        <div class="bar"><span class="k">+판별기</span><span class="tr"><span class="fl hi" style="width:96%"></span></span><span class="v sky">96%</span></div>
-      </div>
-      <p class="sm" style="margin-top:26px">v2의 58%는 화살표를 보지 않고 늘 “불가”라고 답한 결과입니다. 판별기는 신호등 위치를 직접 찾으면 88%.</p>
-    </div>
+ <div class="cam">
+  <p class="k" style="left:120px;top:110px" data-a="up">화살표 판별기</p>
+  <p class="h" style="left:120px;top:160px" data-a="words" data-t=".1">좌회전 화살표만 <span class="sky">따로</span> 판단</p>
+  <div class="ph" style="left:120px;top:350px;width:720px;height:405px" data-a="wipe" data-t=".5">
+   <img src="img/hy_scene.jpg" alt="좌회전 화살표가 켜진 교차로">
+   <div style="position:absolute;left:72.27%;top:9.03%;width:7.55%;height:4.72%;outline:4px solid var(--sky);outline-offset:3px" data-a="pop" data-t="1.4"></div>
   </div>
+  <p class="lb" style="left:120px;top:775px" data-a="fade" data-t="1.5"><b class="ink">① 신호등 찾기</b> · YOLO</p>
+  <svg class="arw" style="left:880px;top:540px" viewBox="0 0 64 28" data-a="grow" data-t="1.8"><path d="M2 14h56M48 5l10 9-10 9"/></svg>
+  <div style="left:990px;top:470px" data-a="wipe" data-t="2.0"><img class="zoom" src="img/hy_crop.png" alt="잘라 낸 신호등" style="width:400px;height:140px"></div>
+  <p class="lb" style="left:990px;top:775px" data-a="fade" data-t="2.2"><b class="ink">② 신호등만 잘라내기</b></p>
+  <svg class="arw" style="left:1430px;top:540px" viewBox="0 0 64 28" data-a="grow" data-t="2.5"><path d="M2 14h56M48 5l10 9-10 9"/></svg>
+  <div style="left:1530px;top:440px" data-a="up" data-t="2.7">
+   <p style="font-size:68px;font-weight:900;line-height:1" class="sky">화살표</p>
+   <p style="font-size:40px;font-weight:900;margin-top:14px">확률 <span data-a="count" data-to="0.92" data-dec="2" data-t="2.8">0.92</span></p>
+  </div>
+  <p class="lb" style="left:1530px;top:775px;width:330px" data-a="fade" data-t="2.9"><b class="ink">③ 작은 CNN</b> · 신호등 사진 2,499장으로 학습</p>
+  <div class="band" style="left:120px;top:880px;width:1680px" data-a="up" data-t="3.5">
+   <p class="big">좌회전 판단 71 → <span class="sky"><span data-a="count" data-to="96" data-t="3.6">96</span><small>%</small></span></p>
+   <p class="rest">96%는 라벨의 신호등 위치를 쓴 값<br>YOLO가 신호등을 직접 찾으면 <b>88%</b> · 신호 색 등 나머지는 v3가 판단</p>
+  </div>
+  <p class="src" style="left:120px;top:1040px" data-a="fade" data-t="3.8">사진: NIA AI Hub · 확률은 이 사진에 실제로 돌린 값</p>
+ </div>
 </section>
 
-<!-- 11. 시연 1: 판단 릴 -->
+<!-- 11. 결과 -->
 <section class="slide">
-  <span class="chip">시연 ①</span>
-  <h1>시험 사진 16장에 두 모델의 실제 답을 붙였습니다</h1>
-  <div class="vidwrap">
-    <video src="video/reel.mp4" poster="video/reel.jpg" data-rate="1.5" muted playsinline preload="auto"></video>
-    <div class="cap f1">
-      <div class="card w"><p class="sm">기존 AI</p><p class="num">8<small> / 16</small></p></div>
-      <div class="card"><p class="sm">v3</p><p class="num sky">14<small> / 16</small></p></div>
-      <p class="sm">결과를 보고 고르지 않고, 시험 사진 중 같은 간격으로 16장을 뽑았습니다. v3가 틀린 2장은 화살표가 없는데 있다고 한 경우입니다.</p>
-    </div>
+ <div class="cam">
+  <p class="k" style="left:120px;top:110px" data-a="up">결과</p>
+  <p class="h" style="left:120px;top:160px" data-a="words" data-t=".1">정답률 <span class="sky">78%</span>, 좌회전 <span class="sky">96%</span></p>
+  <div class="chart" style="left:120px;top:370px;width:780px">
+   <h3 data-a="up" data-t=".5">전체 정답률 · 시험 715문제</h3>
+   <div class="bar"><span class="nm" data-a="fade" data-t=".7">기존 AI</span><span class="tr"><span class="fl" style="width:46.4%" data-a="grow" data-t=".8"></span></span><span class="v" data-a="fade" data-t="1.1">46.4%</span></div>
+   <div class="bar"><span class="nm" data-a="fade" data-t=".78">v1</span><span class="tr"><span class="fl" style="width:76.2%" data-a="grow" data-t=".95"></span></span><span class="v" data-a="fade" data-t="1.3">76.2%</span></div>
+   <div class="bar"><span class="nm" data-a="fade" data-t=".85">v2</span><span class="tr"><span class="fl" style="width:76.9%" data-a="grow" data-t="1.05"></span></span><span class="v" data-a="fade" data-t="1.45">76.9%</span></div>
+   <div class="bar hi"><span class="nm" data-a="fade" data-t=".95">v3</span><span class="tr"><span class="fl" style="width:78.2%" data-a="grow" data-t="1.2"></span></span><span class="v" data-a="fade" data-t="1.65">78.2%</span></div>
+   <p class="line" style="font-size:28px;margin-top:22px" data-a="fade" data-t="2.2">학습 장면과 겹치지 않는 565문제만: 44.2% → <b class="sky">82.1%</b></p>
   </div>
-  <div class="foot"><span class="src">사진: NIA AI Hub · 1.5배속</span><span class="pg"></span></div>
+  <div class="chart" style="left:1020px;top:370px;width:780px">
+   <h3 data-a="up" data-t=".9">좌회전 판단 · 69문제</h3>
+   <div class="bar"><span class="nm" data-a="fade" data-t="1.1">기존 AI</span><span class="tr"><span class="fl" style="width:38%" data-a="grow" data-t="1.25"></span></span><span class="v" data-a="fade" data-t="1.5">38%</span></div>
+   <div class="bar"><span class="nm" data-a="fade" data-t="1.18">v2</span><span class="tr"><span class="fl" style="width:58%" data-a="grow" data-t="1.35"></span></span><span class="v" data-a="fade" data-t="1.65">58%</span></div>
+   <div class="bar"><span class="nm" data-a="fade" data-t="1.25">v3</span><span class="tr"><span class="fl" style="width:71%" data-a="grow" data-t="1.5"></span></span><span class="v" data-a="fade" data-t="1.85">71%</span></div>
+   <div class="bar hi"><span class="nm" data-a="fade" data-t="1.4">+ 판별기</span><span class="tr"><span class="fl" style="width:96%" data-a="grow" data-t="1.7"></span></span><span class="v" data-a="fade" data-t="2.1">96%</span></div>
+   <p class="line" style="font-size:28px;margin-top:22px" data-a="fade" data-t="2.5">v2의 58%는 화살표를 안 보고 늘 “불가”라고 한 결과</p>
+  </div>
+ </div>
 </section>
 
-<!-- 12. 시연 2: 실제 실행 -->
+<!-- 12. 시연 ① -->
 <section class="slide">
-  <span class="chip">시연 ②</span>
-  <h1>실제로 돌려 본 장면 — 화살표 없는 초록불에서 좌회전</h1>
-  <div class="vidwrap">
-    <video src="video/hyb_noarrow.mp4" poster="video/hyb_noarrow.jpg" muted playsinline preload="auto"></video>
-    <div class="cap f1">
-      <div class="ans ng"><span class="who ng">v3 모델만 쓰면 ✗</span>“가능합니다. 좌회전 화살표 신호가 켜져 있으므로…”</div>
-      <div class="ans" style="background:var(--sky2)"><span class="who sky">화살표 판별기</span>화살표일 확률 0.01 → 화살표 없음</div>
-      <div class="ans ok"><span class="who ok">합친 최종 답 ✓</span>“좌회전: 불가합니다.”</div>
-    </div>
+ <div class="cam">
+  <p class="k" style="left:120px;top:110px" data-a="up">시연 ①</p>
+  <p class="h" style="left:120px;top:160px;font-size:76px" data-a="words" data-t=".1">시험 사진 16장, 두 모델의 실제 답</p>
+  <div class="ph" style="left:120px;top:330px;width:1200px;height:675px" data-a="wipe" data-t=".4">
+   <video src="video/reel.mp4" poster="video/reel_poster.jpg" data-rate="1.5" muted playsinline preload="auto" data-a="play" data-t="1.1"></video>
   </div>
-  <div class="foot"><span class="src">사진: NIA AI Hub · 맥북에서 실시간 실행한 화면 녹화</span><span class="pg"></span></div>
+  <div style="left:1400px;top:330px">
+   <p class="lb" data-a="fade" data-t=".9">기존 AI</p>
+   <p class="giant" style="font-size:130px;color:var(--mute);margin-top:6px" data-a="up" data-t="1.0"><span data-a="count" data-to="8" data-t="1.0">8</span><small> / 16</small></p>
+   <p class="lb" style="margin-top:44px;color:var(--skyd)" data-a="fade" data-t="1.3">v3</p>
+   <p class="giant sky" style="font-size:130px;margin-top:6px" data-a="up" data-t="1.4"><span data-a="count" data-to="14" data-t="1.4">14</span><small> / 16</small></p>
+   <p class="lb" style="margin-top:44px;width:400px;font-size:24px;line-height:1.5;font-weight:400" data-a="fade" data-t="1.9">고르지 않고 같은 간격으로 뽑은 16장.<br>v3가 틀린 2장은 화살표가 없는데 있다고 한 경우.</p>
+  </div>
+  <p class="src" style="left:120px;top:1030px" data-a="fade" data-t="1.6">사진: NIA AI Hub · 1.5배속</p>
+ </div>
 </section>
 
-<!-- 13. 문제와 해결 -->
+<!-- 13. 시연 ② -->
 <section class="slide">
-  <span class="chip">문제와 해결</span>
-  <h1>만난 문제 26건을 모두 기록했고, 큰 것은 이 네 가지였습니다</h1>
-  <div class="four" style="grid-template-columns:1fr 1fr;gap:30px;flex:none">
-    <div class="card"><h2>답이 “!!!!!”로만 나옴</h2><p class="mid">압축한 모델에서 숫자가 표현 범위를 넘었습니다.<br><b class="sky">→ 숫자 형식(bf16)을 바꿔 해결</b></p></div>
-    <div class="card"><h2>학습 중 맥북 전체가 멈춤</h2><p class="mid">메모리가 모자라 다른 앱까지 멈췄습니다.<br><b class="sky">→ 메모리 상한, 한 번에 하나씩 실행, 메모리 감시</b></p></div>
-    <div class="card"><h2>채점이 너무 후함</h2><p class="mid">틀린 답도 단어만 맞으면 정답 처리돼 69%로 나왔습니다 (직접 보면 56%).<br><b class="sky">→ 처음 나온 판정만 보는 채점으로 변경</b></p></div>
-    <div class="card"><h2>학습과 시험 장면이 겹침</h2><p class="mid">데이터를 늘리다 시험 150문제가 v1 학습 구간에서 나왔습니다.<br><b class="sky">→ 겹치지 않는 565문제로 따로 채점해 확인</b></p></div>
+ <div class="cam">
+  <p class="k" style="left:120px;top:110px" data-a="up">시연 ②</p>
+  <p class="h" style="left:120px;top:160px;font-size:76px" data-a="words" data-t=".1">화살표 없는 초록불, 좌회전?</p>
+  <div class="ph" style="left:600px;top:330px;width:1200px;height:675px" data-a="wipe" data-t=".4">
+   <video src="video/hyb_noarrow.mp4" poster="video/hyb_noarrow.jpg" muted playsinline preload="auto" data-a="play" data-t="1.1"></video>
   </div>
-  <div class="foot"><span>전체 기록: docs/TROUBLESHOOTING.md</span><span class="pg"></span></div>
+  <div style="left:120px;top:330px;width:420px">
+   <div data-a="up" data-t=".8"><p class="lb">v3 혼자</p><p style="font-size:34px;line-height:1.4;margin-top:8px;color:#7C8DA2"><span class="st" data-a="strike" data-t="1.6">“가능합니다…”</span><svg class="ic x" viewBox="0 0 24 24" data-a="pop" data-t="1.5"><path d="M6 6l12 12M18 6L6 18"/></svg></p></div>
+   <div style="margin-top:50px" data-a="up" data-t="2.0"><p class="lb" style="color:var(--skyd)">화살표 판별기</p><p style="font-size:40px;font-weight:900;margin-top:8px">확률 <span class="sky">0.01</span><br>→ 화살표 없음</p></div>
+   <div style="margin-top:50px" data-a="up" data-t="2.8"><p class="lb">합친 최종 답</p><p style="font-size:40px;font-weight:900;margin-top:8px">“불가합니다.”<svg class="ic o" viewBox="0 0 24 24" data-a="pop" data-t="3.3"><path d="M4.5 12.5l5 5L19.5 7"/></svg></p></div>
+  </div>
+  <p class="src" style="left:600px;top:1030px" data-a="fade" data-t="1.6">맥북에서 실시간으로 실행한 화면 녹화 · 사진: NIA AI Hub</p>
+ </div>
 </section>
 
-<!-- 14. 활용과 공개 -->
+<!-- 14. 문제와 해결 -->
 <section class="slide">
-  <span class="chip">활용 · 한계 · 공개</span>
-  <h1>이유까지 말해 주는 판단 AI로 쓸 수 있습니다</h1>
-  <div class="row">
-    <div class="col f1">
-      <div class="card"><h2>이렇게 쓸 수 있습니다 (제안)</h2><p class="mid">· 운전 연수 보조 — 사진을 보고 왜 안 되는지 설명<br>· 블랙박스 영상 사후 설명<br>· 인터넷 없이 노트북·차 안에서 동작</p></div>
-      <div class="card prob" style="background:#FFF7F7;border-color:#FECACA"><h2>아직 부족한 점</h2><p class="mid">· 멀리 있는 제한속도 숫자를 자주 틀림 (71%)<br>· 연구용입니다. 실제 운전 판단에 쓰면 안 됩니다</p></div>
-    </div>
-    <div class="card w f1"><h2>코드와 데이터셋</h2>
-      <p class="mid" style="margin-top:10px"><b>GitHub</b><br><a href="https://github.com/kwmin122/k-drive-vlm">github.com/kwmin122/k-drive-vlm</a></p>
-      <p class="mid" style="margin-top:18px"><b>데이터셋 경로</b> (질문·정답 4,461개)<br><a href="https://github.com/kwmin122/k-drive-vlm/tree/main/dataset">github.com/kwmin122/k-drive-vlm/tree/main/dataset</a></p>
-      <p class="mid" style="margin-top:18px"><b>소스코드 압축파일</b><br>K-Drive_VLM_src.zip</p>
-      <p class="sm" style="margin-top:18px">AI Hub 원본 사진은 재배포할 수 없어 신청 링크만 적었습니다: <a href="https://www.aihub.or.kr/aihubdata/data/view.do?dataSetSn=188">aihub.or.kr · dataSetSn=188</a><br>출처: 한국지능정보사회진흥원(NIA) AI Hub · Mapillary (CC BY-SA)</p>
-    </div>
+ <div class="cam">
+  <p class="k" style="left:120px;top:110px" data-a="up">문제와 해결</p>
+  <p class="giant sky" style="left:104px;top:190px;font-size:330px" data-a="up" data-t=".15"><span data-a="count" data-to="26" data-t=".2" data-d="1.4">26</span><small class="ink">건</small></p>
+  <p style="left:120px;top:520px;font-size:44px;font-weight:900;line-height:1.35" data-a="up" data-t=".6">만난 문제를<br>모두 기록했습니다</p>
+  <p class="src" style="left:120px;top:660px;font-size:24px" data-a="fade" data-t=".9">docs/TROUBLESHOOTING.md</p>
+  <div class="fix" style="left:860px;top:190px;width:940px">
+   <div data-a="up" data-t=".7"><p class="p">답이 “!!!!!”로만 나옴</p><p class="s"><svg class="arw" viewBox="0 0 64 28"><path d="M2 14h56M48 5l10 9-10 9"/></svg>숫자 형식을 bf16으로 바꿔 해결</p></div>
+   <div data-a="up" data-t="1.0"><p class="p">학습 중 맥북 전체가 멈춤</p><p class="s"><svg class="arw" viewBox="0 0 64 28"><path d="M2 14h56M48 5l10 9-10 9"/></svg>메모리 상한 · 한 번에 하나씩 실행</p></div>
+   <div data-a="up" data-t="1.25"><p class="p">채점이 너무 후함 (69%, 직접 보면 56%)</p><p class="s"><svg class="arw" viewBox="0 0 64 28"><path d="M2 14h56M48 5l10 9-10 9"/></svg>처음 나온 판정만 보는 채점으로</p></div>
+   <div data-a="up" data-t="1.55"><p class="p">학습과 시험 장면이 겹침</p><p class="s"><svg class="arw" viewBox="0 0 64 28"><path d="M2 14h56M48 5l10 9-10 9"/></svg>겹치지 않는 565문제로 따로 채점</p></div>
   </div>
-  <div class="foot"><span>감사합니다</span><span class="pg"></span></div>
+ </div>
+</section>
+
+<!-- 15. 마무리 -->
+<section class="slide">
+ <div class="cam">
+  <p class="k" style="left:120px;top:110px" data-a="up">활용 · 한계 · 공개</p>
+  <p class="h" style="left:120px;top:160px" data-a="words" data-t=".1">정답률 46% → <span class="sky">78%</span></p>
+  <div style="left:120px;top:360px;width:800px">
+   <p class="lb" data-a="fade" data-t=".6">이렇게 쓸 수 있습니다 (제안)</p>
+   <p style="font-size:38px;font-weight:900;line-height:1.55;margin-top:12px" data-a="up" data-t=".7">운전 연수 보조<br>블랙박스 영상 설명<br>인터넷 없이 노트북에서</p>
+   <p class="lb" style="margin-top:50px" data-a="fade" data-t="1.1">아직 부족한 점</p>
+   <p class="line" style="margin-top:10px" data-a="up" data-t="1.2">멀리 있는 제한속도 숫자를 자주 틀림 (71%)<br>라벨에 내 차의 진행 방향이 없음<br>연구용 — 실제 운전 판단에 쓰면 안 됨</p>
+  </div>
+  <div style="left:1040px;top:360px;width:780px;border-top:2px solid var(--ink);padding-top:28px" data-a="up" data-t="1.4">
+   <p class="lb">코드</p>
+   <p style="font-size:38px;font-weight:900;margin-top:6px"><a class="sky" href="https://github.com/kwmin122/k-drive-vlm">github.com/kwmin122/k-drive-vlm</a></p>
+   <p class="lb" style="margin-top:30px">데이터셋 경로 · 질문·정답 4,461개</p>
+   <p style="font-size:30px;font-weight:600;margin-top:6px"><a href="https://github.com/kwmin122/k-drive-vlm/tree/main/dataset">github.com/kwmin122/k-drive-vlm/tree/main/dataset</a></p>
+   <p class="lb" style="margin-top:30px">소스코드 압축파일</p>
+   <p style="font-size:30px;font-weight:600;margin-top:6px">K-Drive_VLM_src.zip</p>
+   <p class="src" style="margin-top:30px;font-size:21px;line-height:1.55">AI Hub 원본 사진은 재배포할 수 없어 신청 링크만 적었습니다<br><a href="https://www.aihub.or.kr/aihubdata/data/view.do?dataSetSn=188">aihub.or.kr · dataSetSn=188</a><br>출처: 한국지능정보사회진흥원(NIA) AI Hub · Mapillary (CC BY-SA)</p>
+  </div>
+  <p style="left:120px;top:940px;font-size:60px;font-weight:900" data-a="words" data-t="1.9">감사합니다</p>
+ </div>
 </section>
 
 </div>
+<script src="lib/gsap.min.js"></script>
 <script>
-const S=[...document.querySelectorAll('.slide')], N=S.length, stage=document.getElementById('stage');
-const print=/print/.test(location.search);
-S.forEach((s,i)=>{let f=s.querySelector('.foot');if(!f){f=document.createElement('div');f.className='foot';f.innerHTML='<span></span><span class="pg"></span>';s.appendChild(f)}f.querySelector('.pg').textContent=(i+1)+' / '+N});
-if(print){
+const S=[...document.querySelectorAll('.slide')],N=S.length,stage=document.getElementById('stage');
+const PRINT=/print/.test(location.search);
+document.querySelectorAll('.eye').forEach(e=>e.innerHTML='<i></i>'.repeat(32));
+if(PRINT){
   document.documentElement.classList.add('print');
-  document.querySelectorAll('video').forEach(v=>{const im=document.createElement('img');im.className='poster';im.src=v.getAttribute('poster');v.replaceWith(im)});
+  document.querySelectorAll('video').forEach(v=>{const im=document.createElement('img');im.src=v.getAttribute('poster');v.replaceWith(im)});
 }else{
-  const fit=()=>{const k=Math.min(innerWidth/1920,innerHeight/1080);stage.style.transform=`translate(-50%,-50%) scale(${k})`};
-  addEventListener('resize',fit);fit();
-  let cur=-1;
-  const go=n=>{n=Math.max(0,Math.min(N-1,n));if(n===cur)return;
-    if(cur>=0){S[cur].classList.remove('on');S[cur].querySelectorAll('video').forEach(v=>{v.pause();v.currentTime=0})}
-    cur=n;S[n].classList.add('on');history.replaceState(null,'','#'+(n+1));
-    S[n].querySelectorAll('video').forEach(v=>{v.defaultPlaybackRate=v.playbackRate=+(v.dataset.rate||1);setTimeout(()=>v.play().catch(()=>{}),600)})};
-  addEventListener('keydown',e=>{const k=e.key;
-    if(['ArrowRight','ArrowDown','PageDown',' ','Enter'].includes(k)){e.preventDefault();go(cur+1)}
-    else if(['ArrowLeft','ArrowUp','PageUp','Backspace'].includes(k)){e.preventDefault();go(cur-1)}
-    else if(k==='Home')go(0);else if(k==='End')go(N-1);
-    else if(k==='f'){document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()}
-    else if(k==='r'){S[cur].querySelectorAll('video').forEach(v=>{v.currentTime=0;v.play()})}});
-  addEventListener('click',e=>{if(e.target.closest('a'))return;go(cur+(e.clientX<innerWidth*0.25?-1:1))});
-  go((parseInt(location.hash.slice(1))||1)-1);
+const fit=()=>{const k=Math.min(innerWidth/1920,innerHeight/1080);stage.style.transform=`translate(-50%,-50%) scale(${k})`};
+addEventListener('resize',fit);fit();
+// 규칙 굴림: 첫 줄을 끝에 복제해 끊김 없이 돈다
+document.querySelectorAll('.roll .rows').forEach(r=>{const d=r.children[0].cloneNode(true);d.classList.add('dup');r.appendChild(d)});
+
+const rnd=i=>{const x=Math.sin((i+1)*12.9898)*43758.5453;return x-Math.floor(x)};
+function split(el){
+  if(el.dataset.split)return;el.dataset.split=1;
+  const wrap=n=>{const o=document.createElement('span'),i=document.createElement('span');o.className='wm';i.className='wi';i.appendChild(n);o.appendChild(i);return o};
+  const out=[];
+  [...el.childNodes].forEach(n=>{
+    if(n.nodeType===3)n.textContent.split(/(\s+)/).forEach(p=>{if(!p)return;out.push(/^\s+$/.test(p)?document.createTextNode(p):wrap(document.createTextNode(p)))});
+    else if(n.nodeName==='BR')out.push(n);else out.push(wrap(n));
+  });
+  el.replaceChildren(...out);
+}
+const fmt=(v,d)=>v.toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d});
+const APPEAR=new Set(['up','fade','wipe','words','pop','grow','bars','slide']);
+let cur=-1,TL=null,CAM=null,LOOPS=[];
+
+function build(s,skip){
+  const tl=gsap.timeline({paused:true});
+  [...s.querySelectorAll('[data-a]')].forEach((el,k)=>{
+    const a=el.dataset.a,t=+(el.dataset.t||0),d=el.dataset.d?+el.dataset.d:null,j=rnd(k);
+    if(skip.has(el.dataset.vt)&&APPEAR.has(a))return;
+    if(a==='words'){split(el);el.querySelectorAll('.wi').forEach((w,i)=>tl.from(w,{yPercent:112,duration:(d||.8)+rnd(i+k)*.3,ease:'power4.out'},t+i*.075+rnd(i*7+k)*.06))}
+    else if(a==='up')tl.from(el,{y:44,opacity:0,duration:d||.7+j*.25,ease:'power3.out'},t);
+    else if(a==='fade')tl.from(el,{opacity:0,duration:d||.6+j*.2,ease:'power1.out'},t);
+    else if(a==='slide')tl.from(el,{x:1500,duration:d||1.1+j*.35,ease:'expo.out'},t);
+    else if(a==='wipe'){tl.from(el,{clipPath:'inset(0% 100% 0% 0%)',duration:d||1.05,ease:'power3.inOut'},t);const m=el.querySelector('img,video');if(m)tl.from(m,{scale:1.16,duration:(d||1.05)+.9,ease:'power2.out'},t)}
+    else if(a==='grow')tl.from(el,{scaleX:0,transformOrigin:'0% 50%',duration:d||.85+j*.3,ease:'power3.out'},t);
+    else if(a==='strike')tl.from(el,{backgroundSize:'0% 3px',duration:d||.55,ease:'power2.inOut'},t);
+    else if(a==='pop')tl.from(el,{scale:.4,opacity:0,duration:d||.5,ease:'back.out(1.3)',transformOrigin:'50% 50%'},t);
+    else if(a==='draw'){const r=+el.getAttribute('r'),L=2*Math.PI*r;tl.fromTo(el,{attr:{'stroke-dasharray':L,'stroke-dashoffset':L}},{attr:{'stroke-dashoffset':0},duration:d||.9,ease:'power2.inOut'},t)}
+    else if(a==='bars')tl.from(el.children,{scaleY:0,transformOrigin:'50% 100%',duration:.55,ease:'power3.out',stagger:i=>i*.022+rnd(i)*.03},t);
+    else if(a==='lit')tl.from([...el.children].slice(24),{backgroundColor:'#CFDCEA',scaleY:.6,transformOrigin:'50% 100%',duration:.5,ease:'power2.out',stagger:i=>i*.09+rnd(i)*.04},t+.6);
+    else if(a==='count'){const to=+el.dataset.to,dc=+(el.dataset.dec||0),o={v:0};el.textContent=fmt(0,dc);tl.to(o,{v:to,duration:d||1.3,ease:'power2.out',onUpdate:()=>el.textContent=fmt(o.v,dc)},t)}
+    else if(a==='play')tl.call(()=>{el.defaultPlaybackRate=el.playbackRate=+(el.dataset.rate||1);el.currentTime=0;el.play().catch(()=>{})},null,t);
+    else if(a==='roll')tl.call(()=>{const rows=el.querySelector('.rows'),h=rows.children[0].offsetHeight,n=rows.children.length,r=gsap.timeline({repeat:-1});
+      for(let i=1;i<n;i++)r.to(rows,{y:-h*i,duration:.75,ease:'power3.inOut'},'+=1.7');r.set(rows,{y:0});LOOPS.push(r)},null,t);
+    else if(a==='drift')tl.to(el,{x:-560,duration:26,ease:'none'},t);
+  });
+  return tl;
+}
+function leave(){
+  if(cur<0)return;const s=S[cur];
+  if(TL){TL.progress(1).kill();TL=null}
+  LOOPS.forEach(r=>r.kill());LOOPS=[];
+  s.querySelectorAll('.rows,[data-a="drift"]').forEach(r=>gsap.set(r,{y:0,x:0}));
+  if(CAM){CAM.kill();CAM=null}gsap.set(s.querySelector('.cam'),{scale:1});
+  s.querySelectorAll('video').forEach(v=>{v.pause();v.currentTime=0});
+  s.classList.remove('on');
+}
+function enter(n,skip,delay,auto=true){
+  cur=n;const s=S[n];s.classList.add('on');
+  TL=build(s,skip);
+  CAM=gsap.fromTo(s.querySelector('.cam'),{scale:1},{scale:1.035,duration:40,ease:'none',paused:!auto});
+  if(auto)gsap.delayedCall(delay,()=>TL&&TL.play());
+  history.replaceState(null,'','#'+(n+1));
+}
+function go(n,force){
+  n=Math.max(0,Math.min(N-1,n));if(n===cur&&!force)return;
+  const A=cur>=0?S[cur]:null,B=S[n],pairs=new Set();
+  if(!A||n===cur||!document.startViewTransition){leave();enter(n,pairs,.2);return}
+  A.querySelectorAll('[data-vt]').forEach(e=>{if(B.querySelector(`[data-vt="${e.dataset.vt}"]`))pairs.add(e.dataset.vt)});
+  const q=(s,p)=>s.querySelector(`[data-vt="${p}"]`);
+  pairs.forEach(p=>q(A,p).style.viewTransitionName=p);
+  const vt=document.startViewTransition(()=>{
+    pairs.forEach(p=>q(A,p).style.viewTransitionName='');
+    leave();enter(n,pairs,.36);
+    pairs.forEach(p=>q(B,p).style.viewTransitionName=p);
+  });
+  vt.finished.finally(()=>pairs.forEach(p=>q(B,p).style.viewTransitionName=''));
+}
+// 검수용: 특정 장의 t초 시점을 멈춘 상태로 보여 준다
+window.__seek=(n,t)=>{leave();enter(n,new Set(),0,false);TL.time(t)};
+addEventListener('keydown',e=>{const k=e.key;
+  if(['ArrowRight','ArrowDown','PageDown',' ','Enter'].includes(k)){e.preventDefault();go(cur+1)}
+  else if(['ArrowLeft','ArrowUp','PageUp','Backspace'].includes(k)){e.preventDefault();go(cur-1)}
+  else if(k==='Home')go(0);else if(k==='End')go(N-1);
+  else if(k==='f'){document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()}
+  else if(k==='r')go(cur,true)});
+addEventListener('click',e=>{if(e.target.closest('a'))return;go(cur+(e.clientX<innerWidth*.25?-1:1))});
+document.fonts.ready.then(()=>go((parseInt(location.hash.slice(1))||1)-1));
 }
 </script>
 </body>
