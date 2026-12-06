@@ -3,7 +3,7 @@
 > 수치는 모두 `docs/RESULTS.md`, `outputs/eval_*.json`, `outputs/arrow_rule.json`, `data/train_ds_v2`에서 가져왔다.
 
 ## HTML 발표자료 (`docs/presentation/index.html`, 14장)
-5분 발표용이다. 흰 배경에 하늘색 강조이고, 수식 없이 "무엇을 했고 → 어떤 결과가 나왔고 → 무엇이 남아 다음에 무엇을 했나" 순서로 구성했다. 대본은 `docs/SCRIPT_5MIN.md`, PDF는 `docs/K-Drive_VLM_발표.pdf`(AI Hub 사진이 들어 있어 git에는 넣지 않고 제출용 압축파일에만 포함).
+5분 발표용이다. 흰 배경에 하늘색 강조이고, 수식 없이 "무엇을 했고 → 어떤 결과가 나왔고 → 무엇이 남아 다음에 무엇을 했나" 순서로 구성했다. 대본은 `docs/SCRIPT_5MIN.md`, PDF는 `docs/K-Drive_VLM_slides.pdf`(AI Hub 사진이 들어 있어 git에는 넣지 않고 제출용 압축파일에만 포함).
 이전 버전은 남겨 두었다: 33장 다크 버전(「정지선」, 부록·LIVE 8편 포함)은 `docs/presentation/index_full.html`.
 LIVE 영상(12장)은 `demo/index.html`을 실제 추론 서버에 붙여 녹화했다. temperature 0이므로 저장된 평가 결과와 같은 답이 나온다.
 시연 ①(11장)은 `outputs/reel/reel.html`(`scripts/make_reel.py`)을 녹화한 것이고, 1.5배속으로 재생한다. 연속 주행 영상이 아니다(AI Hub 프레임은 연속 촬영이 아님). test 분할에서 신호 문항이 있는 72장 중 등간격 16장을 골랐고, 자막은 평가 때 저장된 실제 답이다.

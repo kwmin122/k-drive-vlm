@@ -1,6 +1,6 @@
 # 5분 발표 대본 — K-Drive VLM
 
-- 대상: `docs/presentation/index.html` 1~14장 (PDF: `docs/K-Drive_VLM_발표.pdf`)
+- 대상: `docs/presentation/index.html` 1~14장 (PDF: `docs/K-Drive_VLM_slides.pdf`)
 - 조작: → 또는 스페이스로 다음 장, ←로 이전 장, `f` 전체화면, `r` 현재 영상 다시 재생
 - 시간은 목표치이고 합계는 약 4분 50초입니다. 괄호 안은 화면 메모라서 읽지 않습니다.
 - 숫자는 모두 `docs/RESULTS.md`와 평가 파일에 있는 값입니다.
