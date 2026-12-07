@@ -7,96 +7,113 @@
 @font-face{font-family:P;src:url(fonts/Pretendard-Regular.woff) format("woff");font-weight:400}
 @font-face{font-family:P;src:url(fonts/Pretendard-SemiBold.woff) format("woff");font-weight:600}
 @font-face{font-family:P;src:url(fonts/Pretendard-Black.woff) format("woff");font-weight:900}
-:root{--ink:#0F2A4A;--sky:#0EA5E9;--skyd:#0284C7;--gray:#5B6B80;--mute:#94A3B8;--hair:#DCE6F0;--red:#DC2626}
+:root{--blue:#2E5BBA;--blue-d:#21407F;--blue-l:#E8EEF8;--ink:#1F2430;--muted:#5B6472;--line:#E3E8F0;--red:#C0392B;--red-l:#FBEFEE;--shadow:0 3px 18px rgba(46,91,186,.10)}
+*{box-sizing:border-box}
 html,body{margin:0;height:100%;background:#fff;overflow:hidden;font-family:P,-apple-system,sans-serif;color:var(--ink);word-break:keep-all}
 #stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform-origin:0 0}
-.s{position:absolute;inset:0;padding:84px 120px 0;box-sizing:border-box;opacity:0;visibility:hidden;transition:opacity .35s}
+.s{position:absolute;inset:0;background:#fff;opacity:0;visibility:hidden;transition:opacity .35s}
 .s.on{opacity:1;visibility:visible}
-.lab{font-size:28px;font-weight:600;color:var(--skyd);margin:0}
-h1{font-size:60px;line-height:1.28;font-weight:900;margin:16px 0 0;letter-spacing:-.02em;max-width:1680px}
-b{font-weight:900;color:var(--ink)}
-.sky{color:var(--sky)} .red{color:var(--red)} .gray{color:var(--gray)}
-.cols{display:grid;grid-template-columns:1fr 720px;gap:80px;margin-top:52px;align-items:start}
-.row{display:grid;grid-template-columns:150px 1fr;gap:24px;border-top:1px solid var(--hair);padding:22px 0}
-.row:last-child{border-bottom:1px solid var(--hair)}
-.row .t{font-size:24px;font-weight:600;color:var(--skyd);padding-top:6px}
-.row.bad .t{color:var(--red)}
-.row .v{font-size:31px;line-height:1.5;color:var(--gray)}
-.row.next .v b{color:var(--skyd)}
-figure{margin:0}
-figure img,figure video{display:block;width:100%;border-radius:6px}
-.ans{font-size:28px;line-height:1.5;color:var(--gray);margin-top:18px}
-.ans p{margin:0 0 6px}
-.ans .k{display:inline-block;width:120px;font-size:22px;font-weight:600;color:var(--mute)}
-.ans .bad{color:var(--red);font-weight:600}
-.crop{display:flex;gap:24px;align-items:center;margin-top:22px}
-.crop img{width:216px;border-radius:4px;image-rendering:pixelated}
-.crop span{font-size:24px;line-height:1.5;color:var(--gray)}
-.foot{position:absolute;left:120px;right:120px;bottom:46px;font-size:19px;line-height:1.6;color:var(--mute)}
-.pg{position:absolute;right:120px;bottom:46px;font-size:19px;color:var(--mute)}
-/* 표지 */
-.cover h1{font-size:200px;line-height:1;margin-top:40px;letter-spacing:-.04em}
-.cover .sub{font-size:48px;line-height:1.4;font-weight:600;color:var(--gray);margin:40px 0 0;max-width:900px}
-.cover .sub b{color:var(--ink)}
-/* 큰 숫자 */
-.big{font-size:30px;line-height:1.55;color:var(--gray);margin-top:44px}
-.big p{margin:0;padding:18px 0;border-top:1px solid var(--hair)}
-.big p:last-child{border-bottom:1px solid var(--hair)}
-.big em{font-style:normal;font-size:52px;font-weight:900;color:var(--ink);margin-right:14px}
-.big em.red{color:var(--red)}
-.then{font-size:34px;font-weight:600;color:var(--skyd);margin-top:34px}
-/* 데이터 */
-.flow{font-size:29px;line-height:1.55;color:var(--gray)}
-.flow .lbl{font-weight:900;color:var(--ink);font-size:31px}
-.flow ul{list-style:none;margin:8px 0 26px;padding:0 0 0 34px;border-left:3px solid var(--sky)}
-.flow li{padding:3px 0}
-.flow li i{font-style:normal;font-weight:900;color:var(--ink);margin-left:10px}
-.count{font-size:120px;font-weight:900;line-height:.9;letter-spacing:-.04em}
-.count small{font-size:44px;letter-spacing:0;margin-left:8px}
-.meta{font-size:27px;line-height:1.5;color:var(--gray);margin-top:18px}
-.meta p{margin:0;padding:12px 0;border-top:1px solid var(--hair)}
-/* 파이프라인 */
-.pipe{display:flex;align-items:center;gap:22px;margin-top:54px;font-size:30px;color:var(--gray)}
-.pipe div{text-align:center;line-height:1.35}
-.pipe div b{display:block;font-size:34px}
-.pipe .ar{color:var(--mute);font-size:36px}
-.pipe .hl b{color:var(--skyd)}
+p{margin:0}
+strong{font-weight:900;color:var(--blue-d)}
+.red,strong.red{color:var(--red)}
+
+/* 헤더 */
+.hd{display:flex;align-items:center;gap:21px;padding:36px 90px 22px;border-bottom:2px solid var(--line)}
+.badge{width:48px;height:48px;border-radius:50%;background:var(--blue);color:#fff;font-size:17px;font-weight:900;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.hd h2{font-size:34px;font-weight:900;margin:0;letter-spacing:-.01em}
+.tag{margin-left:auto;font-size:16px;font-weight:600;letter-spacing:.14em;color:var(--muted);border-left:1.5px solid var(--line);padding-left:21px;display:flex;gap:12px}
+.tag .done{color:var(--muted)} .tag .now{color:var(--blue);font-weight:900} .tag .todo{color:#C3CAD6}
+
+/* 본문 */
+.bd{position:absolute;top:118px;left:90px;right:90px;bottom:66px;padding-top:30px;display:flex;gap:60px}
+.bd.col{flex-direction:column;gap:30px}
+.col{display:flex;flex-direction:column;gap:14px;min-width:0}
+.c55{flex:0 0 55%} .c40{flex:1}
+.sub{font-size:24px;font-weight:900;letter-spacing:.02em;margin-bottom:4px}
+.sub.blue{color:var(--blue)}
+ul.b{list-style:none;margin:0 0 10px;padding:0;display:flex;flex-direction:column;gap:8px}
+ul.b li{display:flex;gap:15px;font-size:27px;line-height:1.45}
+ul.b li::before{content:'';width:9px;height:9px;border-radius:50%;background:var(--blue);margin-top:16px;flex-shrink:0}
+.box{background:var(--blue);color:#fff;border-radius:12px;padding:20px 28px;font-size:27px;line-height:1.5}
+.box strong{color:#fff}
+.box small{display:block;font-size:20px;opacity:.85;margin-top:2px}
+.box .bl{display:block;font-size:16px;font-weight:600;letter-spacing:.12em;opacity:.75;margin-bottom:4px}
+.box.l{background:var(--blue-l);color:var(--blue-d)} .box.l strong{color:var(--blue)}
+.box.r{background:var(--red-l);color:var(--ink);border-left:5px solid var(--red);border-radius:0 12px 12px 0}
+.box.r .bl{color:var(--red);opacity:1;font-weight:900}
+.box.r strong{color:var(--red)}
+.frame{border-radius:12px;overflow:hidden;box-shadow:var(--shadow);flex-shrink:0}
+.frame img,.frame video{display:block;width:100%}
+.cap{font-size:18px;color:var(--muted);font-style:italic;text-align:center}
+.qa{display:flex;flex-direction:column;gap:8px;font-size:25px;line-height:1.45;margin-top:4px}
+.qa p{display:grid;grid-template-columns:130px 1fr}
+.qa .k{font-size:17px;font-weight:600;letter-spacing:.06em;color:var(--muted);padding-top:4px}
+.qa .bad{color:var(--red);font-weight:600}
+.crop{display:flex;gap:20px;align-items:center}
+.crop img{width:170px;border-radius:8px;image-rendering:pixelated;box-shadow:var(--shadow)}
+.crop span{font-size:20px;line-height:1.5;color:var(--muted)}
+.div{height:1.5px;background:var(--line);margin:4px 0}
+.note{font-size:17px;line-height:1.55;color:var(--muted)}
+.ft{position:absolute;left:90px;right:90px;bottom:22px;display:flex;justify-content:space-between;font-size:16px;color:var(--muted);letter-spacing:.04em}
+.ft .pg{font-weight:900;color:var(--blue)}
+
+/* 카드 · 표 · 파이프라인 */
+.stats{display:flex;gap:18px}
+.card{flex:1;border:2px solid var(--line);border-radius:12px;padding:20px 24px;box-shadow:var(--shadow)}
+.card .k{font-size:17px;font-weight:600;letter-spacing:.06em;color:var(--muted)}
+.card .v{font-size:52px;font-weight:900;color:var(--blue);line-height:1.15;margin:6px 0 4px}
+.card .v.red{color:var(--red)}
+.card .d{font-size:19px;color:var(--muted);line-height:1.4}
+table.t{width:100%;border-collapse:separate;border-spacing:0;font-size:26px;border-radius:12px;overflow:hidden;box-shadow:var(--shadow)}
+table.t th{background:var(--blue);color:#fff;text-align:left;padding:16px 28px;font-size:21px;font-weight:600;letter-spacing:.04em}
+table.t td{padding:24px 28px;border-bottom:1.5px solid var(--line);vertical-align:top;line-height:1.45}
+table.t tr:last-child td{border-bottom:0}
+table.t tr:nth-child(even) td{background:var(--blue-l)}
+table.t td:first-child{font-weight:900;color:var(--blue-d)}
+.pipe{display:flex;align-items:center}
+.node{flex:1;background:var(--blue-l);border:2px solid var(--blue);border-radius:12px;padding:15px 10px;text-align:center;font-size:23px;font-weight:600;color:var(--blue-d);line-height:1.3}
+.node small{display:block;font-size:15px;font-weight:600;letter-spacing:.08em;color:var(--muted);margin-top:5px}
+.node.hl{background:var(--blue);color:#fff} .node.hl small{color:rgba(255,255,255,.72)}
+.pa{color:var(--blue);font-size:30px;font-weight:900;padding:0 10px}
+
 /* 막대 */
-.chart{margin-top:44px;display:grid;grid-template-columns:repeat(3,1fr);gap:72px}
-.chart h3{font-size:30px;margin:0 0 6px;font-weight:900}
-.chart .n{font-size:21px;color:var(--mute);margin:0 0 20px;height:28px}
-.bar{display:grid;grid-template-columns:128px 1fr;align-items:center;gap:14px;margin:12px 0}
-.bar span{font-size:23px;color:var(--gray);font-weight:600}
-.bar i{display:block;height:46px;background:#CFE7F6;border-radius:3px;position:relative}
-.bar i::after{content:attr(data-v);position:absolute;left:calc(100% + 12px);top:50%;transform:translateY(-50%);font-style:normal;font-size:28px;font-weight:900;color:var(--ink)}
-.bar.top i{background:var(--sky)}
-/* 목록 */
-.list{margin-top:56px}
-.list .row{grid-template-columns:380px 1fr;padding:30px 0}
-.list .row .t{font-size:32px;font-weight:900;color:var(--ink);padding-top:0;line-height:1.45}
-.list .row .v{font-size:32px}
-.two{display:grid;grid-template-columns:1fr 1fr;gap:90px;margin-top:44px}
-.two h3{font-size:30px;font-weight:900;margin:0 0 6px;color:var(--skyd)}
-.two p{font-size:29px;line-height:1.5;color:var(--gray);margin:0;padding:16px 0;border-top:1px solid var(--hair)}
-.two.three{grid-template-columns:1fr 1fr 1fr;gap:64px}
-.two.three p{font-size:27px}
-.links{font-size:26px;line-height:1.7;color:var(--gray);margin-top:40px}
-.links b{color:var(--skyd)}
-/* 진행 표시 */
-.track{position:absolute;top:86px;right:120px;display:flex;gap:12px;font-size:24px;font-weight:600;color:#C5D2E0}
-.track .done{color:var(--gray)}
-.track .now{color:var(--skyd);font-weight:900}
-/* 문제 → 가정 → 업그레이드 → 결과 */
-.steps .row{grid-template-columns:170px 1fr;padding:15px 0}
-.steps .row .v{font-size:29px}
-.steps .row.why .t{color:var(--ink)}
-.steps .row.bad .v{color:var(--ink)}
-.s.on .steps .row{animation:up .45s both}
-.s.on .steps .row:nth-child(2){animation-delay:.08s}.s.on .steps .row:nth-child(3){animation-delay:.16s}
-.s.on .steps .row:nth-child(4){animation-delay:.24s}.s.on .steps .row:nth-child(5){animation-delay:.32s}
-@keyframes up{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
-.pipe.wide{margin-top:34px;gap:26px}
-.pipe .last b{color:var(--ink)}
+.chart{display:grid;grid-template-columns:repeat(3,1fr);gap:64px}
+.chart h3{font-size:26px;font-weight:900;margin:0}
+.chart .n{font-size:18px;color:var(--muted);margin:4px 0 20px}
+.bar{display:grid;grid-template-columns:130px 1fr;align-items:center;gap:14px;margin:16px 0}
+.bar span{font-size:21px;color:var(--muted);font-weight:600}
+.bar i{display:block;height:56px;background:#CBD8F0;border-radius:6px;position:relative}
+.bar i::after{content:attr(data-v);position:absolute;left:calc(100% + 12px);top:50%;transform:translateY(-50%);font-style:normal;font-size:26px;font-weight:900;color:var(--ink)}
+.bar.top i{background:var(--blue)}
+.bar.top i::after{color:var(--blue)}
+
+/* 세 칸 */
+.tri{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.tri .h{background:var(--blue);color:#fff;font-size:23px;font-weight:900;padding:13px 22px;border-radius:12px 12px 0 0}
+.tri .c{border:2px solid var(--line);border-top:0;border-radius:0 0 12px 12px;padding:24px 24px;box-shadow:var(--shadow);height:450px}
+.tri ul.b li{font-size:25px}
+.closing{padding:16px 24px;border-left:5px solid var(--blue);background:var(--blue-l);border-radius:0 12px 12px 0;font-size:25px;font-weight:600;color:var(--blue-d);line-height:1.5}
+
+/* 표지 */
+.cover{background:var(--blue);color:#fff}
+.cover .side{position:absolute;left:0;top:0;bottom:0;width:72px;display:flex;align-items:center;justify-content:center}
+.cover .side span{writing-mode:vertical-rl;transform:rotate(180deg);font-size:16px;font-weight:600;letter-spacing:.2em;color:rgba(255,255,255,.55);white-space:nowrap}
+.cover .cv{position:absolute;left:150px;top:0;bottom:0;width:1400px;display:flex;flex-direction:column;justify-content:center}
+.cover .eye{font-size:19px;font-weight:600;letter-spacing:.2em;color:rgba(255,255,255,.65);margin-bottom:26px}
+.cover h1{font-size:150px;font-weight:900;line-height:1;margin:0 0 34px;letter-spacing:-.03em}
+.cover .st{font-size:34px;line-height:1.5;color:rgba(255,255,255,.88)}
+.cover .st strong{color:#fff}
+.cover .jd{font-size:20px;line-height:1.6;color:rgba(255,255,255,.6);margin-top:40px}
+.cover .deco{position:absolute;right:90px;top:0;bottom:0;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:21px}
+.cover .deco span{display:block;width:3px;height:90px;background:rgba(255,255,255,.25)}
+.cover .deco::after{content:'→';font-size:42px;color:rgba(255,255,255,.4)}
+.cover .ft{color:rgba(255,255,255,.55)}
+
+/* 모션 */
+.s.on .an{animation:up .5s cubic-bezier(.2,.7,.2,1) both}
+.s.on .bar i{animation:grow .9s cubic-bezier(.2,.7,.2,1) both}
+@keyframes up{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes grow{from{width:0}}
 </style>
 </head>
 <body>
@@ -104,275 +121,278 @@ figure img,figure video{display:block;width:100%;border-radius:6px}
 
 <!-- 1 표지 -->
 <section class="s cover">
-  <p class="lab">시각지능 기말 프로젝트 · 민경욱</p>
-  <div class="cols" style="grid-template-columns:1fr 760px;margin-top:20px">
-    <div>
-      <h1>K-<span class="sky">Drive</span></h1>
-      <p class="sub">한국 도로 사진에서 신호등·표지판을 보고 <b>지금 가도 되는지</b> 판단하는 AI</p>
-    </div>
-    <figure style="margin-top:40px">
-      <img src="img/demo_v1.jpg" alt="빨간불이 켜진 교차로">
-      <div class="ans">
-        <p><span class="k">질문</span>지금 우회전하려면 어떻게 해야 하나요?</p>
-        <p><span class="k">정답</span><b>일시정지 후 가능</b> — 빨간불이면 정지선에서 멈췄다가 보행자가 없을 때 우회전</p>
-      </div>
-    </figure>
+  <div class="side"><span>VISUAL INTELLIGENCE · FINAL PROJECT</span></div>
+  <div class="cv">
+    <p class="eye an">시각지능 기말 프로젝트 · 민경욱</p>
+    <h1 class="an">K-Drive</h1>
+    <p class="st an">한국 도로 사진에서 신호등·표지판을 보고<br><strong>지금 가도 되는지</strong> 판단하는 AI</p>
+    <p class="jd an">판단하는 것: 신호 색 · 직진 · 좌회전 · 우회전 · 제한속도 · 속도 줄일지 · 높이제한 · 표지 규칙</p>
   </div>
-  <p class="foot">판단하는 것: 신호 색 · 직진 · 좌회전 · 우회전 · 제한속도 · 속도 줄일지 · 높이제한 · 표지 규칙<br>사진: 한국지능정보사회진흥원(NIA) AI Hub</p>
+  <div class="deco an"><span></span></div>
+  <div class="ft"><span>데이터 출처: 한국지능정보사회진흥원(NIA) AI Hub · Mapillary</span><span></span></div>
 </section>
 
 <!-- 2 출발점 -->
-<section class="s" data-step="0">
-  <p class="lab">01 · 출발점</p>
-  <h1>기본 모델은 한국 도로 사진을 보고 제대로 판단하지 못했다</h1>
-  <div class="cols">
-    <div>
-      <div class="big">
-        <p><em class="red">3 / 40</em>빨간불 문제 40개 중 3개만 맞힘</p>
-        <p><em class="red">0 / 40</em>좌회전하면 안 되는 문제를 하나도 못 맞힘<br><span style="font-size:26px">대부분 “좌회전할 수 있습니다”</span></p>
-        <p><em>46%</em>전체 정답률</p>
+<section class="s" data-n="01" data-h="기본 모델의 한계" data-tag="BASELINE" data-step="0">
+  <div class="bd">
+    <div class="col c55">
+      <div class="stats an">
+        <div class="card"><p class="k">빨간불 문제</p><p class="v red">3 / 40</p><p class="d">40개 중 3개만 맞힘</p></div>
+        <div class="card"><p class="k">좌회전 불가 문제</p><p class="v red">0 / 40</p><p class="d">대부분 “좌회전할 수 있습니다”</p></div>
+        <div class="card"><p class="k">전체 정답률</p><p class="v">46%</p><p class="d">시험 715문제</p></div>
       </div>
-      <p class="then">→ 한국 도로 사진으로 문제를 직접 만들어 학습시키기로 함</p>
+      <div class="div"></div>
+      <div class="an">
+        <p class="sub">무엇을 해 봤나</p>
+        <ul class="b">
+          <li><span>공개 모델 <strong>Qwen2.5-VL-3B-Instruct</strong>를 학습 없이 그대로 사용</span></li>
+          <li><span>빨간불 사진을 보고도 “녹색 불이 켜져 있다”고 답함</span></li>
+          <li><span>좌회전하면 안 되는 상황에서도 대부분 “할 수 있다”고 답함</span></li>
+        </ul>
+      </div>
+      <div class="box an" style="margin-top:auto">한국 도로 사진으로 문제를 직접 만들어 <strong>학습시키기로 함</strong></div>
     </div>
-    <figure>
-      <img src="img/demo_v1.jpg" alt="빨간불이 켜진 교차로">
-      <div class="ans">
+    <div class="col c40">
+      <div class="frame an"><img src="img/demo_v1.jpg" alt="빨간불이 켜진 교차로"></div>
+      <div class="qa an">
         <p><span class="k">질문</span>앞쪽 신호등에 무슨 불이 켜져 있나요?</p>
         <p><span class="k">기본 모델</span><span class="bad">“앞쪽 신호등에는 녹색 불이 켜져 있습니다.”</span></p>
-        <p><span class="k">정답</span><b>적색</b></p>
+        <p><span class="k">정답</span><strong>적색</strong></p>
       </div>
-    </figure>
+      <p class="cap an">답은 평가 때 저장된 실제 출력 · 사진: NIA AI Hub</p>
+    </div>
   </div>
-  <p class="foot">기본 모델: Qwen2.5-VL-3B-Instruct · 시험 715문제 기준 · 답은 평가 때 저장된 실제 출력</p>
 </section>
 
 <!-- 3 데이터셋 -->
-<section class="s">
-  <p class="lab">02 · 데이터셋</p>
-  <h1>AI Hub 라벨에 교통 규칙을 적용해 질문·정답 4,461개를 직접 만들었다</h1>
-  <div class="cols" style="grid-template-columns:1fr 720px;margin-top:40px">
-    <div class="flow">
-      <p style="margin:0 0 22px">사진과 라벨은 AI Hub 것, <b>질문과 정답은 규칙을 짜서 자동으로 생성</b><br>잘렸거나 색이 안 보이는 신호등은 미리 걸러냄</p>
-      <span class="lbl">라벨: 차량 신호등 = 적색</span>
-      <ul>
-        <li>지금 신호는? <i>적색</i></li>
-        <li>직진해도 되나요? <i>불가</i></li>
-        <li>좌회전해도 되나요? <i>불가</i> (화살표 없음)</li>
-        <li>우회전하려면? <i>일시정지 후 가능</i></li>
-      </ul>
-      <span class="lbl">라벨: 제한속도 표지 = 60</span>
-      <ul>
-        <li>제한속도는? <i>60km/h</i></li>
-        <li>시속 70km인데 줄여야 하나요? <i>예</i></li>
-      </ul>
+<section class="s" data-n="02" data-h="데이터셋 구축" data-tag="DATASET">
+  <div class="bd col">
+    <div class="pipe an">
+      <div class="node">AI Hub 블랙박스 사진<small>신호 색 · 표지 종류 라벨</small></div><span class="pa">→</span>
+      <div class="node hl">교통 규칙 코드<small>라벨 → 판단</small></div><span class="pa">→</span>
+      <div class="node">질문 · 정답 자동 생성<small>8가지 유형</small></div><span class="pa">→</span>
+      <div class="node hl">4,461문제<small>학습 3,168 · 검증 578 · 시험 715</small></div>
     </div>
-    <div>
-      <p class="count">4,461<small>문제</small></p>
-      <div class="meta">
-        <p><b>학습 3,168 · 검증 578 · 시험 715</b><br>같은 주행 구간은 한쪽에만 넣음</p>
-        <p><b>사진</b> AI Hub 신호등·도로표지판 블랙박스 사진<br>+ Mapillary 서울 거리 사진 264장</p>
-        <p><b>문제 유형 8가지</b><br>신호 색 · 직진 · 좌회전 · 우회전 · 제한속도<br>속도 판단 · 높이 판단 · 표지 규칙</p>
+    <div style="display:flex;gap:60px">
+      <div class="col c55 an">
+        <table class="t">
+          <tr><th>라벨</th><th>질문</th><th>정답</th></tr>
+          <tr><td>차량 신호등 = 적색</td><td>지금 신호는?</td><td>적색</td></tr>
+          <tr><td></td><td>직진해도 되나요?</td><td>불가</td></tr>
+          <tr><td></td><td>좌회전해도 되나요? (화살표 없음)</td><td>불가</td></tr>
+          <tr><td></td><td>우회전하려면?</td><td>일시정지 후 가능</td></tr>
+          <tr><td>제한속도 표지 = 60</td><td>제한속도는?</td><td>60km/h</td></tr>
+          <tr><td></td><td>시속 70km인데 줄여야 하나요?</td><td>예</td></tr>
+        </table>
+      </div>
+      <div class="col c40 an">
+        <ul class="b">
+          <li><span>사진과 라벨은 AI Hub 것, <strong>질문과 정답은 규칙을 짜서 자동 생성</strong></span></li>
+          <li><span>AI Hub 신호등·도로표지판 블랙박스 사진 + <strong>Mapillary</strong> 서울 거리 사진 264장</span></li>
+          <li><span>잘렸거나 색이 안 보이는 신호등은 미리 걸러냄</span></li>
+          <li><span>같은 주행 구간은 학습·시험 중 <strong>한쪽에만</strong> 넣음</span></li>
+          <li><span>유형: 신호 색 · 직진 · 좌회전 · 우회전 · 제한속도 · 속도 판단 · 높이 판단 · 표지 규칙</span></li>
+        </ul>
       </div>
     </div>
+    <p class="note an" style="margin-top:auto">데이터 위치: github.com/kwmin122/k-drive-vlm/tree/main/dataset (문제·정답 JSONL) · AI Hub 원본 사진은 재배포할 수 없어 신청 링크만 적음: aihub.or.kr (dataSetSn=188)<br>출처: 한국지능정보사회진흥원(NIA) AI Hub · Mapillary (CC BY-SA)</p>
   </div>
-  <p class="foot">데이터 위치: github.com/kwmin122/k-drive-vlm/tree/main/dataset (문제·정답 JSONL) · AI Hub 원본 사진은 재배포할 수 없어 신청 링크만 적음: aihub.or.kr (dataSetSn=188)<br>출처: 한국지능정보사회진흥원(NIA) AI Hub · Mapillary (CC BY-SA)</p>
 </section>
 
 <!-- 4 v1 -->
-<section class="s" data-step="1">
-  <p class="lab">03 · v1 — 처음 학습</p>
-  <h1>규칙을 학습시키자 76%가 됐지만, 노란불은 하나도 못 맞혔다</h1>
-  <div class="cols">
-    <div class="steps">
-      <div class="row why"><div class="t">문제</div><div class="v">기본 모델은 빨간불·좌회전 판단을 거의 못 함 (46%)</div></div>
-      <div class="row"><div class="t">가설</div><div class="v">한국 교통 규칙을 문제로 만들어 학습시키면 판단을 배울 것이다</div></div>
-      <div class="row"><div class="t">한 것</div><div class="v">문제 1,027개로 언어 모델에 LoRA 학습</div></div>
-      <div class="row"><div class="t">결과</div><div class="v">전체 46 → <b>76%</b><br>“화살표 없으면 좌회전 불가”, “빨간불 우회전은 일시정지”를 따르기 시작</div></div>
-      <div class="row bad"><div class="t">남은 문제</div><div class="v">학습 문제에 많은 정답 쪽으로 <b class="red">쏠림</b><br>노란불 13문제 전부 틀림 (학습 문제에 노란불 <b>2개</b>뿐)<br>제한속도는 흔한 30·60·50으로 몰아서 답함</div></div>
+<section class="s" data-n="03" data-h="v1 · 규칙 학습" data-step="1">
+  <div class="bd">
+    <div class="col c55">
+      <div class="an"><p class="sub">문제</p><ul class="b"><li><span>기본 모델은 빨간불·좌회전 판단을 거의 못 함 (46%)</span></li></ul></div>
+      <div class="an"><p class="sub blue">가설</p><ul class="b"><li><span>한국 교통 규칙을 문제로 만들어 학습시키면 판단을 배울 것이다</span></li></ul></div>
+      <div class="an"><p class="sub blue">한 것</p><ul class="b"><li><span>문제 <strong>1,027개</strong>로 언어 모델에 <strong>LoRA</strong> 학습</span></li></ul></div>
+      <div class="box an"><span class="bl">결과</span>전체 정답률 46 → <strong>76%</strong><small>“화살표 없으면 좌회전 불가”, “빨간불 우회전은 일시정지”를 따르기 시작</small></div>
+      <div class="box r an"><span class="bl">남은 문제</span>학습 문제에 많은 정답 쪽으로 <strong>쏠림</strong><br>노란불 13문제 전부 틀림 (학습 문제에 노란불 2개뿐)<br>제한속도는 흔한 30·60·50으로 몰아서 답함</div>
     </div>
-    <figure>
-      <img src="img/v1_yellow.jpg" alt="노란불이 켜진 도로">
-      <div class="ans">
-        <p><span class="k">정답</span><b>황색</b></p>
+    <div class="col c40">
+      <div class="frame an"><img src="img/v1_yellow.jpg" alt="노란불이 켜진 도로"></div>
+      <div class="qa an">
+        <p><span class="k">정답</span><strong>황색</strong></p>
         <p><span class="k">v1</span><span class="bad">“녹색 신호입니다.”</span></p>
       </div>
-    </figure>
+      <p class="cap an">시험 715문제 기준 · 사진: NIA AI Hub</p>
+    </div>
   </div>
-  <p class="foot">시험 715문제 기준 · 사진: 한국지능정보사회진흥원(NIA) AI Hub</p>
 </section>
 
 <!-- 5 v2 -->
-<section class="s" data-step="2">
-  <p class="lab">04 · v2 — 데이터 3배, 정답 균형</p>
-  <h1>데이터를 늘리자 노란불은 맞혔지만, 좌회전 화살표는 하나도 못 봤다</h1>
-  <div class="cols">
-    <div class="steps">
-      <div class="row why"><div class="t">문제</div><div class="v">많은 정답 쪽으로 쏠림 (노란불 0 / 13)</div></div>
-      <div class="row"><div class="t">가설</div><div class="v">유형·정답마다 문제 수가 고르지 않아, 많은 쪽 답을 따라간다</div></div>
-      <div class="row"><div class="t">한 것</div><div class="v">적색·제한속도 사진을 더 받아 <b>3,168문제</b>로 늘리고<br>유형·정답마다 최대 200개로 개수를 맞춤</div></div>
-      <div class="row"><div class="t">결과</div><div class="v">노란불 0 → <b>7 / 13</b>, 직진 판단 81 → <b>90%</b></div></div>
-      <div class="row bad"><div class="t">남은 문제</div><div class="v">좌회전 화살표가 켜진 29문제를 <b class="red">하나도 못 맞힘</b><br>좌회전은 늘 “불가” → 좌회전 58%는 찍어서 나온 점수<br>신호등만 잘라 크게 보여 줘도 0 / 25</div></div>
+<section class="s" data-n="04" data-h="v2 · 데이터 확장과 정답 균형" data-step="2">
+  <div class="bd">
+    <div class="col c55">
+      <div class="an"><p class="sub">문제</p><ul class="b"><li><span>많은 정답 쪽으로 쏠림 (노란불 0 / 13)</span></li></ul></div>
+      <div class="an"><p class="sub blue">가설</p><ul class="b"><li><span>유형·정답마다 문제 수가 고르지 않아, 많은 쪽 답을 따라간다</span></li></ul></div>
+      <div class="an"><p class="sub blue">한 것</p><ul class="b"><li><span>적색·제한속도 사진을 더 받아 <strong>3,168문제</strong>로 늘림</span></li><li><span>유형·정답마다 <strong>최대 200개</strong>로 개수를 맞춤</span></li></ul></div>
+      <div class="box an"><span class="bl">결과</span>노란불 0 → <strong>7 / 13</strong>, 직진 판단 81 → <strong>90%</strong></div>
+      <div class="box r an"><span class="bl">남은 문제</span>좌회전 화살표가 켜진 29문제를 <strong>하나도 못 맞힘</strong><br>좌회전은 늘 “불가” → 좌회전 58%는 찍어서 나온 점수<br>신호등만 잘라 크게 보여 줘도 0 / 25</div>
     </div>
-    <figure>
-      <img src="img/demo_v3.jpg" alt="녹색과 좌회전 화살표가 켜진 교차로">
-      <div class="crop"><img src="img/v2_crop.png" alt="신호등 확대"><span>사진 속 신호등 확대<br>화살표가 분명히 켜져 있음 → 라벨 오류는 아님</span></div>
-      <div class="ans">
-        <p><span class="k">정답</span><b>녹색 + 좌회전 화살표</b></p>
+    <div class="col c40">
+      <div class="frame an"><img src="img/demo_v3.jpg" alt="녹색과 좌회전 화살표가 켜진 교차로"></div>
+      <div class="qa an">
+        <p><span class="k">정답</span><strong>녹색 + 좌회전 화살표</strong></p>
         <p><span class="k">v2</span><span class="bad">“녹색 신호입니다.”</span></p>
       </div>
-    </figure>
+      <div class="crop an"><img src="img/v2_crop.png" alt="신호등 확대"><span>사진 속 신호등 확대<br>화살표가 분명히 켜져 있음 → 라벨 오류는 아님</span></div>
+      <p class="cap an">시험 715문제 기준 · 사진: NIA AI Hub</p>
+    </div>
   </div>
-  <p class="foot">시험 715문제 기준 · 사진: 한국지능정보사회진흥원(NIA) AI Hub</p>
 </section>
 
 <!-- 6 v3 -->
-<section class="s" data-step="3">
-  <p class="lab">05 · v3 — 화살표 집중</p>
-  <h1>화살표를 조금 보기 시작했지만, “녹색이면 좌회전 가능”으로 치우쳤다</h1>
-  <div class="cols">
-    <div class="steps">
-      <div class="row why"><div class="t">문제</div><div class="v">화살표 0 / 29. 잘라 크게 보여 줘도 0 / 25 → 크기 탓이 아님</div></div>
-      <div class="row"><div class="t">가설</div><div class="v">LoRA가 언어 모델에만 붙어 있어, 사진을 읽는 <b>비전 인코더</b>는 학습 전 그대로다 → 화살표 특징을 못 뽑는다</div></div>
-      <div class="row"><div class="t">한 것</div><div class="v"><b>비전 인코더</b> 마지막 8블록에도 LoRA를 붙이고,<br>화살표 문제 412개를 한 번 더 넣음(오버샘플링)</div></div>
-      <div class="row"><div class="t">결과</div><div class="v">화살표 0 → <b>10 / 29</b>, 좌회전 58 → <b>71%</b><br>학습 장면과 안 겹치는 565문제: 77 → <b>82%</b></div></div>
-      <div class="row bad"><div class="t">남은 문제</div><div class="v">화살표 없는 녹색 21문제 중 <b class="red">17개에 “가능”</b><br>→ 58 → 71% 향상도 대부분 이 치우침 때문</div></div>
-      <p style="font-size:25px;line-height:1.5;color:var(--gray);margin:22px 0 0"><b style="color:var(--skyd)">가설 확인</b> &nbsp;비전 LoRA 없이 같은 데이터로만 학습해도 화살표 10 / 29<br>(붙이면 12 / 29) → 효과는 주로 데이터에서 나옴</p>
+<section class="s" data-n="05" data-h="v3 · 비전 인코더 학습" data-step="3">
+  <div class="bd">
+    <div class="col c55">
+      <div class="an"><p class="sub">문제</p><ul class="b"><li><span>화살표 0 / 29. 잘라 크게 보여 줘도 0 / 25 → 크기 탓이 아님</span></li></ul></div>
+      <div class="an"><p class="sub blue">가설</p><ul class="b"><li><span>LoRA가 언어 모델에만 붙어 있어, 사진을 읽는 <strong>비전 인코더</strong>는 학습 전 그대로다 → 화살표 특징을 못 뽑는다</span></li></ul></div>
+      <div class="an"><p class="sub blue">한 것</p><ul class="b"><li><span><strong>비전 인코더</strong> 마지막 8블록에도 LoRA를 붙임</span></li><li><span>화살표 문제 412개를 한 번 더 넣음 (오버샘플링)</span></li></ul></div>
+      <div class="box an"><span class="bl">결과</span>화살표 0 → <strong>10 / 29</strong>, 좌회전 58 → <strong>71%</strong><small>학습 장면과 안 겹치는 565문제: 77 → 82%</small></div>
+      <div class="box r an"><span class="bl">남은 문제</span>화살표 없는 녹색 21문제 중 <strong>17개에 “가능”</strong><br>→ 58 → 71% 향상도 대부분 이 치우침 때문</div>
     </div>
-    <figure>
-      <img src="img/v3_bias.jpg" alt="녹색 신호, 좌회전 화살표 없음">
-      <div class="ans">
-        <p><span class="k">정답</span><b>녹색만, 좌회전 불가</b></p>
+    <div class="col c40">
+      <div class="frame an"><img src="img/v3_bias.jpg" alt="녹색 신호, 좌회전 화살표 없음"></div>
+      <div class="qa an">
+        <p><span class="k">정답</span><strong>녹색만, 좌회전 불가</strong></p>
         <p><span class="k">v3 신호</span>“녹색 신호입니다.”</p>
         <p><span class="k">v3 좌회전</span><span class="bad">“가능합니다. 좌회전 화살표 신호가 켜져 있으므로…”</span></p>
       </div>
-    </figure>
+      <div class="box l an" style="font-size:22px"><span class="bl">가설 확인</span>비전 LoRA 없이 같은 데이터로만 학습해도 화살표 <strong>10 / 29</strong> (붙이면 12 / 29) → 효과는 주로 데이터에서 나옴</div>
+      <p class="cap an">가설 확인은 두 모델 모두 3,000번째 학습 단계 기준 · 표지 규칙 문제는 72 → 56%로 떨어짐</p>
+    </div>
   </div>
-  <p class="foot">가설 확인은 두 모델 모두 3,000번째 학습 단계 기준 · 표지 규칙 문제는 72 → 56%로 떨어짐 · 사진: 한국지능정보사회진흥원(NIA) AI Hub</p>
 </section>
 
-<!-- 7 화살표 판별기 + 시연 -->
-<section class="s" data-step="4">
-  <p class="lab">06 · 화살표 판별기 추가</p>
-  <h1>작은 화살표는 전용 모델에 맡기자 좌회전 판단이 88%가 됐다</h1>
-  <div class="pipe wide">
-    <div><b>사진</b></div><span class="ar">→</span>
-    <div class="hl"><b>YOLO11s</b>신호등 찾기</div><span class="ar">→</span>
-    <div><b>잘라내기</b>32 × 96</div><span class="ar">→</span>
-    <div class="hl"><b>CNN</b>화살표 있나</div><span class="ar">→</span>
-    <div class="last"><b>좌회전 판정</b>있으면 가능 · 없으면 불가</div>
-  </div>
-  <div class="cols" style="grid-template-columns:1fr 760px;margin-top:40px">
-    <div class="steps">
-      <div class="row why"><div class="t">문제</div><div class="v">v3는 화살표가 없어도 “녹색이면 가능”으로 답함</div></div>
-      <div class="row"><div class="t">가설</div><div class="v">화살표 유무만 학습한 <b>전용 모델</b>이면 구분할 수 있다</div></div>
-      <div class="row"><div class="t">한 것</div><div class="v">색 규칙 84% → CNN 96% (위치는 라벨 사용)<br>→ YOLO로 위치까지 자동 88% <span style="font-size:23px">(좌회전 기준)</span></div></div>
-      <div class="row"><div class="t">결과</div><div class="v">좌회전 판단 71 → <b>88%</b><br>신호등 문제 82 → <b>91%</b><br><span style="font-size:24px">신호 색·직진·우회전·제한속도·표지는 v3가 그대로 답함</span></div></div>
+<!-- 7 화살표 판별기 -->
+<section class="s" data-n="06" data-h="화살표 판별기" data-step="4">
+  <div class="bd col" style="gap:30px">
+    <div class="pipe an">
+      <div class="node">사진<small>블랙박스</small></div><span class="pa">→</span>
+      <div class="node hl">YOLO11s<small>신호등 찾기</small></div><span class="pa">→</span>
+      <div class="node">잘라내기<small>32 × 96</small></div><span class="pa">→</span>
+      <div class="node hl">CNN<small>화살표 있나</small></div><span class="pa">→</span>
+      <div class="node">좌회전 판정<small>있으면 가능 · 없으면 불가</small></div>
     </div>
-    <figure>
-      <video src="video/hyb_noarrow.mp4" poster="video/hyb_noarrow.jpg" muted playsinline preload="auto"></video>
-      <p style="font-size:22px;color:var(--mute);margin:12px 0 0">시연: 화살표 없는 녹색 신호 — v3 혼자서는 “가능”(오답), YOLO → CNN을 거치면 “불가”(정답)</p>
-    </figure>
+    <div style="display:flex;gap:60px">
+      <div class="col c40" style="flex:0 0 46%">
+        <div class="an"><p class="sub">문제</p><ul class="b"><li><span>v3는 화살표가 없어도 “녹색이면 가능”으로 답함</span></li></ul></div>
+        <div class="an"><p class="sub blue">가설</p><ul class="b"><li><span>화살표 유무만 학습한 <strong>전용 모델</strong>이면 구분할 수 있다</span></li></ul></div>
+        <div class="an"><p class="sub blue">한 것</p><ul class="b"><li><span>색 규칙 84% → CNN 96% (위치는 라벨 사용)</span></li><li><span>→ YOLO로 위치까지 자동으로 찾아 <strong>88%</strong> (좌회전 기준)</span></li></ul></div>
+        <div class="box an"><span class="bl">결과</span>좌회전 판단 71 → <strong>88%</strong>, 신호등 문제 82 → <strong>91%</strong><small>신호 색·직진·우회전·제한속도·표지는 v3가 그대로 답함</small></div>
+      </div>
+      <div class="col c40">
+        <div class="frame an"><video src="video/hyb_noarrow.mp4" poster="video/hyb_noarrow.jpg" muted playsinline preload="auto"></video></div>
+        <p class="cap an">시연: 화살표 없는 녹색 신호 — v3 혼자서는 “가능”(오답), YOLO → CNN을 거치면 “불가”(정답)</p>
+      </div>
+    </div>
+    <p class="note an" style="margin-top:auto">YOLO11s: AI Hub 신호등으로 4에폭 파인튜닝 · CNN: 신호등 사진 2,499장, 합성곱 3층(약 3만 파라미터) · 시험 사진은 학습 때 쓰지 않은 주행 구간 · 사진: NIA AI Hub</p>
   </div>
-  <p class="foot">YOLO11s: AI Hub 신호등으로 4에폭 파인튜닝 · CNN: 신호등 사진 2,499장, 합성곱 3층(약 3만 파라미터)<br>시험 사진은 학습 때 쓰지 않은 주행 구간 · 사진: 한국지능정보사회진흥원(NIA) AI Hub</p>
 </section>
 
 <!-- 8 결과 -->
-<section class="s">
-  <p class="lab">07 · 결과</p>
-  <h1>전체 정답률 46 → 78%, 판별기를 붙이자 좌회전 판단은 88%</h1>
-  <div class="chart">
-    <div>
-      <h3>전체 정답률</h3><p class="n">시험 715문제 · 언어 모델만</p>
-      <div class="bar"><span>기본</span><i style="width:46.4%" data-v="46.4%"></i></div>
-      <div class="bar"><span>v1</span><i style="width:76.2%" data-v="76.2%"></i></div>
-      <div class="bar"><span>v2</span><i style="width:76.9%" data-v="76.9%"></i></div>
-      <div class="bar top"><span>v3</span><i style="width:78.2%" data-v="78.2%"></i></div>
+<section class="s" data-n="07" data-h="결과" data-tag="RESULTS">
+  <div class="bd col" style="gap:40px">
+    <div class="chart an">
+      <div>
+        <h3>전체 정답률</h3><p class="n">시험 715문제 · 언어 모델만</p>
+        <div class="bar"><span>기본</span><i style="width:46.4%" data-v="46.4%"></i></div>
+        <div class="bar"><span>v1</span><i style="width:76.2%" data-v="76.2%"></i></div>
+        <div class="bar"><span>v2</span><i style="width:76.9%" data-v="76.9%"></i></div>
+        <div class="bar top"><span>v3</span><i style="width:78.2%" data-v="78.2%"></i></div>
+      </div>
+      <div>
+        <h3>학습 장면과 안 겹치는 문제만</h3><p class="n">565문제</p>
+        <div class="bar"><span>기본</span><i style="width:44.2%" data-v="44.2%"></i></div>
+        <div class="bar"><span>v1</span><i style="width:74.2%" data-v="74.2%"></i></div>
+        <div class="bar"><span>v2</span><i style="width:77.3%" data-v="77.3%"></i></div>
+        <div class="bar top"><span>v3</span><i style="width:82.1%" data-v="82.1%"></i></div>
+      </div>
+      <div>
+        <h3>좌회전 판단</h3><p class="n">69문제 · 마지막 줄만 판별기 추가</p>
+        <div class="bar"><span>기본</span><i style="width:38%" data-v="38%"></i></div>
+        <div class="bar"><span>v1</span><i style="width:58%" data-v="58%"></i></div>
+        <div class="bar"><span>v2</span><i style="width:58%" data-v="58%"></i></div>
+        <div class="bar"><span>v3</span><i style="width:71%" data-v="71%"></i></div>
+        <div class="bar top"><span>v3+판별기</span><i style="width:88%" data-v="88%"></i></div>
+      </div>
     </div>
-    <div>
-      <h3>학습 장면과 안 겹치는 문제만</h3><p class="n">565문제</p>
-      <div class="bar"><span>기본</span><i style="width:44.2%" data-v="44.2%"></i></div>
-      <div class="bar"><span>v1</span><i style="width:74.2%" data-v="74.2%"></i></div>
-      <div class="bar"><span>v2</span><i style="width:77.3%" data-v="77.3%"></i></div>
-      <div class="bar top"><span>v3</span><i style="width:82.1%" data-v="82.1%"></i></div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:auto">
+      <div class="closing an">시험 715문제 중 150문제는 v1 학습에 쓴 주행 구간에서 나와, 이를 뺀 565문제로도 따로 확인함</div>
+      <div class="closing an">v1·v2의 좌회전 58%는 늘 “불가”라고 답한 점수, v3에서 오른 몫도 대부분 치우침</div>
     </div>
-    <div>
-      <h3>좌회전 판단</h3><p class="n">69문제 · 마지막 줄만 판별기 추가</p>
-      <div class="bar"><span>기본</span><i style="width:38%" data-v="38%"></i></div>
-      <div class="bar"><span>v1</span><i style="width:58%" data-v="58%"></i></div>
-      <div class="bar"><span>v2</span><i style="width:58%" data-v="58%"></i></div>
-      <div class="bar"><span>v3</span><i style="width:71%" data-v="71%"></i></div>
-      <div class="bar top"><span>v3+판별기</span><i style="width:88%" data-v="88%"></i></div>
-    </div>
-  </div>
-  <div class="two" style="margin-top:56px">
-    <p style="border:0;padding:0">시험 715문제 중 150문제는 v1 학습에 쓴 주행 구간에서 나와, 이를 뺀 565문제로도 따로 확인함</p>
-    <p style="border:0;padding:0">v1·v2의 좌회전 58%는 늘 “불가”라고 답한 점수, v3에서 오른 몫도 대부분 치우침</p>
   </div>
 </section>
 
-<!-- 9 쓴 기술 -->
-<section class="s">
-  <p class="lab">08 · 쓴 기술과 기법</p>
-  <h1>3B 비전-언어 모델을 맥북에서 LoRA로 학습했다</h1>
-  <div class="list">
-    <div class="row"><div class="t">Qwen2.5-VL-3B</div><div class="v">사진을 읽는 <b>비전 인코더</b>와 답을 쓰는 <b>언어 모델</b>로 된 모델. 4bit로 줄여 맥북(MLX)에서 학습</div></div>
-    <div class="row"><div class="t">LoRA</div><div class="v">원래 가중치는 그대로 두고 덧붙인 작은 행렬만 학습<br>v1·v2는 언어 모델에만 약 3천만 개(전체의 0.8%)<br>v3는 비전 인코더 마지막 8블록까지 더해 약 3,300만 개</div></div>
-    <div class="row"><div class="t">데이터 구성</div><div class="v">라벨 → 규칙으로 질문·정답 자동 생성, 유형·정답마다 상한을 둬 균형, 화살표 문제 오버샘플링, 주행 구간 단위로 학습·시험 분리</div></div>
-    <div class="row"><div class="t">YOLO11s + CNN</div><div class="v">신호등을 찾는 검출 모델을 파인튜닝하고, 잘라낸 신호등에서 화살표 유무만 보는 작은 CNN을 학습</div></div>
-    <div class="row"><div class="t">평가</div><div class="v">가능·불가는 답에서 처음 나온 표현으로, 신호 색·제한속도 숫자는 정확히 맞아야 정답</div></div>
+<!-- 9 사용 기술 -->
+<section class="s" data-n="08" data-h="사용 기술" data-tag="TECHNIQUES">
+  <div class="bd col">
+    <table class="t an">
+      <tr><th style="width:300px">기술</th><th>내용</th></tr>
+      <tr><td>Qwen2.5-VL-3B</td><td>사진을 읽는 <strong>비전 인코더</strong>와 답을 쓰는 <strong>언어 모델</strong>로 된 모델. 4bit로 줄여 맥북(MLX)에서 학습</td></tr>
+      <tr><td>LoRA</td><td>원래 가중치는 그대로 두고 덧붙인 작은 행렬만 학습<br>v1·v2는 언어 모델에만 약 3천만 개(전체의 0.8%), v3는 비전 인코더 마지막 8블록까지 더해 약 3,300만 개</td></tr>
+      <tr><td>데이터 구성</td><td>라벨 → 규칙으로 질문·정답 자동 생성, 유형·정답마다 상한을 둬 균형, 화살표 문제 오버샘플링, 주행 구간 단위로 학습·시험 분리</td></tr>
+      <tr><td>YOLO11s + CNN</td><td>신호등을 찾는 검출 모델을 파인튜닝하고, 잘라낸 신호등에서 화살표 유무만 보는 작은 CNN을 학습</td></tr>
+      <tr><td>평가</td><td>가능·불가는 답에서 처음 나온 표현으로, 신호 색·제한속도 숫자는 정확히 맞아야 정답</td></tr>
+    </table>
   </div>
 </section>
 
 <!-- 10 문제와 해결 -->
-<section class="s">
-  <p class="lab">09 · 문제와 해결</p>
-  <h1>막혔던 문제와 해결</h1>
-  <div class="list">
-    <div class="row"><div class="t">답이 “!!!!”로만 나옴</div><div class="v">비전 가중치가 float16이라 계산 중 값이 넘침 → <b>bfloat16</b>으로 바꿔 해결</div></div>
-    <div class="row"><div class="t">비전 학습 시작하자마자 강제 종료</div><div class="v">메모리가 순식간에 바닥남. 원인을 나눠 측정 → 비전은 <b>마지막 8블록만</b> 학습, 최대 12GB로 안정</div></div>
-    <div class="row"><div class="t">채점이 너무 후함</div><div class="v">키워드만 보면 69%, 직접 채점하면 56% → <b>처음 나온 판정 표현만</b> 보는 엄격 채점으로 바꿈</div></div>
-    <div class="row"><div class="t">시험 문제 일부가 학습 장면과 겹침</div><div class="v">715문제 중 150문제가 v1 학습 구간에서 나옴 → <b>겹치는 문제를 뺀 565문제</b>로도 따로 비교</div></div>
+<section class="s" data-n="09" data-h="문제와 해결" data-tag="TROUBLESHOOTING">
+  <div class="bd col">
+    <table class="t an">
+      <tr><th style="width:470px">문제</th><th>원인 → 해결</th></tr>
+      <tr><td>답이 “!!!!”로만 나옴</td><td>비전 가중치가 float16이라 계산 중 값이 넘침 → <strong>bfloat16</strong>으로 바꿔 해결</td></tr>
+      <tr><td>비전 학습 시작하자마자 강제 종료</td><td>메모리가 순식간에 바닥남. 원인을 나눠 측정 → 비전은 <strong>마지막 8블록만</strong> 학습, 최대 12GB로 안정</td></tr>
+      <tr><td>채점이 너무 후함</td><td>키워드만 보면 69%, 직접 채점하면 56% → <strong>처음 나온 판정 표현만</strong> 보는 엄격 채점으로 바꿈</td></tr>
+      <tr><td>시험 문제 일부가 학습 장면과 겹침</td><td>715문제 중 150문제가 v1 학습 구간에서 나옴 → <strong>겹치는 문제를 뺀 565문제</strong>로도 따로 비교</td></tr>
+    </table>
+    <p class="note an" style="margin-top:auto">전체 26건은 저장소의 docs/TROUBLESHOOTING.md에 정리</p>
   </div>
-  <p class="foot">전체 26건은 저장소의 docs/TROUBLESHOOTING.md에 정리</p>
 </section>
 
 <!-- 11 활용·느낀 점·한계 -->
-<section class="s">
-  <p class="lab">10 · 활용 · 느낀 점 · 한계</p>
-  <h1>모델 구조보다 데이터 구성이 결과를 더 크게 바꿨다</h1>
-  <div class="two three">
-    <div>
-      <h3>활용</h3>
-      <p>블랙박스 영상 설명, 운전 연수 보조</p>
-      <p>4bit 모델이라 인터넷 없이 노트북에서 돌아감</p>
-      <p>연구용이라 실제 운전 판단에 쓰면 안 됨</p>
+<section class="s" data-n="10" data-h="활용 · 느낀 점 · 한계" data-tag="CONCLUSION">
+  <div class="bd col">
+    <div class="tri an">
+      <div><div class="h">활용</div><div class="c"><ul class="b">
+        <li><span>블랙박스 영상 설명, 운전 연수 보조</span></li>
+        <li><span>4bit 모델이라 인터넷 없이 노트북에서 돌아감</span></li>
+        <li><span>연구용이라 실제 운전 판단에 쓰면 안 됨</span></li></ul></div></div>
+      <div><div class="h">느낀 점</div><div class="c"><ul class="b">
+        <li><span>비전 인코더에 LoRA를 붙인 것보다 화살표 문제를 더 넣은 것이 효과가 컸다</span></li>
+        <li><span>점수가 올라도 왜 올랐는지 나눠 봐야 했다. 좌회전 58%는 찍은 점수였다</span></li>
+        <li><span>작은 대상은 전용 모델이 보고, VLM은 규칙 판단을 맡는 쪽이 현실적이었다</span></li></ul></div></div>
+      <div><div class="h">한계</div><div class="c"><ul class="b">
+        <li><span>답의 이유 문장은 정해진 문장 틀이라, 사진을 보고 쓴 것인지 확인하지 못함</span></li>
+        <li><span>내 차가 어느 차로에서 어느 방향으로 가는지 라벨이 없음</span></li>
+        <li><span>제한속도 숫자 읽기는 아직 71%</span></li></ul></div></div>
     </div>
-    <div>
-      <h3>느낀 점</h3>
-      <p>비전 인코더에 LoRA를 붙인 것보다 화살표 문제를 더 넣은 것이 효과가 컸다</p>
-      <p>점수가 올라도 왜 올랐는지 나눠 봐야 했다. 좌회전 58%는 찍은 점수였다</p>
-      <p>작은 대상은 전용 모델이 보고, VLM은 규칙 판단을 맡는 쪽이 현실적이었다</p>
-    </div>
-    <div>
-      <h3>한계</h3>
-      <p>답의 이유 문장은 정해진 문장 틀이라, 사진을 보고 쓴 것인지 확인하지 못함</p>
-      <p>내 차가 어느 차로에서 어느 방향으로 가는지 라벨이 없음</p>
-      <p>제한속도 숫자 읽기는 아직 71%</p>
-    </div>
+    <div class="closing an"><strong>GitHub</strong> github.com/kwmin122/k-drive-vlm &nbsp;·&nbsp; <strong>데이터</strong> github.com/kwmin122/k-drive-vlm/tree/main/dataset</div>
+    <p class="note an" style="margin-top:auto">출처: 한국지능정보사회진흥원(NIA) AI Hub · Mapillary (CC BY-SA)</p>
   </div>
-  <div class="links">
-    <b>GitHub</b> github.com/kwmin122/k-drive-vlm &nbsp;·&nbsp; <b>데이터</b> github.com/kwmin122/k-drive-vlm/tree/main/dataset
-  </div>
-  <p class="foot">출처: 한국지능정보사회진흥원(NIA) AI Hub · Mapillary (CC BY-SA)</p>
 </section>
 
 </div>
 <script>
 const S=[...document.querySelectorAll('.s')],stage=document.getElementById('stage');
-S.forEach((s,i)=>{const p=document.createElement('p');p.className='pg';p.textContent=(i+1)+' / '+S.length;s.appendChild(p)});
-const STEP=['기본','v1','v2','v3','v3+판별기'];
-S.forEach(s=>{if(s.dataset.step==null)return;const k=+s.dataset.step,t=document.createElement('div');t.className='track';
-  t.innerHTML=STEP.map((n,i)=>`<span class="${i<k?'done':i==k?'now':''}">${n}</span>`).join('<span>→</span>');s.appendChild(t)});
+const STEP=['기본','v1','v2','v3','판별기'];
+S.forEach((s,i)=>{
+  if(s.dataset.h){
+    const hd=document.createElement('div');hd.className='hd';
+    let tag=s.dataset.tag||'';
+    if(s.dataset.step!=null){const k=+s.dataset.step;tag=STEP.map((n,j)=>`<span class="${j<k?'done':j==k?'now':'todo'}">${n}</span>`).join('<span class="todo">→</span>')}
+    hd.innerHTML=`<span class="badge">${s.dataset.n}</span><h2>${s.dataset.h}</h2><span class="tag">${tag}</span>`;
+    s.prepend(hd);
+    const ft=document.createElement('div');ft.className='ft';
+    ft.innerHTML=`<span>K-Drive — 한국 도로 판단 VLM</span><span class="pg">${String(i+1).padStart(2,'0')} / ${S.length}</span>`;
+    s.appendChild(ft);
+  }
+  s.querySelectorAll('.an').forEach((e,j)=>e.style.animationDelay=(j*70)+'ms');
+  s.querySelectorAll('.bar i').forEach((e,j)=>e.style.animationDelay=(200+j*50)+'ms');
+});
 let cur=0;
 function fit(){const k=Math.min(innerWidth/1920,innerHeight/1080);stage.style.transform=`scale(${k}) translate(-50%,-50%)`}
 function go(n){n=Math.max(0,Math.min(S.length-1,n));S[cur].classList.remove('on');S[cur].querySelectorAll('video').forEach(v=>v.pause());

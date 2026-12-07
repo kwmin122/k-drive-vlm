@@ -83,13 +83,34 @@
   .row2 em { font-style:normal; font-weight:900; width:30px; height:30px; border-radius:50%; display:grid; place-items:center; font-size:15px; color:var(--as); }
   .row2 em.o { background:var(--ok); } .row2 em.x { background:var(--ng); }
   .foot { position:absolute; left:48px; bottom:12px; font-size:13px; color:#5f5d57; }
-  /* 밝은 테마 (발표 덱과 같은 하늘색·흰색) */
-  :root { --as:#FFFFFF; --as2:#F0F9FF; --pa:#0F2A4A; --mute:#4B5D73; --line:#BAE6FD; --or:#0284C7; --ok:#16A34A; --ng:#DC2626; }
-  .box { border-color:#0284C7; } .box .tag { color:#fff; }
-  .q { font-family:KDSans; font-weight:900; }
-  .out { font-family:KDSans; font-size:22px; color:#0F2A4A; }
-  .foot { color:#64748B; }
-  .brand, .tot b, .pv { font-weight:600; }
+  /* RoadVision 형식 (발표 덱과 같은 파란색·흰색·카드) */
+  :root { --as:#FFFFFF; --as2:#E8EEF8; --pa:#1F2430; --mute:#5B6472; --line:#E3E8F0; --or:#2E5BBA; --ok:#2E5BBA; --ng:#C0392B; --shadow:0 3px 18px rgba(46,91,186,.10); }
+  header { border-bottom:2px solid var(--line); }
+  .brand { font-weight:900; font-size:26px; display:flex; align-items:center; gap:12px; }
+  .brand::before { content:"K"; width:38px; height:38px; border-radius:50%; background:var(--or); color:#fff; font-size:17px; display:grid; place-items:center; }
+  .brand::after { display:none; }
+  .live { color:var(--or); font-weight:900; }
+  nav { border-bottom:0; }
+  nav button { font-weight:600; }
+  nav button.on { color:var(--or); font-weight:900; }
+  .imgw { border-radius:12px; box-shadow:var(--shadow); }
+  .box { border-color:#fff; box-shadow:0 0 0 1px rgba(0,0,0,.25); } .box.pick { border-color:var(--or); } .box .tag { color:#fff; border-radius:4px; }
+  .q { font-family:KDSans; font-weight:900; font-size:34px; }
+  .gt > span:first-child { color:var(--or); font-weight:900; }
+  .gt b { font-weight:900; color:var(--or); border-bottom:0; }
+  .right { gap:12px; padding-top:16px; }
+  .m { border:2px solid var(--line); border-radius:12px; box-shadow:var(--shadow); padding:14px 20px 12px 24px; transition:opacity .5s, border-color .4s; }
+  .m::before { top:0; border-radius:12px 0 0 12px; width:5px; }
+  .m.act { border-color:var(--or); }
+  .m.idle { opacity:.4; }
+  .mh b { font-weight:900; }
+  .out { font-family:KDSans; font-size:22px; color:var(--pa); }
+  .stamp { color:#fff; right:18px; margin-top:-30px; width:58px; height:58px; font-size:26px; }
+  .row2 em { color:#fff; }
+  .bar { border-radius:3px; } .bar i { border-radius:3px; }
+  .tot b { font-weight:900; color:var(--or); }
+  .pv { font-weight:900; }
+  .foot { color:var(--mute); font-style:italic; }
 </style>
 </head>
 <body>
