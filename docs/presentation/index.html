@@ -30,7 +30,7 @@ figure img,figure video{display:block;width:100%;border-radius:6px}
 .ans .k{display:inline-block;width:120px;font-size:22px;font-weight:600;color:var(--mute)}
 .ans .bad{color:var(--red);font-weight:600}
 .crop{display:flex;gap:24px;align-items:center;margin-top:22px}
-.crop img{width:288px;border-radius:4px;image-rendering:pixelated}
+.crop img{width:216px;border-radius:4px;image-rendering:pixelated}
 .crop span{font-size:24px;line-height:1.5;color:var(--gray)}
 .foot{position:absolute;left:120px;right:120px;bottom:46px;font-size:19px;line-height:1.6;color:var(--mute)}
 .pg{position:absolute;right:120px;bottom:46px;font-size:19px;color:var(--mute)}
@@ -65,7 +65,7 @@ figure img,figure video{display:block;width:100%;border-radius:6px}
 .chart{margin-top:44px;display:grid;grid-template-columns:repeat(3,1fr);gap:72px}
 .chart h3{font-size:30px;margin:0 0 6px;font-weight:900}
 .chart .n{font-size:21px;color:var(--mute);margin:0 0 20px;height:28px}
-.bar{display:grid;grid-template-columns:120px 1fr;align-items:center;gap:14px;margin:12px 0}
+.bar{display:grid;grid-template-columns:128px 1fr;align-items:center;gap:14px;margin:12px 0}
 .bar span{font-size:23px;color:var(--gray);font-weight:600}
 .bar i{display:block;height:46px;background:#CFE7F6;border-radius:3px;position:relative}
 .bar i::after{content:attr(data-v);position:absolute;left:calc(100% + 12px);top:50%;transform:translateY(-50%);font-style:normal;font-size:28px;font-weight:900;color:var(--ink)}
@@ -82,6 +82,21 @@ figure img,figure video{display:block;width:100%;border-radius:6px}
 .two.three p{font-size:27px}
 .links{font-size:26px;line-height:1.7;color:var(--gray);margin-top:40px}
 .links b{color:var(--skyd)}
+/* 진행 표시 */
+.track{position:absolute;top:86px;right:120px;display:flex;gap:12px;font-size:24px;font-weight:600;color:#C5D2E0}
+.track .done{color:var(--gray)}
+.track .now{color:var(--skyd);font-weight:900}
+/* 문제 → 가정 → 업그레이드 → 결과 */
+.steps .row{grid-template-columns:170px 1fr;padding:15px 0}
+.steps .row .v{font-size:29px}
+.steps .row.why .t{color:var(--ink)}
+.steps .row.bad .v{color:var(--ink)}
+.s.on .steps .row{animation:up .45s both}
+.s.on .steps .row:nth-child(2){animation-delay:.08s}.s.on .steps .row:nth-child(3){animation-delay:.16s}
+.s.on .steps .row:nth-child(4){animation-delay:.24s}.s.on .steps .row:nth-child(5){animation-delay:.32s}
+@keyframes up{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.pipe.wide{margin-top:34px;gap:26px}
+.pipe .last b{color:var(--ink)}
 </style>
 </head>
 <body>
@@ -99,7 +114,7 @@ figure img,figure video{display:block;width:100%;border-radius:6px}
       <img src="img/demo_v1.jpg" alt="빨간불이 켜진 교차로">
       <div class="ans">
         <p><span class="k">질문</span>지금 우회전하려면 어떻게 해야 하나요?</p>
-        <p><span class="k">정답</span><b>일시정지 후 가능</b> — 빨간불이면 정지선에서 멈춘 뒤 우회전</p>
+        <p><span class="k">정답</span><b>일시정지 후 가능</b> — 빨간불이면 정지선에서 멈췄다가 보행자가 없을 때 우회전</p>
       </div>
     </figure>
   </div>
@@ -107,7 +122,7 @@ figure img,figure video{display:block;width:100%;border-radius:6px}
 </section>
 
 <!-- 2 출발점 -->
-<section class="s">
+<section class="s" data-step="0">
   <p class="lab">01 · 출발점</p>
   <h1>기본 모델은 한국 도로 사진을 보고 제대로 판단하지 못했다</h1>
   <div class="cols">
@@ -134,10 +149,10 @@ figure img,figure video{display:block;width:100%;border-radius:6px}
 <!-- 3 데이터셋 -->
 <section class="s">
   <p class="lab">02 · 데이터셋</p>
-  <h1>AI Hub 라벨을 교통 규칙으로 바꿔 문제 4,461개를 직접 만들었다</h1>
+  <h1>AI Hub 라벨에 교통 규칙을 적용해 질문·정답 4,461개를 직접 만들었다</h1>
   <div class="cols" style="grid-template-columns:1fr 720px;margin-top:40px">
     <div class="flow">
-      <p style="margin:0 0 22px">사진에 붙은 라벨 하나에서 규칙에 따라 질문과 정답을 만든다</p>
+      <p style="margin:0 0 22px">사진과 라벨은 AI Hub 것, <b>질문과 정답은 규칙을 짜서 자동으로 생성</b><br>잘렸거나 색이 안 보이는 신호등은 미리 걸러냄</p>
       <span class="lbl">라벨: 차량 신호등 = 적색</span>
       <ul>
         <li>지금 신호는? <i>적색</i></li>
@@ -164,15 +179,16 @@ figure img,figure video{display:block;width:100%;border-radius:6px}
 </section>
 
 <!-- 4 v1 -->
-<section class="s">
+<section class="s" data-step="1">
   <p class="lab">03 · v1 — 처음 학습</p>
-  <h1>규칙은 배웠지만, 노란불은 하나도 맞히지 못했다</h1>
+  <h1>규칙을 학습시키자 76%가 됐지만, 노란불은 하나도 못 맞혔다</h1>
   <div class="cols">
-    <div>
-      <div class="row"><div class="t">한 것</div><div class="v">문제 1,027개로 Qwen2.5-VL-3B의 언어 모델에 LoRA 학습</div></div>
-      <div class="row"><div class="t">결과</div><div class="v">전체 정답률 46% → <b>76%</b><br>“화살표 없으면 좌회전 불가”, “빨간불 우회전은 일시정지” 같은 규칙을 따르기 시작</div></div>
-      <div class="row bad"><div class="t">문제</div><div class="v">신호등 문제가 대부분 녹색이고 <b>노란불 문제는 2개</b>뿐이었다<br>→ 시험의 노란불 13문제를 <b class="red">전부 틀림</b> (녹색 9번, 적색 4번)</div></div>
-      <div class="row next"><div class="t">그래서 v2</div><div class="v"><b>AI Hub 데이터를 더 받아</b> 3,168문제로 늘리고, 유형·정답마다 최대 200개로 맞춤</div></div>
+    <div class="steps">
+      <div class="row why"><div class="t">문제</div><div class="v">기본 모델은 빨간불·좌회전 판단을 거의 못 함 (46%)</div></div>
+      <div class="row"><div class="t">가정</div><div class="v">한국 교통 규칙을 문제로 만들어 학습시키면 판단을 배울 것이다</div></div>
+      <div class="row"><div class="t">업그레이드</div><div class="v">문제 1,027개로 언어 모델에 LoRA 학습</div></div>
+      <div class="row"><div class="t">결과</div><div class="v">전체 46 → <b>76%</b><br>“화살표 없으면 좌회전 불가”, “빨간불 우회전은 일시정지”를 따르기 시작</div></div>
+      <div class="row bad"><div class="t">남은 문제</div><div class="v">노란불 13문제를 <b class="red">전부 틀림</b> (녹색 9번, 적색 4번)<br>학습 문제에 노란불이 <b>2개</b>뿐이었음</div></div>
     </div>
     <figure>
       <img src="img/v1_yellow.jpg" alt="노란불이 켜진 도로">
@@ -186,14 +202,16 @@ figure img,figure video{display:block;width:100%;border-radius:6px}
 </section>
 
 <!-- 5 v2 -->
-<section class="s">
+<section class="s" data-step="2">
   <p class="lab">04 · v2 — 데이터 3배, 정답 균형</p>
-  <h1>노란불은 맞히기 시작했지만, 좌회전 화살표는 한 번도 보지 못했다</h1>
+  <h1>데이터를 늘리자 노란불은 맞혔지만, 좌회전 화살표는 하나도 못 봤다</h1>
   <div class="cols">
-    <div>
+    <div class="steps">
+      <div class="row why"><div class="t">문제</div><div class="v">노란불 0 / 13, 학습 문제에 노란불이 2개뿐</div></div>
+      <div class="row"><div class="t">가정</div><div class="v">데이터가 적고 한쪽 정답에 쏠려서 생긴 문제다</div></div>
+      <div class="row"><div class="t">업그레이드</div><div class="v">AI Hub 사진을 더 받아 <b>3,168문제</b>로 늘리고,<br>유형·정답마다 최대 200개로 개수를 맞춤</div></div>
       <div class="row"><div class="t">결과</div><div class="v">노란불 0 → <b>7 / 13</b>, 직진 판단 81 → <b>90%</b></div></div>
-      <div class="row bad"><div class="t">문제</div><div class="v">좌회전 화살표가 켜진 29문제를 <b class="red">하나도 못 맞힘</b><br>좌회전을 물으면 늘 “불가” → 좌회전 58%는 찍어서 나온 점수<br>신호등만 잘라 크게 보여 줘도 0 / 25 → 화살표를 알아보지 못함</div></div>
-      <div class="row next"><div class="t">그래서 v3</div><div class="v">화살표 문제 412개를 <b>한 번 더 넣고</b>(오버샘플링),<br><b>비전 인코더</b> 마지막 8블록에도 LoRA를 붙임</div></div>
+      <div class="row bad"><div class="t">남은 문제</div><div class="v">좌회전 화살표가 켜진 29문제를 <b class="red">하나도 못 맞힘</b><br>좌회전은 늘 “불가” → 좌회전 58%는 찍어서 나온 점수<br>신호등만 잘라 크게 보여 줘도 0 / 25</div></div>
     </div>
     <figure>
       <img src="img/demo_v3.jpg" alt="녹색과 좌회전 화살표가 켜진 교차로">
@@ -208,15 +226,17 @@ figure img,figure video{display:block;width:100%;border-radius:6px}
 </section>
 
 <!-- 6 v3 -->
-<section class="s">
+<section class="s" data-step="3">
   <p class="lab">05 · v3 — 화살표 집중</p>
   <h1>화살표를 조금 보기 시작했지만, “녹색이면 좌회전 가능”으로 치우쳤다</h1>
   <div class="cols">
-    <div>
-      <div class="row"><div class="t">결과</div><div class="v">화살표 0 → <b>10 / 29</b>, 좌회전 58 → <b>71%</b><br>학습 장면과 안 겹치는 시험 565문제: 77 → <b>82%</b></div></div>
-      <div class="row bad"><div class="t">문제</div><div class="v">화살표 없는 녹색 21문제 중 <b class="red">17개에 “가능”</b><br>→ 71%의 대부분은 화살표를 본 게 아니라 치우친 결과<br>표지 규칙 문제는 72 → 56%로 떨어짐</div></div>
-      <div class="row"><div class="t">비교 실험</div><div class="v">비전 LoRA 없이 같은 데이터로 학습해도 화살표 10 / 29<br>(비전 LoRA를 붙이면 12 / 29) → 효과는 주로 데이터 덕분</div></div>
-      <div class="row next"><div class="t">그래서</div><div class="v">작은 화살표는 <b>따로 판별하는 모델</b>에 맡기기로 함</div></div>
+    <div class="steps">
+      <div class="row why"><div class="t">문제</div><div class="v">화살표 0 / 29, 신호등이 사진에서 아주 작음</div></div>
+      <div class="row"><div class="t">가정</div><div class="v">화살표 문제가 적었고, 사진을 읽는 <b>비전 인코더</b>는 학습하지 않았기 때문이다</div></div>
+      <div class="row"><div class="t">업그레이드</div><div class="v">화살표 문제 412개를 <b>한 번 더 넣고</b>(오버샘플링),<br>비전 인코더 마지막 8블록에도 LoRA를 붙임</div></div>
+      <div class="row"><div class="t">결과</div><div class="v">화살표 0 → <b>10 / 29</b>, 좌회전 58 → <b>71%</b><br>학습 장면과 안 겹치는 565문제: 77 → <b>82%</b></div></div>
+      <div class="row bad"><div class="t">남은 문제</div><div class="v">화살표 없는 녹색 21문제 중 <b class="red">17개에 “가능”</b><br>→ 71%의 대부분은 화살표를 본 게 아니라 치우친 결과</div></div>
+      <p style="font-size:25px;line-height:1.5;color:var(--gray);margin:22px 0 0"><b style="color:var(--skyd)">가정 확인</b> &nbsp;비전 LoRA 없이 같은 데이터로만 학습해도 화살표 10 / 29<br>(붙이면 12 / 29) → 효과는 주로 데이터에서 나옴</p>
     </div>
     <figure>
       <img src="img/v3_bias.jpg" alt="녹색 신호, 좌회전 화살표 없음">
@@ -227,41 +247,41 @@ figure img,figure video{display:block;width:100%;border-radius:6px}
       </div>
     </figure>
   </div>
-  <p class="foot">비교 실험은 두 모델 모두 3,000번째 학습 단계 기준 · 사진: 한국지능정보사회진흥원(NIA) AI Hub</p>
+  <p class="foot">가정 확인은 두 모델 모두 3,000번째 학습 단계 기준 · 표지 규칙 문제는 72 → 56%로 떨어짐 · 사진: 한국지능정보사회진흥원(NIA) AI Hub</p>
 </section>
 
 <!-- 7 화살표 판별기 + 시연 -->
-<section class="s">
+<section class="s" data-step="4">
   <p class="lab">06 · 화살표 판별기 추가</p>
   <h1>작은 화살표는 전용 모델에 맡기자 좌회전 판단이 88%가 됐다</h1>
-  <div class="cols" style="grid-template-columns:1fr 800px">
-    <div>
-      <div class="pipe" style="margin-top:6px">
-        <div><b>사진</b></div><span class="ar">→</span>
-        <div class="hl"><b>YOLO11s</b>신호등 찾기</div><span class="ar">→</span>
-        <div><b>잘라내기</b>32 × 96</div><span class="ar">→</span>
-        <div class="hl"><b>CNN</b>화살표 있나</div>
-      </div>
-      <p style="font-size:28px;line-height:1.5;color:var(--gray);margin:26px 0 30px">신호 색, 직진·우회전, 제한속도, 표지 판단은 v3 모델이 그대로 맡음</p>
-      <div class="row"><div class="t">결과</div><div class="v">좌회전 판단 71 → <b>88%</b><br>신호등 문제 82 → <b>91%</b></div></div>
-      <div class="row"><div class="t">학습</div><div class="v">YOLO11s: AI Hub 신호등으로 4에폭 파인튜닝<br>CNN: 신호등 사진 2,499장 (합성곱 3층, 약 3만 파라미터)</div></div>
-      <p style="font-size:22px;color:var(--mute);margin-top:18px">신호등 위치를 라벨에서 가져오면 96% — YOLO가 위치를 잘못 잡는 경우가 남은 차이</p>
+  <div class="pipe wide">
+    <div><b>사진</b></div><span class="ar">→</span>
+    <div class="hl"><b>YOLO11s</b>신호등 찾기</div><span class="ar">→</span>
+    <div><b>잘라내기</b>32 × 96</div><span class="ar">→</span>
+    <div class="hl"><b>CNN</b>화살표 있나</div><span class="ar">→</span>
+    <div class="last"><b>좌회전 판정</b>있으면 가능 · 없으면 불가</div>
+  </div>
+  <div class="cols" style="grid-template-columns:1fr 760px;margin-top:40px">
+    <div class="steps">
+      <div class="row why"><div class="t">문제</div><div class="v">v3 모델은 화살표 유무를 제대로 구분하지 못하고 “녹색이면 가능”으로 답함</div></div>
+      <div class="row"><div class="t">가정</div><div class="v">작은 화살표는 신호등만 찾아 따로 보는 <b>전용 모델</b>이 더 잘 볼 것이다</div></div>
+      <div class="row"><div class="t">결과</div><div class="v">좌회전 판단 71 → <b>88%</b><br>신호등 문제 82 → <b>91%</b><br><span style="font-size:24px">신호 색·직진·우회전·제한속도·표지는 v3가 그대로 답함</span></div></div>
     </div>
     <figure>
       <video src="video/hyb_noarrow.mp4" poster="video/hyb_noarrow.jpg" muted playsinline preload="auto"></video>
       <p style="font-size:22px;color:var(--mute);margin:12px 0 0">시연: 화살표 없는 녹색 신호 — v3 혼자서는 “가능”(오답), YOLO → CNN을 거치면 “불가”(정답)</p>
     </figure>
   </div>
-  <p class="foot">시험 사진은 학습 때 쓰지 않은 주행 구간 · 사진: 한국지능정보사회진흥원(NIA) AI Hub</p>
+  <p class="foot">YOLO11s: AI Hub 신호등으로 4에폭 파인튜닝 · CNN: 신호등 사진 2,499장, 합성곱 3층(약 3만 파라미터) · 신호등 위치를 라벨에서 가져오면 96%<br>시험 사진은 학습 때 쓰지 않은 주행 구간 · 사진: 한국지능정보사회진흥원(NIA) AI Hub</p>
 </section>
 
 <!-- 8 결과 -->
 <section class="s">
   <p class="lab">07 · 결과</p>
-  <h1>전체 정답률 46 → 78%, 좌회전 판단은 38 → 88%</h1>
+  <h1>전체 정답률 46 → 78%, 판별기를 붙이자 좌회전 판단은 88%</h1>
   <div class="chart">
     <div>
-      <h3>전체 정답률</h3><p class="n">시험 715문제</p>
+      <h3>전체 정답률</h3><p class="n">시험 715문제 · 언어 모델만</p>
       <div class="bar"><span>기본</span><i style="width:46.4%" data-v="46.4%"></i></div>
       <div class="bar"><span>v1</span><i style="width:76.2%" data-v="76.2%"></i></div>
       <div class="bar"><span>v2</span><i style="width:76.9%" data-v="76.9%"></i></div>
@@ -275,12 +295,12 @@ figure img,figure video{display:block;width:100%;border-radius:6px}
       <div class="bar top"><span>v3</span><i style="width:82.1%" data-v="82.1%"></i></div>
     </div>
     <div>
-      <h3>좌회전 판단</h3><p class="n">69문제</p>
+      <h3>좌회전 판단</h3><p class="n">69문제 · 마지막 줄만 판별기 추가</p>
       <div class="bar"><span>기본</span><i style="width:38%" data-v="38%"></i></div>
       <div class="bar"><span>v1</span><i style="width:58%" data-v="58%"></i></div>
       <div class="bar"><span>v2</span><i style="width:58%" data-v="58%"></i></div>
       <div class="bar"><span>v3</span><i style="width:71%" data-v="71%"></i></div>
-      <div class="bar top"><span>+판별기</span><i style="width:88%" data-v="88%"></i></div>
+      <div class="bar top"><span>v3+판별기</span><i style="width:88%" data-v="88%"></i></div>
     </div>
   </div>
   <div class="two" style="margin-top:56px">
@@ -295,10 +315,10 @@ figure img,figure video{display:block;width:100%;border-radius:6px}
   <h1>3B 비전-언어 모델을 맥북에서 LoRA로 학습했다</h1>
   <div class="list">
     <div class="row"><div class="t">Qwen2.5-VL-3B</div><div class="v">사진을 읽는 <b>비전 인코더</b>와 답을 쓰는 <b>언어 모델</b>로 된 모델. 4bit로 줄여 맥북(MLX)에서 학습</div></div>
-    <div class="row"><div class="t">LoRA</div><div class="v">원래 가중치는 그대로 두고 덧붙인 작은 행렬만 학습. 전체의 약 0.8%(약 3천만 개)<br>v1·v2는 언어 모델에만, v3는 비전 인코더 마지막 8블록까지</div></div>
+    <div class="row"><div class="t">LoRA</div><div class="v">원래 가중치는 그대로 두고 덧붙인 작은 행렬만 학습<br>v1·v2는 언어 모델에만 약 3천만 개(전체의 0.8%)<br>v3는 비전 인코더 마지막 8블록까지 더해 약 3,300만 개</div></div>
     <div class="row"><div class="t">데이터 구성</div><div class="v">라벨 → 규칙으로 질문·정답 자동 생성, 유형·정답마다 상한을 둬 균형, 화살표 문제 오버샘플링, 주행 구간 단위로 학습·시험 분리</div></div>
     <div class="row"><div class="t">YOLO11s + CNN</div><div class="v">신호등을 찾는 검출 모델을 파인튜닝하고, 잘라낸 신호등에서 화살표 유무만 보는 작은 CNN을 학습</div></div>
-    <div class="row"><div class="t">평가</div><div class="v">답에서 처음 나온 판정 표현(가능·불가 등)만 보고 엄격하게 채점</div></div>
+    <div class="row"><div class="t">평가</div><div class="v">가능·불가는 답에서 처음 나온 표현으로, 신호 색·제한속도 숫자는 정확히 맞아야 정답</div></div>
   </div>
 </section>
 
@@ -349,6 +369,9 @@ figure img,figure video{display:block;width:100%;border-radius:6px}
 <script>
 const S=[...document.querySelectorAll('.s')],stage=document.getElementById('stage');
 S.forEach((s,i)=>{const p=document.createElement('p');p.className='pg';p.textContent=(i+1)+' / '+S.length;s.appendChild(p)});
+const STEP=['기본','v1','v2','v3','v3+판별기'];
+S.forEach(s=>{if(s.dataset.step==null)return;const k=+s.dataset.step,t=document.createElement('div');t.className='track';
+  t.innerHTML=STEP.map((n,i)=>`<span class="${i<k?'done':i==k?'now':''}">${n}</span>`).join('<span>→</span>');s.appendChild(t)});
 let cur=0;
 function fit(){const k=Math.min(innerWidth/1920,innerHeight/1080);stage.style.transform=`scale(${k}) translate(-50%,-50%)`}
 function go(n){n=Math.max(0,Math.min(S.length-1,n));S[cur].classList.remove('on');S[cur].querySelectorAll('video').forEach(v=>v.pause());
