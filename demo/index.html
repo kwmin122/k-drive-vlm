@@ -111,6 +111,33 @@
   .tot b { font-weight:900; color:var(--or); }
   .pv { font-weight:900; }
   .foot { color:var(--mute); font-style:italic; }
+  /* 덱 삽입용 작은 화면 (?clip=1&h=높이): 메뉴를 숨기고 화면을 줄여 덱 안에서도 글자가 읽히게 */
+  html.clip, html.clip body { width:1068px; height:var(--ch,600px); }
+  .clip header, .clip nav, .clip .foot { display:none; }
+  .clip main { top:18px; left:22px; right:22px; bottom:18px; grid-template-columns:480px 1fr; gap:22px; }
+  .clip .left { padding-top:0; gap:12px; }
+  .clip .q { font-size:25px; min-height:0; }
+  .clip .gt, .clip .gt b { font-size:17px; }
+  .clip .tot b { font-size:44px; } .clip .tot span { font-size:15px; }
+  .clip .right { padding-top:0; gap:8px; }
+  .clip .m { padding:10px 16px 10px 20px; gap:4px; }
+  .clip .mh small { font-size:13px; }
+  .clip .out { font-size:20px; line-height:1.4; padding-right:72px; }
+  .clip .stamp { width:50px; height:50px; font-size:22px; margin-top:-25px; right:14px; }
+  .clip .crop img { height:52px; }
+  .clip .row2 { font-size:18px; gap:4px; }
+  .clip .gt > span:first-child { white-space:nowrap; } .clip .mh { gap:12px; } .clip .mh small { margin-left:6px; }
+  .clip .m::before { display:none; } .clip .st { white-space:nowrap; } .clip .mh > div { min-width:0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  /* 덱 파란 패널에 그대로 얹히도록: 같은 파란 바탕, 카드 없이 선으로만 구분 */
+  .clip { --as:#2E5BBA; --as2:#21407F; --pa:#FFFFFF; --mute:rgba(255,255,255,.72); --line:rgba(255,255,255,.3); --or:#FFFFFF; --ok:#FFFFFF; --ng:#E25A48; --shadow:none; }
+  .clip .imgw { border-radius:0; box-shadow:none; }
+  .clip .right { gap:0; }
+  .clip .m { border:0; border-top:1px solid var(--line); border-radius:0; box-shadow:none; background:none; padding:12px 0 10px 0; }
+  .clip .m:last-child { border-bottom:1px solid var(--line); }
+  .clip .m.act { border-top:1px solid #fff; }
+  .clip .m.idle { opacity:.45; }
+  .clip .m:only-child { flex:0 0 25%; }
+  .clip .stamp.o, .clip .row2 em.o, .clip .box .tag { color:#2E5BBA; }
 </style>
 </head>
 <body>
@@ -123,15 +150,13 @@
 <div class="foot">이미지 출처: 한국지능정보사회진흥원(NIA) AI Hub 「신호등-도로표지판 인지 영상(수도권)」 test 분할 · 답변은 화면에서 지금 생성된 것</div>
 <script>
 const API = "http://127.0.0.1:8765", CV = "http://127.0.0.1:8766";
-const SCENES = {
-  red_left:   { name:"적색 좌회전", type:"cmp", i:21 },
-  red_right:  { name:"적색 우회전", type:"cmp", i:20 },
-  speed110:   { name:"과속 110", type:"cmp", i:4 },
-  arrow:      { name:"좌회전 화살표", type:"cmp", i:132 },
-  height:     { name:"높이 4.3m", type:"cmp", i:574 },
-  hyb_noarrow:{ name:"하이브리드 · 화살표 없음", type:"hyb", i:1, ls:288 },
-  hyb_arrow:  { name:"하이브리드 · 화살표 있음", type:"hyb", i:589, ls:612 },
-  hyb_limit:  { name:"하이브리드 · 한계", type:"hyb", i:464, ls:580 },
+const SCENES = {  // 덱 장마다 쓰는 장면. i는 data/train_ds_v2/test.jsonl 문항 번호
+  // ms: 그 장에서 보여줄 모델(그 버전까지만). 각 장은 "이번 버전이 고친 것"을 보여준다
+  base_red:   { name:"기본 모델 · 빨간불", type:"cmp", i:8, ms:["base"] },
+  v1_noarrow: { name:"v1 · 화살표 없는 좌회전", type:"cmp", i:140, ms:["base","v1"] },
+  v2_yellow:  { name:"v2 · 노란불", type:"cmp", i:15, ms:["base","v1","v2"] },
+  v3_arrow:   { name:"v3 · 좌회전 화살표", type:"cmp", i:458, ms:["base","v1","v2","v3"] },
+  hyb_noarrow:{ name:"판별기 · 화살표 없음", type:"hyb", i:1, ls:288 },
 };
 const MODELS = [["base","Base","zero-shot"],["v1","LoRA v1","샘플 1,027문항"],["v2","LoRA v2","3,168문항 균형"],["v3","LoRA v3","+ 비전 LoRA"]];
 const $ = s => document.querySelector(s), sleep = ms => new Promise(r => setTimeout(r, ms));
@@ -177,18 +202,19 @@ function leftCard(i, q) {
 }
 
 async function cmp(sc) {
-  const q = await (await fetch(`${API}/q?i=${sc.i}`)).json();
-  $("#main").innerHTML = leftCard(sc.i, q) + `<section class="right">${MODELS.map(([k, n, d]) =>
+  const q = await (await fetch(`${API}/q?i=${sc.i}`)).json(), MS = MODELS.filter(([k]) => !sc.ms || sc.ms.includes(k));
+  $("#main").innerHTML = leftCard(sc.i, q) + `<section class="right">${MS.map(([k, n, d]) =>
     `<div class="card m idle" id="m_${k}"><div class="mh"><div><b>${n}</b><small>${d}</small></div><span class="st">대기</span></div>
      <div class="out"></div><div class="stamp"></div></div>`).join("")}</section>`;
   await imgIn(); words($("#q"), q.q); await sleep(900); $("#gt").classList.add("in"); await sleep(500);
   let score = 0;
-  for (const [k] of MODELS) {
+  for (const [k] of MS) {
     const c = $("#m_" + k); c.classList.remove("idle"); c.classList.add("act");
     const d = await stream(sc.i, k, c.querySelector(".out"), c.querySelector(".st"));
     c.classList.remove("act"); stamp(c.querySelector(".stamp"), d.ok); score += d.ok; await sleep(450);
   }
-  $("#tot").innerHTML = `<b>${score} / ${MODELS.length}</b><span>같은 사진·같은 질문, 모델만 바꿔 실제 생성</span>`; $("#tot").classList.add("in");
+  if (MS.length < 2) return;
+  $("#tot").innerHTML = `<b>${score} / ${MS.length}</b><span>같은 사진·같은 질문, 모델만 바꿔 실제 생성</span>`; $("#tot").classList.add("in");
 }
 
 function imgIn() { return new Promise(r => { const im = $("#img"); const go = () => { $("#imgw").classList.add("in"); setTimeout(r, 700); };
@@ -252,7 +278,8 @@ async function run(k) {
   running = false;
   if (prm.get("auto")) { await sleep(2800); document.title = "DONE"; }
 }
-run(prm.get("s") || "red_left");
+if (prm.get("clip")) { document.documentElement.classList.add("clip"); if (prm.get("h")) document.documentElement.style.setProperty("--ch", prm.get("h") + "px"); if (prm.get("z")) document.documentElement.style.zoom = prm.get("z"); }
+run(prm.get("s") || "base_red");
 </script>
 </body>
 </html>
